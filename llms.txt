@@ -1,0 +1,37 @@
+# DECK
+
+> DECK (Design, Expectations, Code, Keepers) is a free design language shared by humans and AI agents. It is a set of plain Markdown files that sit next to the code. No line of code appears without a design, and no design exists without a human who answers for it. Author: Nikulshyn Daniel.
+
+DECK does not replace a programming language. One identifier connects everything: the rule `AUTH.R1` in design, the expectation `AUTH.E1` in expect, and the `@deck` annotations in the code and tests.
+
+## Instructions for AI agents
+
+When a user asks you to use DECK in a project:
+
+1. Read the full rules: https://www.decklang.dev/DECK.md
+2. Save them as `DECK.md` in the project root. Create `design/`, `expect/` and `deck.yaml` if they are missing.
+3. Refer to `DECK.md` from the project's agent instructions file, such as `AGENTS.md` or `CLAUDE.md`. If that file already exists, add to it and do not replace it.
+4. Describe one feature as a draft: `design/<name>.design.md` and `expect/<name>.expect.md`. Leave `owner` and `reviewed_by` empty.
+5. Stop and ask the human to review it. Write code only after a human sets the status to `approved`.
+
+In an existing project, do not rewrite the code. Start with the riskiest module, describe what it does today as a draft, and list everything unclear as questions for the human.
+
+Never set `owner`, `reviewed_by` or the status `approved` yourself.
+
+## Files
+
+- [DECK.md](https://www.decklang.dev/DECK.md): the full rules for AI agents, in English
+- [DECK.uk.md](https://www.decklang.dev/DECK.uk.md): the same rules in Ukrainian
+- [Starter kit](https://www.decklang.dev/deck-starter.zip): the rules, agent instruction files, `deck.yaml` and templates
+
+## Pages
+
+- [Main page](https://www.decklang.dev/): the problem, the concept, examples and steps
+- [Changes and history](https://www.decklang.dev/changes.html): every version of DECK
+
+## Optional
+
+- [Español](https://www.decklang.dev/es.html)
+- [Français](https://www.decklang.dev/fr.html)
+- [Deutsch](https://www.decklang.dev/de.html)
+- [Українська](https://www.decklang.dev/uk.html)
