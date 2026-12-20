@@ -1,6 +1,6 @@
 # DECK
 
-> DECK (Design, Expectations, Code, Keepers) is a free design language shared by humans and AI agents. It is a set of plain Markdown files that sit next to the code. No line of code appears without a design, and no design exists without a human who answers for it. Author: Nikulshyn Daniel.
+> DECK (Design, Expectations, Code, Keepers) is a free design language shared by humans and AI agents. It is a set of plain Markdown files that sit next to the code. No line of code appears without a design, and no design exists without a human who answers for it. Author: Nikulshyn Daniel. License: MIT.
 
 DECK does not replace a programming language. One identifier connects everything: the rule `AUTH.R1` in design, the expectation `AUTH.E1` in expect, and the `@deck` annotations in the code and tests.
 
@@ -23,6 +23,7 @@ Never set `owner`, `reviewed_by` or the status `approved` yourself.
 - [DECK.md](https://www.decklang.dev/DECK.md): the full rules for AI agents, in English
 - [DECK.uk.md](https://www.decklang.dev/DECK.uk.md): the same rules in Ukrainian
 - [Starter kit](https://www.decklang.dev/deck-starter.zip): the rules, agent instruction files, `deck.yaml` and templates
+- [License](https://www.decklang.dev/LICENSE.txt): MIT
 
 ## Pages
 
