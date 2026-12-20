@@ -96,7 +96,13 @@ ol li::before { content: counter(step); position: absolute; left: 0; top: 0; wid
 .author { background: var(--water) url(anchor.svg) no-repeat calc(100% - 12%) 3rem / auto 18rem; min-height: 28rem; }
 .author { display: grid; grid-template-columns: auto 1fr; gap: 0 4rem; align-content: start; }
 .author h2 { align-self: end; }
-.author p { font-size: 1.4rem; }
+.author p { font-size: 1.4rem; max-width: 27rem; }
+.author h3 { margin: 2.5rem 0 .75rem; color: #90E0EF; }
+.author .idea { font-size: 1.125rem; }
+.author .go { margin-top: 1.5rem; }
+.author .go a { background: #FFFFFF; border-color: #FFFFFF; color: #03045E; }
+.author .go a:hover { background: #90E0EF; border-color: #90E0EF; }
+@media (max-width: 80rem) { .author { background-image: none; } }
 /* The photo is a porthole */
 .photo { grid-row: span 2; width: 20rem; height: auto; border-radius: 50%; border: 1rem solid #48CAE4; outline: .4rem solid #03045E; box-shadow: 0 0 0 1rem #0096C7; margin: 1rem; }
 
