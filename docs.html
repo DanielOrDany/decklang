@@ -68,27 +68,30 @@
 <h2>Quick start</h2>
 <div>
 <ol>
-<li>Put the <a href="deck-starter.zip" download>starter kit</a> in the root of your project.</li>
-<li>Describe one feature in <code>design</code> and <code>expect</code>. The agent may write the draft.</li>
+<li>Put the <a href="deck-starter.zip" download>starter kit</a> in the root of your project. If a file already exists, add to it instead of replacing it. In <code>deck.yaml</code>, put the name of your project in <code>name</code>.</li>
+<li>Describe one feature in <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>: <code>design.deck</code> and <code>expect.deck</code>. The agent may write the draft.</li>
 <li>Two people sign it: one sets <code>owner</code>, another sets <code>reviewed_by</code>. Then the status becomes <code>approved</code>.</li>
 <li>The agent writes code and tests with <code>@deck</code> annotations. Run the check:</li>
 </ol>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.1 check</pre>
-<p>You need Node.js 20 or newer and git. Nothing to install. No Node.js? Take the <a href="https://github.com/DanielOrDany/decklang/releases">ready program</a> for Windows, macOS or Linux. Below, the tool is called <code>deck</code>.</p>
+<pre tabindex="0">deck check</pre>
+<p>Download the program for your system: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. It works for a project in any programming language and needs nothing else. On macOS and Linux, rename the file to <code>deck</code> and run <code>chmod +x deck</code>. If macOS blocks it, run <code>xattr -d com.apple.quarantine deck</code>. With Node.js 20 or newer you can skip the download:</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
 </div>
 </section>
 
 <section class="doc" id="files">
 <h2>Files</h2>
 <div>
-<p><b>Design</b> says how it must work. The keys are in English because the tool reads them. The text can be in any language.</p>
-<pre tabindex="0">design/auth.design.md
+<p>A <code>.deck</code> file is Markdown with a short header. Open it with any editor. GitHub shows it as highlighted text, not as a finished page. The starter kit sets up the highlighting on GitHub and in VS Code.</p>
+<p><b>Design</b> says how it must work. The keys are in English because the tool reads them. The text can be in any language. <code>code</code> shows where the code of the feature is.</p>
+<pre tabindex="0">deck/shop/auth/design.deck
 
 ---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Login
@@ -97,47 +100,52 @@ reviewed_by: "@maria"
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> says what must come out. Every expectation names the rule it checks.</p>
-<pre tabindex="0">expect/auth.expect.md
+<pre tabindex="0">deck/shop/auth/expect.deck
 
 ---
-design: AUTH
+design: SHOP-AUTH
+owner: "@anna"
 ---
 
-## E1 -&gt; AUTH.R1
+## E1 -&gt; SHOP-AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Annotations</b> connect code and tests to the design. An annotation is a comment on its own line.</p>
 <pre tabindex="0">src/auth.ts
-// @deck AUTH.R1
+// @deck SHOP-AUTH.R1
 
 src/auth.test.ts
-// @deck AUTH.E1</pre>
-<p><b>deck.yaml</b> is optional: where the code is, what to skip, how to run the tests.</p>
+// @deck SHOP-AUTH.E1</pre>
+<p><b>deck.yaml</b> holds the settings: the name, where the DECK files are, where the code is and how to run the tests.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
+deck: 0.0.2
+root: deck
+mode: strict
 code: [src]
 ignore: [src/generated]
 test: npm test
 results: junit.xml</pre>
-<h3 id="folders">Any folder works</h3>
-<p>The tool looks for <code>*.design.md</code> and <code>*.expect.md</code> in the whole project and connects them by <code>id</code>. Keep them where it suits you:</p>
-<p><b>Small project: one place</b></p>
+<p><code>mode: strict</code> is for a new project: new and changed code must name its rule. <code>mode: adopt</code> is for a project that already has code: code that DECK does not describe yet gives only a warning.</p>
+<h3 id="folders">One folder: deck/</h3>
+<p>All DECK files live in <code>deck/</code>: a module, then a feature, then two files. Open it and you see the whole design of the project. Folder names use small letters and hyphens.</p>
 <pre tabindex="0">my-shop/
-  design/auth.design.md
-  expect/auth.expect.md
+  deck.yaml
+  deck/
+    README.md
+    shop/
+      auth/
+        design.deck
+        expect.deck
+      payments/
+        design.deck
+        expect.deck
   src/auth.ts</pre>
-<p><b>Big project: next to the code of each module</b></p>
-<pre tabindex="0">my-shop/
-  apps/web/auth/
-    auth.design.md
-    auth.expect.md
-    auth.ts
-  packages/payments/
-    payments.design.md
-    payments.expect.md
-    payments.ts</pre>
+<h3 id="migrate">Files from an older version</h3>
+<p><code>*.design.md</code> and <code>*.expect.md</code> still work in 0.0.2 but give a warning. From 0.1.0 they are an error. This command shows where each file will go. Add <code>--write</code> to move them:</p>
+<pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Example projects</summary>
 <div>
@@ -147,15 +155,22 @@ results: junit.xml</pre>
 <ul>
 <li><code>DECK.md</code> <span># rules for AI agents</span></li>
 <li><code>deck.yaml</code> <span># project settings</span></li>
-<li><code>design/</code> <span># how it should work</span>
+<li><code>deck/</code> <span># all DECK files</span>
 <ul>
-<li><code>auth.design.md</code></li>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># map of the modules</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>auth/</code>
+<ul>
+<li><code>design.deck</code> <span># how it should work</span></li>
+<li><code>expect.deck</code> <span># what should come out</span></li>
 </ul></li>
-<li><code>expect/</code> <span># what should come out</span>
+<li><code>payments/</code>
 <ul>
-<li><code>auth.expect.md</code></li>
-<li><code>payments.expect.md</code></li>
+<li><code>design.deck</code> <span># how it should work</span></li>
+<li><code>expect.deck</code> <span># what should come out</span></li>
+</ul></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># code and tests</span>
 <ul>
@@ -176,13 +191,17 @@ results: junit.xml</pre>
 <li><code>package.json</code> <span># was here before</span></li>
 <li><code>DECK.md</code> <span># added with DECK</span></li>
 <li><code>deck.yaml</code> <span># added with DECK</span></li>
-<li><code>design/</code> <span># added with DECK</span>
+<li><code>deck/</code> <span># added with DECK</span>
 <ul>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># map of the modules</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>payments/</code>
+<ul>
+<li><code>design.deck</code> <span># how it should work</span></li>
+<li><code>expect.deck</code> <span># what should come out</span></li>
 </ul></li>
-<li><code>expect/</code> <span># added with DECK</span>
-<ul>
-<li><code>payments.expect.md</code></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># was here before</span>
 <ul>
@@ -197,10 +216,11 @@ results: junit.xml</pre>
 <div>
 <h3>A complete design file</h3>
 <pre tabindex="0">---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Login
@@ -222,20 +242,20 @@ D1. We lock the account, not the IP:
 <div>
 <h3>How it all connects</h3>
 <p>One identifier connects the rule, the expectation, the code and the test.</p>
-<pre tabindex="0">design/auth.design.md
+<pre tabindex="0">deck/shop/auth/design.deck
   R2. After 5 failed logins in a row,
       login is locked for 15 minutes.
 
-expect/auth.expect.md
+deck/shop/auth/expect.deck
   E2. Given 5 failed logins in a row
       When  1 minute has passed
       Then  login is still locked
 
 src/auth.ts
-  // @deck AUTH.R2
+  // @deck SHOP-AUTH.R2
 
 src/auth.test.ts
-  // @deck AUTH.E2</pre>
+  // @deck SHOP-AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -247,9 +267,9 @@ src/auth.test.ts
 <p>Shows what is wrong, how to fix it and where.</p>
 <pre tabindex="0">$ deck check
 
-✗ AUTH.E2 has no test
-  Fix: add a test: // @deck AUTH.E2
-  expect/auth.expect.md:12
+✗ SHOP-AUTH.E2 has no test
+  Fix: add a test: // @deck SHOP-AUTH.E2
+  deck/shop/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -278,7 +298,7 @@ results: junit.xml</pre>
 <section class="doc" id="action">
 <h2>GitHub Action</h2>
 <div>
-<p>Checks every pull request: approvals, tests and, if you add a key, the AI review. Save as <code>.github/workflows/deck.yml</code> or take it from the starter kit. The kit also has a file that repeats the check after every review.</p>
+<p>Checks every pull request: approvals and tests. It needs no secrets. Save it as <code>.github/workflows/deck.yml</code> or take it from the starter kit. Every action is pinned to a full commit, so its code cannot change unnoticed. The kit has two more files: <code>deck-again.yml</code> repeats the check after a review, and <code>deck-review.yml</code> is the AI review.</p>
 <pre tabindex="0">name: deck
 on: pull_request
 permissions:
@@ -288,25 +308,24 @@ jobs:
   deck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@v0.0.1
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.0.2
         id: deck
-        with:
-          # Optional: AI review
-          anthropic-key: ${{ secrets.ANTHROPIC_API_KEY }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
         with:
           name: deck-report
           path: ${{ steps.deck.outputs.report }}</pre>
+<h3>AI review is off</h3>
+<p>It gives your <code>ANTHROPIC_API_KEY</code> to the DECK action and sends your code to the Claude API. To turn it on, add this secret and the repository variable <code>DECK_AI_REVIEW</code> with the value <code>true</code>. It runs only when a pull request changes <code>deck/</code> or files with <code>@deck</code>.</p>
 <h3>How to block merging</h3>
 <ol>
 <li>Open Settings, Rules, Rulesets in your repository and create a rule for the main branch.</li>
 <li>Turn on “Require status checks to pass” and add <code>deck</code>.</li>
-<li>Turn on “Require review from Code Owners” and make people the owners of <code>design/</code> and <code>expect/</code> in the CODEOWNERS file.</li>
+<li>Turn on “Require review from Code Owners” and make people the owners of <code>deck/</code> in the CODEOWNERS file.</li>
 </ol>
 </div>
 </section>
@@ -323,7 +342,7 @@ jobs:
 </main>
 
 <footer>
-<p>Version 0.0.1. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.0.2. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

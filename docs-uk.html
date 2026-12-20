@@ -68,27 +68,30 @@
 <h2>Швидкий старт</h2>
 <div>
 <ol>
-<li>Поклади <a href="deck-starter.zip" download>стартовий набір</a> у корінь проєкту.</li>
-<li>Опиши одну функцію в <code>design</code> та <code>expect</code>. Чернетку може написати агент.</li>
+<li>Поклади <a href="deck-starter.zip" download>стартовий набір</a> у корінь проєкту. Якщо файл уже є, доповни його, а не заміняй. У <code>deck.yaml</code> впиши назву свого проєкту в <code>name</code>.</li>
+<li>Опиши одну функцію в <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>: <code>design.deck</code> та <code>expect.deck</code>. Чернетку може написати агент.</li>
 <li>Підписують двоє: одна людина вписує себе в <code>owner</code>, інша — в <code>reviewed_by</code>. Тоді статус стає <code>approved</code>.</li>
 <li>Агент пише код і тести з анотаціями <code>@deck</code>. Запусти перевірку:</li>
 </ol>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.1 check</pre>
-<p>Потрібні Node.js 20 або новіший і git. Встановлювати нічого не треба. Немає Node.js? Візьми <a href="https://github.com/DanielOrDany/decklang/releases">готову програму</a> для Windows, macOS або Linux. Далі інструмент називається <code>deck</code>.</p>
+<pre tabindex="0">deck check</pre>
+<p>Завантаж програму для своєї системи: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. Вона працює з проєктом будь-якою мовою програмування й більше нічого не потребує. На macOS і Linux перейменуй файл на <code>deck</code> і виконай <code>chmod +x deck</code>. Якщо macOS її блокує, виконай <code>xattr -d com.apple.quarantine deck</code>. Якщо є Node.js 20 або новіший, можна без завантаження:</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
 </div>
 </section>
 
 <section class="doc" id="files">
 <h2>Файли</h2>
 <div>
-<p><b>Design</b> описує, як має працювати. Ключі англійською, бо їх читає інструмент. Текст може бути будь-якою мовою.</p>
-<pre tabindex="0">design/auth.design.md
+<p>Файл <code>.deck</code> — це Markdown із коротким заголовком. Відкривай його будь-яким редактором. GitHub показує його як текст із підсвіткою, а не як готову сторінку. Стартовий набір налаштовує підсвітку на GitHub і у VS Code.</p>
+<p><b>Design</b> описує, як має працювати. Ключі англійською, бо їх читає інструмент. Текст може бути будь-якою мовою. <code>code</code> показує, де лежить код цієї функції.</p>
+<pre tabindex="0">deck/shop/auth/design.deck
 
 ---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Login
@@ -97,47 +100,52 @@ reviewed_by: "@maria"
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> описує, що має вийти. Кожне очікування називає правило, яке воно перевіряє.</p>
-<pre tabindex="0">expect/auth.expect.md
+<pre tabindex="0">deck/shop/auth/expect.deck
 
 ---
-design: AUTH
+design: SHOP-AUTH
+owner: "@anna"
 ---
 
-## E1 -&gt; AUTH.R1
+## E1 -&gt; SHOP-AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Анотації</b> пов'язують код і тести з design. Анотація — це коментар в окремому рядку.</p>
 <pre tabindex="0">src/auth.ts
-// @deck AUTH.R1
+// @deck SHOP-AUTH.R1
 
 src/auth.test.ts
-// @deck AUTH.E1</pre>
-<p><b>deck.yaml</b> необов'язковий: де лежить код, що пропустити, як запускати тести.</p>
+// @deck SHOP-AUTH.E1</pre>
+<p><b>deck.yaml</b> містить налаштування: назву, де лежать файли DECK, де код і як запускати тести.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
+deck: 0.0.2
+root: deck
+mode: strict
 code: [src]
 ignore: [src/generated]
 test: npm test
 results: junit.xml</pre>
-<h3 id="folders">Підійде будь-яка папка</h3>
-<p>Інструмент шукає <code>*.design.md</code> та <code>*.expect.md</code> у всьому проєкті й пов'язує їх за <code>id</code>. Тримай їх там, де зручно:</p>
-<p><b>Малий проєкт: усе в одному місці</b></p>
+<p><code>mode: strict</code> — для нового проєкту: новий і змінений код має назвати своє правило. <code>mode: adopt</code> — для проєкту, де вже є код: те, чого DECK ще не описує, дає лише попередження.</p>
+<h3 id="folders">Одна папка: deck/</h3>
+<p>Усі файли DECK лежать у <code>deck/</code>: модуль, у ньому функція, у ній два файли. Відкриваєш папку й бачиш увесь задум проєкту. Назви папок — малими літерами через дефіс.</p>
 <pre tabindex="0">my-shop/
-  design/auth.design.md
-  expect/auth.expect.md
+  deck.yaml
+  deck/
+    README.md
+    shop/
+      auth/
+        design.deck
+        expect.deck
+      payments/
+        design.deck
+        expect.deck
   src/auth.ts</pre>
-<p><b>Великий проєкт: поруч із кодом кожного модуля</b></p>
-<pre tabindex="0">my-shop/
-  apps/web/auth/
-    auth.design.md
-    auth.expect.md
-    auth.ts
-  packages/payments/
-    payments.design.md
-    payments.expect.md
-    payments.ts</pre>
+<h3 id="migrate">Файли старої версії</h3>
+<p><code>*.design.md</code> та <code>*.expect.md</code> у версії 0.0.2 ще працюють, але дають попередження. З 0.1.0 це помилка. Ця команда показує, куди піде кожен файл. Додай <code>--write</code>, щоб перенести їх:</p>
+<pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Приклади проєктів</summary>
 <div>
@@ -147,15 +155,22 @@ results: junit.xml</pre>
 <ul>
 <li><code>DECK.md</code> <span># правила для AI-агентів</span></li>
 <li><code>deck.yaml</code> <span># налаштування проєкту</span></li>
-<li><code>design/</code> <span># як має працювати</span>
+<li><code>deck/</code> <span># усі файли DECK</span>
 <ul>
-<li><code>auth.design.md</code></li>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># карта модулів</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>auth/</code>
+<ul>
+<li><code>design.deck</code> <span># як має працювати</span></li>
+<li><code>expect.deck</code> <span># що має вийти</span></li>
 </ul></li>
-<li><code>expect/</code> <span># що має вийти</span>
+<li><code>payments/</code>
 <ul>
-<li><code>auth.expect.md</code></li>
-<li><code>payments.expect.md</code></li>
+<li><code>design.deck</code> <span># як має працювати</span></li>
+<li><code>expect.deck</code> <span># що має вийти</span></li>
+</ul></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># код і тести</span>
 <ul>
@@ -176,13 +191,17 @@ results: junit.xml</pre>
 <li><code>package.json</code> <span># було раніше</span></li>
 <li><code>DECK.md</code> <span># додано з DECK</span></li>
 <li><code>deck.yaml</code> <span># додано з DECK</span></li>
-<li><code>design/</code> <span># додано з DECK</span>
+<li><code>deck/</code> <span># додано з DECK</span>
 <ul>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># карта модулів</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>payments/</code>
+<ul>
+<li><code>design.deck</code> <span># як має працювати</span></li>
+<li><code>expect.deck</code> <span># що має вийти</span></li>
 </ul></li>
-<li><code>expect/</code> <span># додано з DECK</span>
-<ul>
-<li><code>payments.expect.md</code></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># було раніше</span>
 <ul>
@@ -198,10 +217,11 @@ results: junit.xml</pre>
 <h3>Повний файл design</h3>
 <p>Ключі та статуси написано англійською навмисно: їх читає інструмент. Решту тексту пиши своєю мовою.</p>
 <pre tabindex="0">---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Вхід
@@ -223,20 +243,20 @@ D1. Блокуємо акаунт, а не IP:
 <div>
 <h3>Як усе пов'язано</h3>
 <p>Один ідентифікатор пов'язує правило, очікування, код і тест.</p>
-<pre tabindex="0">design/auth.design.md
+<pre tabindex="0">deck/shop/auth/design.deck
   R2. Після 5 невдалих спроб поспіль
       вхід блокується на 15 хвилин.
 
-expect/auth.expect.md
+deck/shop/auth/expect.deck
   E2. Given 5 невдалих спроб поспіль
       When  минула 1 хвилина
       Then  вхід усе ще заблоковано
 
 src/auth.ts
-  // @deck AUTH.R2
+  // @deck SHOP-AUTH.R2
 
 src/auth.test.ts
-  // @deck AUTH.E2</pre>
+  // @deck SHOP-AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -248,9 +268,9 @@ src/auth.test.ts
 <p>Показує, що не так, як виправити і де саме.</p>
 <pre tabindex="0">$ deck check
 
-✗ AUTH.E2 has no test
-  Fix: add a test: // @deck AUTH.E2
-  expect/auth.expect.md:12
+✗ SHOP-AUTH.E2 has no test
+  Fix: add a test: // @deck SHOP-AUTH.E2
+  deck/shop/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -279,7 +299,7 @@ results: junit.xml</pre>
 <section class="doc" id="action">
 <h2>GitHub Action</h2>
 <div>
-<p>Перевіряє кожен pull request: апруви, тести і, якщо додати ключ, AI-рев'ю. Збережи як <code>.github/workflows/deck.yml</code> або візьми зі стартового набору. Там є й файл, який повторює перевірку після кожного рев'ю.</p>
+<p>Перевіряє кожен pull request: апруви й тести. Секрети не потрібні. Збережи як <code>.github/workflows/deck.yml</code> або візьми зі стартового набору. Кожен action закріплено за повним комітом, тому його код не зміниться непомітно. У наборі є ще два файли: <code>deck-again.yml</code> повторює перевірку після рев'ю, а <code>deck-review.yml</code> — це AI-рев'ю.</p>
 <pre tabindex="0">name: deck
 on: pull_request
 permissions:
@@ -289,25 +309,24 @@ jobs:
   deck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@v0.0.1
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.0.2
         id: deck
-        with:
-          # Optional: AI review
-          anthropic-key: ${{ secrets.ANTHROPIC_API_KEY }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
         with:
           name: deck-report
           path: ${{ steps.deck.outputs.report }}</pre>
+<h3>AI-рев'ю вимкнено</h3>
+<p>Воно передає твій <code>ANTHROPIC_API_KEY</code> в action DECK і надсилає код у Claude API. Щоб увімкнути, додай цей секрет і змінну репозиторію <code>DECK_AI_REVIEW</code> зі значенням <code>true</code>. Запускається лише тоді, коли pull request змінює <code>deck/</code> або файли з <code>@deck</code>.</p>
 <h3>Як заблокувати мердж</h3>
 <ol>
 <li>У репозиторії відкрий Settings, Rules, Rulesets і створи правило для головної гілки.</li>
 <li>Увімкни «Require status checks to pass» і додай <code>deck</code>.</li>
-<li>Увімкни «Require review from Code Owners» і признач людей власниками <code>design/</code> та <code>expect/</code> у файлі CODEOWNERS.</li>
+<li>Увімкни «Require review from Code Owners» і признач людей власниками <code>deck/</code> у файлі CODEOWNERS.</li>
 </ol>
 </div>
 </section>
@@ -324,7 +343,7 @@ jobs:
 </main>
 
 <footer>
-<p>Версія 0.0.1. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>Версія 0.0.2. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>

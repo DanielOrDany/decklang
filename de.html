@@ -265,19 +265,19 @@ test("der sechste Kaffee ist gratis", () =&gt; {
 <div class="kind-new">
 <pre class="prompt" tabindex="0">Starte dieses Projekt mit DECK.
 
-1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht.
+1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht. Ersetze in deck.yaml name durch den Namen dieses Projekts.
 2. Lies DECK.md und halte dich daran.
 3. Frag mich, welche Funktion zuerst beschrieben werden soll.
-4. Schreibe design und expect dafür als Entwurf.
+4. Lege deck/&lt;module&gt;/&lt;feature&gt;/ mit Entwürfen von design.deck und expect.deck an.
 5. Halte an und zeig mir den Entwurf. Schreibe keinen Code, bis ein Mensch ihn freigibt.
 
 Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved. Das tun nur Menschen.</pre>
 <details>
 <summary>Ich mache es lieber von Hand</summary>
 <ol>
-<li>Lege die Ordner <code>design</code>, <code>expect</code> und <code>src</code> sowie eine Datei <code>deck.yaml</code> an.</li>
+<li>Lege das Starterpaket ins Hauptverzeichnis des Projekts. Ersetze in <code>deck.yaml</code> <code>name</code> durch den Namen deines Projekts.</li>
 <li>Lege <a href="DECK.md" hreflang="en" download>DECK.md</a> (die Regeln für KI-Agenten, auf Englisch) ins Hauptverzeichnis des Projekts. Verweise in der Anweisungsdatei deines Agenten darauf, zum Beispiel in <code>CLAUDE.md</code> oder <code>AGENTS.md</code>.</li>
-<li>Beschreibe eine Funktion: ihre Regeln und Erwartungen. Der Agent darf beim Entwurf helfen.</li>
+<li>Lege <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> an und beschreibe eine Funktion: Regeln in <code>design.deck</code>, Erwartungen in <code>expect.deck</code>. Der Agent darf beim Entwurf helfen.</li>
 <li>Lass eine zweite Person den Entwurf prüfen und freigeben.</li>
 <li>Erst jetzt darf der Agent Code und Tests schreiben.</li>
 </ol>
@@ -288,17 +288,17 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 <div class="kind-old">
 <pre class="prompt" tabindex="0">Füge DECK zu diesem Projekt hinzu. Ändere den vorhandenen Code nicht.
 
-1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht. Gibt es AGENTS.md oder CLAUDE.md schon, ergänze dort die Zeilen zu DECK.
-2. Lies DECK.md und halte dich daran. Behalte die Ordner, die das Projekt schon hat.
+1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht. Gibt es AGENTS.md oder CLAUDE.md schon, ergänze dort die Zeilen zu DECK. Mach dasselbe mit .gitattributes und .vscode/settings.json. Ersetze in deck.yaml name durch den Namen dieses Projekts und setze mode: adopt.
+2. Lies DECK.md und halte dich daran. Halte alle DECK-Dateien in deck/, nicht neben dem Code.
 3. Finde den riskantesten Teil: Zahlungen, Zugriffe oder persönliche Daten. Bitte mich, deine Wahl zu bestätigen.
-4. Beschreibe als Entwurf, was dieser Code heute tut. Liste getrennt auf, was nach einem Fehler aussieht.
+4. Beschreibe in deck/&lt;module&gt;/&lt;feature&gt;/ als Entwurf, was dieser Code heute tut. Liste getrennt auf, was nach einem Fehler aussieht.
 5. Halte an und zeig mir den Entwurf. Schreibe keinen Code, bis ein Mensch ihn freigibt.
 
 Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved. Das tun nur Menschen.</pre>
 <details>
 <summary>Ich mache es lieber von Hand</summary>
 <ol>
-<li>Schreib nichts neu. Lege <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> und <code>expect</code> neben den vorhandenen Code.</li>
+<li>Schreib nichts neu. Lege <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code> und den Ordner <code>deck/</code> dazu. Trage in <code>deck.yaml</code> den Namen deines Projekts und <code>mode: adopt</code> ein.</li>
 <li>Wähle den riskantesten Teil: Zahlungen, Zugriffsrechte oder personenbezogene Daten.</li>
 <li>Lass den Agenten als Entwurf beschreiben, was dieser Code heute tut, ohne ihn zu ändern.</li>
 <li>Entscheide, ob er so funktionieren soll. Korrigiere den Entwurf und gib ihn frei.</li>
@@ -344,7 +344,7 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 </main>
 
 <footer>
-<p>Version 0.0.1. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>. <a href="changes-de.html">Änderungen und Geschichte</a></p>
+<p>Version 0.0.2. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>. <a href="changes-de.html">Änderungen und Geschichte</a></p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

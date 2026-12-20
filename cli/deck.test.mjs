@@ -14,7 +14,7 @@ const here = import.meta.dirname
 const design = (o = {}) => ['---', 'id: AUTH', `status: ${o.status ?? 'approved'}`, `owner: ${o.owner ?? '"@oleh"'}`, `reviewed_by: ${o.reviewer ?? '"@maria"'}`, '---', '# Login', '## Rules', ...(o.rules ?? ['- **R1.** Only the correct password works.'])].join('\n') + '\n'
 const expectation = n => `## E${n} -> AUTH.R${n}\n- **Given** a\n- **When** b\n- **Then** c\n`
 const expects = (...n) => '---\ndesign: AUTH\n---\n' + n.map(expectation).join('\n')
-const good = () => ({ 'design/auth.design.md': design(), 'expect/auth.expect.md': expects(1), 'src/auth.js': '// @deck AUTH.R1\nlet a\n', 'src/auth.test.js': '// @deck AUTH.E1\nlet a\n' })
+const good = () => ({ 'deck/web/auth/design.deck': design(), 'deck/web/auth/expect.deck': expects(1), 'src/auth.js': '// @deck AUTH.R1\nlet a\n', 'src/auth.test.js': '// @deck AUTH.E1\nlet a\n' })
 
 function write(dir, files) {
   for (const [f, text] of Object.entries(files)) {
@@ -71,15 +71,15 @@ test('exit codes: 0 clean, 1 violation, 2 could not run', t => {
 // @deck CLI.E2
 test('an approved design needs an owner and a different reviewer', t => {
   for (const [o, code] of [[{ owner: '' }, 'no-owner'], [{ reviewer: '' }, 'no-reviewer'], [{ reviewer: '"@Oleh"' }, 'self-review'], [{ status: 'done' }, 'bad-status']]) {
-    const r = check(project(t, { ...good(), 'design/auth.design.md': design(o) }))
-    assert.equal(r.code, 1, r.out); has(r, 'error', code, 'design/auth.design.md:1')
+    const r = check(project(t, { ...good(), 'deck/web/auth/design.deck': design(o) }))
+    assert.equal(r.code, 1, r.out); has(r, 'error', code, 'deck/web/auth/design.deck:1')
   }
 })
 
 // @deck CLI.E3
 test('code for a draft is an error with its file and line', t => {
   for (const status of ['draft', 'review']) {
-    const r = check(project(t, { ...good(), 'design/auth.design.md': design({ status }) }))
+    const r = check(project(t, { ...good(), 'deck/web/auth/design.deck': design({ status }) }))
     assert.equal(r.code, 1); has(r, 'error', 'not-approved', 'src/auth.js:1')
   }
 })
@@ -87,7 +87,7 @@ test('code for a draft is an error with its file and line', t => {
 // @deck CLI.E4
 test('wrong annotations are errors', t => {
   const files = good()
-  files['design/auth.design.md'] = design({ rules: ['- **R1.** Works.', '- **R2.** (removed) Old rule.'] })
+  files['deck/web/auth/design.deck'] = design({ rules: ['- **R1.** Works.', '- **R2.** (removed) Old rule.'] })
   files['src/a.js'] = ['// @deck AUTH.R9', '// @deck AUTH.R2', '// @deck auth', '// @deck PAY.R1'].join('\n')
   const r = check(project(t, files))
   has(r, 'error', 'unknown-id', 'src/a.js:1'); has(r, 'error', 'removed-id', 'src/a.js:2'); has(r, 'error', 'bad-annotation', 'src/a.js:3'); has(r, 'error', 'unknown-id', 'src/a.js:4')
@@ -96,15 +96,15 @@ test('wrong annotations are errors', t => {
 // @deck CLI.E5
 test('code without a test is an error, a rule without code is a warning', t => {
   const files = good()
-  files['design/auth.design.md'] = design({ rules: ['- **R1.** One.', '- **R2.** Two.'] })
-  files['expect/auth.expect.md'] = expects(1, 2)
+  files['deck/web/auth/design.deck'] = design({ rules: ['- **R1.** One.', '- **R2.** Two.'] })
+  files['deck/web/auth/expect.deck'] = expects(1, 2)
   assert.equal(check(project(t, files)).code, 0)
-  has(check(project(t, files)), 'warning', 'not-implemented', 'design/auth.design.md:10')
+  has(check(project(t, files)), 'warning', 'not-implemented', 'deck/web/auth/design.deck:10')
   files['src/auth.test.js'] = 'let a'
   const r = check(project(t, files))
-  assert.equal(r.code, 1); has(r, 'error', 'not-tested', 'expect/auth.expect.md:4')
-  files['expect/auth.expect.md'] = expects(1)
-  has(check(project(t, files)), 'error', 'rule-without-expectation', 'design/auth.design.md:10')
+  assert.equal(r.code, 1); has(r, 'error', 'not-tested', 'deck/web/auth/expect.deck:4')
+  files['deck/web/auth/expect.deck'] = expects(1)
+  has(check(project(t, files)), 'error', 'rule-without-expectation', 'deck/web/auth/design.deck:10')
 })
 
 // @deck CLI.E6
@@ -124,13 +124,13 @@ test('old code without an annotation is a warning, new code is an error', t => {
 test('an approved rule cannot disappear, and a changed one is shown to a human', t => {
   // The project lives in a subfolder, as in a monorepo
   const root = project(t, {}), dir = path.join(root, 'app')
-  write(dir, { ...good(), 'design/auth.design.md': design({ rules: ['- **R1.** One.', '- **R2.** Two.'] }), 'expect/auth.expect.md': expects(1, 2) })
+  write(dir, { ...good(), 'deck/web/auth/design.deck': design({ rules: ['- **R1.** One.', '- **R2.** Two.'] }), 'deck/web/auth/expect.deck': expects(1, 2) })
   commit(root, 1)
-  write(dir, { 'design/auth.design.md': design({ rules: ['- **R1.** Changed.'] }), 'expect/auth.expect.md': expects(1) })
+  write(dir, { 'deck/web/auth/design.deck': design({ rules: ['- **R1.** Changed.'] }), 'deck/web/auth/expect.deck': expects(1) })
   const r = check(dir, '--base', 'main')
-  assert.equal(r.code, 1); has(r, 'error', 'item-disappeared', 'design/auth.design.md'); has(r, 'notice', 'approved-text-changed', 'design/auth.design.md:9')
-  write(dir, { 'design/auth.design.md': null })
-  write(dir, { 'design/x.design.md': design().replace('AUTH', 'X') })
+  assert.equal(r.code, 1); has(r, 'error', 'item-disappeared', 'deck/web/auth/design.deck'); has(r, 'notice', 'approved-text-changed', 'deck/web/auth/design.deck:9')
+  write(dir, { 'deck/web/auth/design.deck': null })
+  write(dir, { 'deck/web/x/design.deck': design().replace('AUTH', 'X') })
   has(check(dir, '--base', 'main'), 'error', 'design-disappeared')
 })
 
@@ -155,13 +155,13 @@ test('the action fails, points to the line and fails closed without the base bra
   const blind = run({ GITHUB_BASE_REF: 'main' })
   assert.equal(blind.code, 2); assert.match(blind.out, /^::error .*fetch-depth: 0/m)
   // Text from a pull request must not become a workflow command
-  write(dir, { 'design/auth.design.md': design({ status: 'x%0A::set-env name=A::b' }) })
+  write(dir, { 'deck/web/auth/design.deck': design({ status: 'x%0A::set-env name=A::b' }) })
   assert.doesNotMatch(run({ INPUT_BASE: 'main' }).out, /^::set-env/m)
 })
 
 // @deck CLI.E10
 test('the report shows everything and is one safe file', t => {
-  const html = report(project(t, { ...good(), 'design/auth.design.md': design({ rules: ['- **R1.** <script>alert(1)</script> & <img src=x>'] }) }))
+  const html = report(project(t, { ...good(), 'deck/web/auth/design.deck': design({ rules: ['- **R1.** <script>alert(1)</script> & <img src=x>'] }) }))
   for (const s of ['AUTH', 'R1', 'E1', 'src/auth.js:1', 'src/auth.test.js:1', '@oleh', '@maria', '100%']) assert.ok(html.includes(s), s)
   assert.ok(html.includes('&#60;script&#62;'))
   assert.doesNotMatch(html, /<script|<img|<link|<[^>]+\ssrc=|url\(|https?:/i)
@@ -174,7 +174,7 @@ test('a rule changed after its code is stale, and unknown without git', t => {
   fs.rmSync(path.join(dir, 'r.html'))
   commit(dir, 1)
   assert.match(report(dir), /<b>0<\/b>stale/)
-  write(dir, { 'design/auth.design.md': design({ rules: ['- **R1.** A new text.'] }) })
+  write(dir, { 'deck/web/auth/design.deck': design({ rules: ['- **R1.** A new text.'] }) })
   fs.rmSync(path.join(dir, 'r.html')); commit(dir, 2)
   const html = report(dir)
   assert.match(html, /<b>1<\/b>stale/); assert.match(html, /class="tag old">Stale/)
@@ -239,8 +239,8 @@ test('only a human approval of this very text counts', async t => {
 // @deck CLI.E14
 test('every expectation gets the result of its own test', t => {
   const files = good()
-  files['design/auth.design.md'] = design({ rules: [1, 2, 3, 4].map(n => `- **R${n}.** Rule.`) })
-  files['expect/auth.expect.md'] = expects(1, 2, 3, 4)
+  files['deck/web/auth/design.deck'] = design({ rules: [1, 2, 3, 4].map(n => `- **R${n}.** Rule.`) })
+  files['deck/web/auth/expect.deck'] = expects(1, 2, 3, 4)
   files['src/auth.js'] = '// @deck AUTH.R1, AUTH.R2, AUTH.R3, AUTH.R4\n'
   files['src/auth.test.mjs'] = ["import test from 'node:test'", ...['pass', 'fail', 'skip'].flatMap((w, i) => [`// @deck AUTH.E${i + 1}`, `test${w === 'skip' ? '.skip' : ''}('it will ${w} & "${w}"', () => { ${w === 'fail' ? 'throw new Error(1)' : ''} })`]), '// @deck AUTH.E4', "// test('gone')", "if (process.env.ANTHROPIC_API_KEY || process.env.GH_TOKEN) process.stdout.write('LEAK')"].join('\n')
   delete files['src/auth.test.js']
@@ -288,25 +288,103 @@ test('the same problem is shown once, with a fix and the places', t => {
 // @deck CLI.E16
 test('the advice names the ID that is missing', t => {
   const files = good()
-  files['expect/auth.expect.md'] = expects(1, 2).replace('AUTH.R2', 'AUTH.R1')
+  files['deck/web/auth/expect.deck'] = expects(1, 2).replace('AUTH.R2', 'AUTH.R1')
   assert.match(check(project(t, files)).out, /AUTH\.E2 has no test.*\n  Fix: add a test: \/\/ @deck AUTH\.E2\n/)
 })
 
-// @deck CLI.E17
-test('designs can live in any folder', t => {
-  const g = good(), files = { 'apps/web/src/auth/auth.design.md': g['design/auth.design.md'], 'apps/web/src/auth/auth.expect.md': g['expect/auth.expect.md'], 'apps/web/src/auth/auth.js': g['src/auth.js'], 'apps/web/src/auth/tests/a.js': g['src/auth.test.js'], 'docs/design/pay.design.md': design({ status: 'draft' }).replace('AUTH', 'PAY'), 'node_modules/x/y.design.md': 'bad' }
-  const dir = project(t, files)
-  assert.equal(loadProject(dir).designs.length, 2)
-  const r = check(dir)
-  assert.equal(r.code, 0, r.out)
-  write(dir, { 'apps/api/auth.design.md': design() })
-  has(check(dir), 'error', 'duplicate-id')
+// @deck CLI.E19
+test('DECK files live only in deck/<module>/<feature>/', t => {
+  const ok = good()
+  assert.equal(check(project(t, { ...ok, 'deck/README.md': 'map' })).out, '✓ No problems\n')
+  for (const [file, code] of [['src/design.deck', 'misplaced'], ['deck/web/auth/notes.md', 'unexpected-file'], ['deck/web/auth/code.js', 'unexpected-file'], ['deck/web/auth/login.deck', 'unexpected-file'], ['deck/web/design.deck', 'bad-folder'], ['deck/web/a/b/design.deck', 'bad-folder'], ['deck/api/My_Pay/design.deck', 'bad-folder']]) {
+    const r = check(project(t, { ...ok, [file]: design({ status: 'draft' }).replace('AUTH', 'PAY') }))
+    assert.equal(r.code, 1, r.out); has(r, 'error', code, file)
+  }
+  assert.match(check(project(t, { ...ok, 'src/expect.deck': 'x' })).out, /move to deck\/<module>\/<feature>\//)
+  has(check(project(t, { ...ok, 'deck/api/auth/design.deck': design(), 'deck/api/auth/expect.deck': expects(1) })), 'error', 'duplicate-id')
+  // Another root
+  const moved = { 'deck.yaml': 'root: docs/deck/\n', 'src/auth.js': ok['src/auth.js'], 'src/auth.test.js': ok['src/auth.test.js'], 'docs/deck/web/auth/design.deck': design(), 'docs/deck/web/auth/expect.deck': expects(1) }
+  assert.equal(check(project(t, moved)).out, '✓ No problems\n')
+  for (const bad of ['..', '.', '/tmp', '../x']) assert.equal(check(project(t, { ...ok, 'deck.yaml': `root: ${bad}\n` })).code, 2, bad)
+})
+
+// @deck CLI.E20
+test('a feature has both files, and they name the same design', t => {
+  has(check(project(t, { ...good(), 'deck/web/auth/expect.deck': null })), 'error', 'no-expect-file', 'deck/web/auth/design.deck')
+  has(check(project(t, { ...good(), 'deck/web/auth/design.deck': null })), 'error', 'no-design-file', 'deck/web/auth/expect.deck')
+  const r = check(project(t, { ...good(), 'deck/web/auth/expect.deck': expects(1).replace('design: AUTH', 'design: PAY') }))
+  assert.equal(r.code, 1); has(r, 'error', 'design-mismatch', 'deck/web/auth/expect.deck')
+})
+
+// @deck CLI.E21
+test('a code path must exist once the feature has code', t => {
+  const withCode = (v, status) => design({ status }).replace('id: AUTH', `id: AUTH\ncode: ${v}`)
+  assert.equal(check(project(t, { ...good(), 'deck/web/auth/design.deck': withCode('[src, src/auth.js]') })).out, '✓ No problems\n')
+  const r = check(project(t, { ...good(), 'deck/web/auth/design.deck': withCode('[src, lib]') }))
+  assert.equal(r.code, 1); has(r, 'error', 'no-code-path'); assert.match(r.out, /"lib" does not exist/)
+  const early = check(project(t, { 'deck/web/auth/design.deck': withCode('[lib]', 'draft'), 'deck/web/auth/expect.deck': expects(1) }))
+  assert.equal(early.code, 0, early.out); has(early, 'warning', 'no-code-path')
+  has(check(project(t, { ...good(), 'deck/web/auth/design.deck': withCode('[../..]') })), 'error', 'no-code-path')
+})
+
+const old = () => ({ 'design/auth.design.md': design(), 'expect/auth.expect.md': expects(1), 'apps/api/base/src/routes/users/data.design.md': design({ status: 'draft' }).replace('AUTH', 'BASE-DATA-ACCESS'), 'apps/api/base/src/routes/users/data.expect.md': expects(1).replaceAll('AUTH', 'BASE-DATA-ACCESS'), 'apps/shop/src/pay/pay.design.md': design({ status: 'draft' }).replace('AUTH', 'PAY'), 'apps/shop/src/pay/pay.expect.md': expects(1).replaceAll('AUTH', 'PAY'), 'src/auth.js': '// @deck AUTH.R1\n', 'src/auth.test.js': '// @deck AUTH.E1\n' })
+const tree = dir => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(dir, path.join(e.parentPath ?? e.path, e.name)).replaceAll('\\', '/')).filter(f => !f.startsWith('.git/')).sort()
+
+// @deck CLI.E22
+test('files of an older DECK still work and give a warning', t => {
+  const r = check(project(t, old()))
+  assert.equal(r.code, 0, r.out); has(r, 'warning', 'old-layout', 'design/auth.design.md')
+  assert.match(r.out, /move to deck\/<module>\/<feature>\/\n  Fix: run "deck migrate"/)
+  // The old files are still checked
+  assert.equal(check(project(t, { ...old(), 'src/auth.test.js': null })).code, 1)
+})
+
+// @deck CLI.E23
+test('migrate shows the plan first and moves files only with --write', t => {
+  const dir = project(t, old())
+  commit(dir, 1)
+  const before = tree(dir), text = fs.readFileSync(path.join(dir, 'design/auth.design.md'), 'utf8')
+  const run = (d, ...a) => node('deck.mjs', ['migrate', d, ...a])
+  const dry = run(dir)
+  assert.equal(dry.code, 0, dry.out); assert.deepEqual(tree(dir), before)
+  assert.match(dry.out, /design\/auth\.design\.md\n  -> deck\/auth\/auth\/design\.deck/); assert.match(dry.out, /Nothing was moved/)
+  assert.equal(run(dir, '--write').code, 0)
+  assert.deepEqual(tree(dir), ['deck/auth/auth/design.deck', 'deck/auth/auth/expect.deck', 'deck/base/data-access/design.deck', 'deck/base/data-access/expect.deck', 'deck/shop/pay/design.deck', 'deck/shop/pay/expect.deck', 'src/auth.js', 'src/auth.test.js'])
+  assert.equal(fs.readFileSync(path.join(dir, 'deck/auth/auth/design.deck'), 'utf8'), text)
+  assert.equal(fs.existsSync(path.join(dir, 'design')), false)
+  // The approved design did not disappear, it moved
+  assert.equal(check(dir, '--base', 'main').out, '✓ No problems\n')
+  assert.match(run(dir).out, /Nothing to move/)
+  // One problem stops everything
+  for (const bad of [{ 'deck/auth/auth/design.deck': design() }, { 'lost.expect.md': expects(1).replaceAll('AUTH', 'GONE') }, { 'more/auth.expect.md': expects(1) }]) {
+    const d = project(t, { ...old(), ...bad }), was = tree(d), r = run(d, '--write')
+    assert.equal(r.code, 1, r.out); assert.deepEqual(tree(d), was)
+  }
+  assert.equal(node('deck.mjs', ['check', dir, '--write']).code, 2)
+})
+
+// @deck CLI.E24
+test('mode: adopt does not block code that DECK does not describe yet', t => {
+  const dir = project(t, { ...good(), 'deck.yaml': 'mode: adopt\n' })
+  commit(dir, 1)
+  write(dir, { 'src/new.js': '// @deck LATER.R1\n', 'src/plain.js': 'let a' })
+  const r = check(dir, '--base', 'main')
+  assert.equal(r.code, 0, r.out); has(r, 'warning', 'no-annotation', 'src/plain.js:1'); has(r, 'warning', 'unknown-id', 'src/new.js:1')
+  // A feature that is in deck/ is checked in full
+  write(dir, { 'src/auth.test.js': 'let a' })
+  has(check(dir), 'error', 'not-tested')
+  write(dir, { 'deck.yaml': 'mode: strict\n' })
+  has(check(dir, '--base', 'main'), 'error', 'no-annotation', 'src/plain.js:1')
+  write(dir, { 'deck.yaml': 'mode: adpt\n' })
+  assert.equal(check(dir).code, 2)
+  const empty = check(project(t, { 'deck.yaml': 'mode: adopt\n', 'src/a.js': 'let a' }))
+  assert.equal(empty.code, 0, empty.out); has(empty, 'warning', 'no-designs')
 })
 
 // @deck CLI.E18
 test('Windows line endings, spaces and other alphabets change nothing', t => {
   const win = s => s.replace(/\n/g, '\r\n')
-  const files = { 'deck.yaml': win('name: x\ntest: node --test --test-reporter=junit --test-reporter-destination=junit.xml "мій код/вхід.test.mjs"\nresults: junit.xml\n'), 'мій код/auth.design.md': '\uFEFF' + win(design()), 'мій код/auth.expect.md': '\uFEFF' + win(expects(1)), 'мій код/вхід.js': win('// @deck AUTH.R1\nlet a\n'), 'мій код/вхід.test.mjs': win("import test from 'node:test'\n// @deck AUTH.E1\ntest('вхід працює', () => {})\n") }
+  const files = { 'deck.yaml': win('name: x\ntest: node --test --test-reporter=junit --test-reporter-destination=junit.xml "мій код/вхід.test.mjs"\nresults: junit.xml\n'), 'deck/web/auth/design.deck': '\uFEFF' + win(design()), 'deck/web/auth/expect.deck': '\uFEFF' + win(expects(1)), 'мій код/вхід.js': win('// @deck AUTH.R1\nlet a\n'), 'мій код/вхід.test.mjs': win("import test from 'node:test'\n// @deck AUTH.E1\ntest('вхід працює', () => {})\n") }
   const dir = project(t, files)
   for (const inGit of [false, true]) {
     if (inGit) { write(dir, { '.gitignore': 'junit.xml\nr.html\n' }); commit(dir, 1) }

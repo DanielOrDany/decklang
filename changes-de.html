@@ -60,6 +60,27 @@
 <h2>Versionen</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.2">
+<div>
+<h3>0.0.2</h3>
+<p><time datetime="2026-12-20T22:45+02:00">20. Dezember 2026<br>22:45 Uhr, Kiewer Zeit</time></p>
+</div>
+<div>
+<h4>Ein Ordner und die Endung .deck</h4>
+<ul>
+<li>Alle DECK-Dateien liegen jetzt in <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>. Das ersetzt die Regel aus 0.0.1, die jeden Ordner erlaubte.</li>
+<li>Die Dateien heißen <code>design.deck</code> und <code>expect.deck</code>. Innen steht dasselbe Markdown.</li>
+<li>Neues Feld <code>code</code> in <code>design.deck</code>: wo der Code der Funktion liegt.</li>
+<li>Neue Einstellungen in <code>deck.yaml</code>: <code>root</code> und <code>mode</code>. <code>mode: adopt</code> hilft, DECK in ein Projekt einzubauen, das schon Code hat.</li>
+<li><a href="docs-de.html#migrate">deck migrate</a> zeigt, wohin alte Dateien kommen, und verschiebt sie mit <code>--write</code>.</li>
+<li>Alte Dateien geben eine Warnung. Ab 0.1.0 sind sie ein Fehler.</li>
+<li><a href="docs-de.html#check">deck check</a> findet eine fehlende Datei des Paars, eine falsche <code>id</code>, einen fehlenden Codepfad und DECK-Dateien am falschen Ort.</li>
+<li>Agenten laden das Werkzeug nicht mehr selbst herunter: Sie starten <code>deck check</code> nur, wenn es installiert ist.</li>
+<li>Das Starterpaket braucht keine Secrets. Seine Actions sind auf einen Commit festgelegt, und das KI-Review ist ausgeschaltet.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.1">
 <div>
 <h3>0.0.1</h3>
@@ -113,7 +134,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.1. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.0.2. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

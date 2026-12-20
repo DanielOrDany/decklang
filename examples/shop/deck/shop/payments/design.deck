@@ -1,8 +1,9 @@
 ---
-id: PAYMENTS
+id: SHOP-PAYMENTS
 status: review
 owner: "@oleh"
 reviewed_by:
+code:
 ---
 
 # Payments

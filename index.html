@@ -265,19 +265,19 @@ test("the sixth coffee is free", () =&gt; {
 <div class="kind-new">
 <pre class="prompt" tabindex="0">Start this project with DECK.
 
-1. Download https://www.decklang.dev/deck-starter.zip and put the files from its deck-starter folder into the project root. Do not overwrite my files.
+1. Download https://www.decklang.dev/deck-starter.zip and put the files from its deck-starter folder into the project root. Do not overwrite my files. In deck.yaml, replace name with the name of this project.
 2. Read DECK.md and follow it.
 3. Ask me which feature to describe first.
-4. Write its design and expectations as a draft.
+4. Create deck/&lt;module&gt;/&lt;feature&gt;/ with drafts of design.deck and expect.deck.
 5. Stop and show me the draft. Write no code until a human approves it.
 
 Never fill in owner or reviewed_by and never set the status approved. Only humans do that.</pre>
 <details>
 <summary>I would rather do it by hand</summary>
 <ol>
-<li>Create the folders <code>design</code>, <code>expect</code> and <code>src</code>, and a <code>deck.yaml</code> file.</li>
+<li>Put the starter kit in the project root. In <code>deck.yaml</code>, replace <code>name</code> with the name of your project.</li>
 <li>Put <a href="DECK.md" download>DECK.md</a> (the rules for AI agents) in the project root. Refer to it from your agent's instructions file, such as <code>CLAUDE.md</code> or <code>AGENTS.md</code>.</li>
-<li>Describe one feature: its rules and expectations. The agent may help with the draft.</li>
+<li>Create <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> and describe one feature: rules in <code>design.deck</code>, expectations in <code>expect.deck</code>. The agent may help with the draft.</li>
 <li>Have a second person review and approve it.</li>
 <li>Only now let the agent write the code and tests.</li>
 </ol>
@@ -288,17 +288,17 @@ Never fill in owner or reviewed_by and never set the status approved. Only human
 <div class="kind-old">
 <pre class="prompt" tabindex="0">Add DECK to this project. Do not change the existing code.
 
-1. Download https://www.decklang.dev/deck-starter.zip and put the files from its deck-starter folder into the project root. Do not overwrite my files. If AGENTS.md or CLAUDE.md already exists, add the DECK lines to it.
-2. Read DECK.md and follow it. Keep the folders this project already has.
+1. Download https://www.decklang.dev/deck-starter.zip and put the files from its deck-starter folder into the project root. Do not overwrite my files. If AGENTS.md or CLAUDE.md already exists, add the DECK lines to it. Do the same with .gitattributes and .vscode/settings.json. In deck.yaml, replace name with the name of this project and set mode: adopt.
+2. Read DECK.md and follow it. Keep all DECK files in deck/, not next to the code.
 3. Find the riskiest part: payments, access or personal data. Ask me to confirm your choice.
-4. Describe as a draft what this code does today. List what looks wrong separately.
+4. In deck/&lt;module&gt;/&lt;feature&gt;/, describe as a draft what this code does today. List what looks wrong separately.
 5. Stop and show me the draft. Write no code until a human approves it.
 
 Never fill in owner or reviewed_by and never set the status approved. Only humans do that.</pre>
 <details>
 <summary>I would rather do it by hand</summary>
 <ol>
-<li>Don't rewrite anything. Add <a href="DECK.md" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> and <code>expect</code> next to your current code.</li>
+<li>Don't rewrite anything. Add <a href="DECK.md" download>DECK.md</a>, <code>deck.yaml</code> and the folder <code>deck/</code>. In <code>deck.yaml</code>, put the name of your project and <code>mode: adopt</code>.</li>
 <li>Pick the riskiest part: payments, access or personal data.</li>
 <li>Ask the agent to describe what that code does today, as a draft, without changing it.</li>
 <li>Decide whether it should work that way. Correct the draft and approve it.</li>
@@ -344,7 +344,7 @@ Never fill in owner or reviewed_by and never set the status approved. Only human
 </main>
 
 <footer>
-<p>Version 0.0.1. Published <time datetime="2026-12-20">December 20, 2026</time>. <a href="changes.html">Changes and history</a></p>
+<p>Version 0.0.2. Published <time datetime="2026-12-20">December 20, 2026</time>. <a href="changes.html">Changes and history</a></p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

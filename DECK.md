@@ -17,15 +17,57 @@ You are the one who carries out the work, not the owner. You may write texts, co
 ## 1. Project structure
 
 ```
-design/   # how it should work         — <name>.design.md
-expect/   # what should come out (QA)  — <name>.expect.md
-src/      # code and tests
-deck.yaml # project config
+deck/
+  README.md              # a map: which modules there are and who answers for them
+  <module>/              # a part of the system: base, payments…
+    <feature>/           # one feature
+      design.deck        # how it should work
+      expect.deck        # what should come out (QA)
+deck.yaml                # project config
+DECK.md                  # these rules
+AGENTS.md, CLAUDE.md     # instructions for agents
 ```
 
-- `design/` and `expect/` hold only Markdown with frontmatter. Do not put code there.
-- One feature = one pair of files with the same `<name>`.
-- The folders may be different. `*.design.md` and `*.expect.md` can live next to the code of their module. The `id` connects them, so it is unique in the whole project. Follow the structure the project already has.
+- All DECK files live only in `deck/`. Never put them next to the code. The folder can have another name if `root` in `deck.yaml` says so.
+- One feature = one folder `deck/<module>/<feature>/` with exactly two files: `design.deck` and `expect.deck`.
+- Folder names use small letters and hyphens: `data-access`.
+- `deck/` holds no code, only `.deck` files and `README.md`.
+- Do not rename or move folders in `deck/` without the consent of a human. The path is a part of the history of decisions.
+
+### The `.deck` file
+
+A `.deck` file is Markdown with frontmatter. Open it with any editor. GitHub shows it as highlighted text, not as a rendered page like `.md`.
+
+`design.deck` starts with:
+
+```
+---
+id: BASE-DATA-ACCESS
+status: draft
+owner:
+reviewed_by:
+code: [apps/api/base/src/routes/users, apps/api/base/src/routes/employees]
+---
+```
+
+`code` lists the files or folders with the code of this feature, because the design does not lie next to it. Leave it empty while there is no code.
+
+`expect.deck` starts with the `id` of the design in the same folder:
+
+```
+---
+design: BASE-DATA-ACCESS
+owner:
+---
+```
+
+### Adding DECK to a project
+
+1. Put the files of the starter kit in the project root. If a file already exists, do not overwrite it: add the missing lines to it. This includes `AGENTS.md`, `CLAUDE.md`, `.gitattributes` and `.vscode/settings.json`.
+2. In `deck.yaml`, replace `name` with the name of the project.
+3. In a project that already has code, set `mode: adopt`: code that DECK does not describe yet gives only a warning. In a new project keep `mode: strict`.
+4. Add the first feature to the map in `deck/README.md` and delete `deck/example/`.
+5. If the project has `*.design.md` and `*.expect.md` files from an older version, show the human the plan of `deck migrate`. Run `deck migrate --write` only after they agree.
 
 ---
 
@@ -33,11 +75,11 @@ deck.yaml # project config
 
 Before any code change, follow these steps **in order**:
 
-1. **Read** `deck.yaml`, the relevant `design/<name>.design.md` and `expect/<name>.expect.md`.
+1. **Read** `deck.yaml`, then `deck/<module>/<feature>/design.deck` and `expect.deck`.
 2. **Check the status** of the design:
    - `approved` → you may write code.
    - `draft` or `review` → **do not write** code. You may help improve the design, but start implementing only after `approved`.
-   - the design does not exist → **do not write code**. Create a draft design (status `draft`) and expect, leave `owner` empty, and ask a human to review and approve it.
+   - the design does not exist → **do not write code**. Create the folder `deck/<module>/<feature>/` with drafts of `design.deck` and `expect.deck` (status `draft`, `owner` and `reviewed_by` empty), and ask a human to review and approve them. If it is not clear which module the feature belongs to, ask the human.
 3. **Find the rules** that apply to the task (`AUTH.R1`, `AUTH.R2`…). If the task requires behaviour that no rule describes, **stop** and propose adding a rule to the design. Do not invent behaviour yourself.
 4. **Implement** only what the rules describe. Nothing beyond that.
 5. **Annotate the code** and **write tests** (section 4).
@@ -47,7 +89,7 @@ Before any code change, follow these steps **in order**:
 
 ## 3. Identifiers
 
-- A design has an `id` in capital letters: `AUTH`, `PAYMENTS`.
+- A design has an `id` in capital letters, unique in the whole project: `AUTH`, `PAYMENTS`. The recommended form is `<MODULE>-<FEATURE>`: `BASE-DATA-ACCESS`.
 - Rules: `R1, R2…`, decisions: `D1, D2…`, expectations: `E1, E2…`.
 - Full ID: `AUTH.R1`, `AUTH.E1`, `AUTH.D1`.
 - Numbers are **never reused**. A deleted rule gets the status `removed`; a new rule gets the next free number.
@@ -78,7 +120,7 @@ Never, even if asked:
 - ❌ Write or change code for a design that does not have the status `approved`.
 - ❌ Set or change the `owner` and `reviewed_by` fields, or set the status `approved`. Only humans do this.
 - ❌ Name yourself (the AI) as the owner, the reviewer or the author of a decision `D`.
-- ❌ Change `expect/` files to fit the code. If the code and the expectations disagree, tell the human.
+- ❌ Change `expect.deck` files to fit the code. If the code and the expectations disagree, tell the human.
 - ❌ Silently change rules `R` or decisions `D` in an approved design. Any change to an approved design → its status goes back to `review`, and you tell the human about it.
 - ❌ Rewrite old decisions. A new decision is added as a new `D` with the note "replaces D1".
 - ❌ Add functionality that is not in the rules ("while I was at it, I also…").
@@ -88,17 +130,17 @@ Never, even if asked:
 
 ## 6. Checks before finishing
 
-If the project has the CLI, run:
+If `deck` is installed, run:
 
 ```
 deck check
 ```
 
-The CLI needs no installation: `npx github:DanielOrDany/decklang#v0.0.1 check`.
+If it is not installed, do not download it: check by hand and tell the human. A human can download the program for their system at https://www.decklang.dev/docs.html#start. It works with any programming language.
 
 The task is not finished while `deck check` returns errors.
 
-If there is no CLI yet, check by hand and mark every item in the report:
+Without the CLI, check by hand and mark every item in the report:
 
 - [ ] The design has the status `approved`, an `owner` and a `reviewed_by` (and they are different people).
 - [ ] Every rule `R` has at least one `E` in expect.

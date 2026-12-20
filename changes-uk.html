@@ -60,6 +60,27 @@
 <h2>Версії</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.2">
+<div>
+<h3>0.0.2</h3>
+<p><time datetime="2026-12-20T22:45+02:00">20 грудня 2026 року<br>22:45 за Києвом</time></p>
+</div>
+<div>
+<h4>Одна папка й розширення .deck</h4>
+<ul>
+<li>Усі файли DECK тепер лежать у <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>. Це замінює правило 0.0.1, яке дозволяло будь-яку папку.</li>
+<li>Файли називаються <code>design.deck</code> та <code>expect.deck</code>. Усередині той самий Markdown.</li>
+<li>Нове поле <code>code</code> в <code>design.deck</code>: де лежить код цієї функції.</li>
+<li>Нові налаштування в <code>deck.yaml</code>: <code>root</code> і <code>mode</code>. <code>mode: adopt</code> допомагає додати DECK у проєкт, де вже є код.</li>
+<li><a href="docs-uk.html#migrate">deck migrate</a> показує, як перенести старі файли, а з <code>--write</code> переносить їх.</li>
+<li>Старі файли дають попередження. З 0.1.0 це буде помилка.</li>
+<li><a href="docs-uk.html#check">deck check</a> знаходить відсутній файл пари, неправильний <code>id</code>, неіснуючий шлях до коду й файли DECK не на своєму місці.</li>
+<li>Агенти більше не завантажують інструмент самі: вони запускають <code>deck check</code>, лише якщо його встановлено.</li>
+<li>Стартовий набір не потребує секретів. Його actions закріплено за комітом, а AI-рев'ю вимкнено.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.1">
 <div>
 <h3>0.0.1</h3>
@@ -113,7 +134,7 @@
 </main>
 
 <footer>
-<p>Версія 0.0.1. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>Версія 0.0.2. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>

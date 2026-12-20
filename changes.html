@@ -60,6 +60,27 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.2">
+<div>
+<h3>0.0.2</h3>
+<p><time datetime="2026-12-20T22:45+02:00">December 20, 2026<br>22:45 Kyiv time</time></p>
+</div>
+<div>
+<h4>One folder and the .deck extension</h4>
+<ul>
+<li>All DECK files now live in <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>. This replaces the 0.0.1 rule that allowed any folder.</li>
+<li>The files are called <code>design.deck</code> and <code>expect.deck</code>. Inside is the same Markdown.</li>
+<li>New field <code>code</code> in <code>design.deck</code>: where the code of the feature is.</li>
+<li>New settings in <code>deck.yaml</code>: <code>root</code> and <code>mode</code>. <code>mode: adopt</code> helps to add DECK to a project that already has code.</li>
+<li><a href="docs.html#migrate">deck migrate</a> shows how to move old files and moves them with <code>--write</code>.</li>
+<li>Old files give a warning. From 0.1.0 they will be an error.</li>
+<li><a href="docs.html#check">deck check</a> finds a missing file of the pair, a wrong <code>id</code>, a missing code path and DECK files in the wrong place.</li>
+<li>Agents no longer download the tool themselves: they run <code>deck check</code> only if it is installed.</li>
+<li>The starter kit needs no secrets. Its actions are pinned to a commit, and the AI review is off.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.1">
 <div>
 <h3>0.0.1</h3>
@@ -113,7 +134,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.1. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.0.2. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

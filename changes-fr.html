@@ -60,6 +60,27 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.2">
+<div>
+<h3>0.0.2</h3>
+<p><time datetime="2026-12-20T22:45+02:00">20 décembre 2026<br>22:45, heure de Kiev</time></p>
+</div>
+<div>
+<h4>Un seul dossier et l'extension .deck</h4>
+<ul>
+<li>Tous les fichiers DECK sont maintenant dans <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>. Cela remplace la règle de 0.0.1 qui permettait n'importe quel dossier.</li>
+<li>Les fichiers s'appellent <code>design.deck</code> et <code>expect.deck</code>. À l'intérieur, c'est le même Markdown.</li>
+<li>Nouveau champ <code>code</code> dans <code>design.deck</code> : où se trouve le code de la fonctionnalité.</li>
+<li>Nouveaux réglages dans <code>deck.yaml</code> : <code>root</code> et <code>mode</code>. <code>mode: adopt</code> aide à ajouter DECK à un projet qui a déjà du code.</li>
+<li><a href="docs-fr.html#migrate">deck migrate</a> montre comment déplacer les anciens fichiers et les déplace avec <code>--write</code>.</li>
+<li>Les anciens fichiers donnent un avertissement. À partir de 0.1.0, ce sera une erreur.</li>
+<li><a href="docs-fr.html#check">deck check</a> trouve un fichier manquant de la paire, un mauvais <code>id</code>, un chemin de code inexistant et les fichiers DECK mal placés.</li>
+<li>Les agents ne téléchargent plus l'outil eux-mêmes : ils lancent <code>deck check</code> seulement s'il est installé.</li>
+<li>Le kit de départ n'a besoin d'aucun secret. Ses actions sont fixées à un commit et la relecture par IA est désactivée.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.1">
 <div>
 <h3>0.0.1</h3>
@@ -113,7 +134,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.1. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.0.2. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

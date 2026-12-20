@@ -265,19 +265,19 @@ test("шоста кава безкоштовна", () =&gt; {
 <div class="kind-new">
 <pre class="prompt" tabindex="0">Почни цей проєкт із DECK.
 
-1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй.
+1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй. У deck.yaml заміни name на назву цього проєкту.
 2. Прочитай DECK.md і дотримуйся його.
 3. Запитай мене, яку фічу описати першою.
-4. Напиши чернетку її design та expect.
+4. Створи deck/&lt;module&gt;/&lt;feature&gt;/ з чернетками design.deck і expect.deck.
 5. Зупинись і покажи мені чернетку. Не пиши код, доки людина її не схвалить.
 
 Ніколи не заповнюй owner і reviewed_by та не став статус approved. Це роблять лише люди.</pre>
 <details>
 <summary>Краще зроблю вручну</summary>
 <ol>
-<li>Створи папки <code>design</code>, <code>expect</code>, <code>src</code> і файл <code>deck.yaml</code>.</li>
+<li>Поклади стартовий набір у корінь проєкту. У <code>deck.yaml</code> заміни <code>name</code> на назву свого проєкту.</li>
 <li>Поклади <a href="DECK.md" hreflang="en" download>DECK.md</a> (правила для AI-агентів англійською, є й <a href="DECK.uk.md" download>українською</a>) у корінь проєкту. Посилайся на нього у файлі інструкцій свого агента, наприклад <code>CLAUDE.md</code> або <code>AGENTS.md</code>.</li>
-<li>Опиши одну фічу: її правила й очікування. Агент може допомогти з чернеткою.</li>
+<li>Створи <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> і опиши одну фічу: правила в <code>design.deck</code>, очікування в <code>expect.deck</code>. Агент може допомогти з чернеткою.</li>
 <li>Нехай друга людина перевірить і схвалить задум.</li>
 <li>Лише тепер дозволь агенту писати код і тести.</li>
 </ol>
@@ -288,17 +288,17 @@ test("шоста кава безкоштовна", () =&gt; {
 <div class="kind-old">
 <pre class="prompt" tabindex="0">Додай DECK у цей проєкт. Наявний код не змінюй.
 
-1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй. Якщо AGENTS.md або CLAUDE.md уже є, допиши в них рядки про DECK.
-2. Прочитай DECK.md і дотримуйся його. Збережи структуру папок цього проєкту.
+1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй. Якщо AGENTS.md або CLAUDE.md уже є, допиши в них рядки про DECK. Так само доповни .gitattributes і .vscode/settings.json. У deck.yaml заміни name на назву цього проєкту й постав mode: adopt.
+2. Прочитай DECK.md і дотримуйся його. Усі файли DECK тримай у deck/, а не біля коду.
 3. Знайди найризикованішу частину: оплату, доступи або персональні дані. Попроси мене підтвердити вибір.
-4. Опиши чернеткою, що цей код робить зараз. Окремо перелічи те, що схоже на помилку.
+4. У deck/&lt;module&gt;/&lt;feature&gt;/ опиши чернеткою, що цей код робить зараз. Окремо перелічи те, що схоже на помилку.
 5. Зупинись і покажи мені чернетку. Не пиши код, доки людина її не схвалить.
 
 Ніколи не заповнюй owner і reviewed_by та не став статус approved. Це роблять лише люди.</pre>
 <details>
 <summary>Краще зроблю вручну</summary>
 <ol>
-<li>Нічого не переписуй. Додай <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> та <code>expect</code> поруч із наявним кодом.</li>
+<li>Нічого не переписуй. Додай <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code> і папку <code>deck/</code>. У <code>deck.yaml</code> впиши назву свого проєкту й <code>mode: adopt</code>.</li>
 <li>Вибери найризикованішу частину: оплату, доступи або персональні дані.</li>
 <li>Попроси агента описати чернеткою, що цей код робить зараз, нічого в ньому не змінюючи.</li>
 <li>Виріши, чи так він має працювати. Виправ чернетку й схвали її.</li>
@@ -344,7 +344,7 @@ test("шоста кава безкоштовна", () =&gt; {
 </main>
 
 <footer>
-<p>Версія 0.0.1. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>. <a href="changes-uk.html">Зміни та історія</a></p>
+<p>Версія 0.0.2. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>. <a href="changes-uk.html">Зміни та історія</a></p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>

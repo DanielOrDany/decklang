@@ -265,19 +265,19 @@ test("el sexto café es gratis", () =&gt; {
 <div class="kind-new">
 <pre class="prompt" tabindex="0">Empieza este proyecto con DECK.
 
-1. Descarga https://www.decklang.dev/deck-starter.zip y pon los archivos de su carpeta deck-starter en la raíz del proyecto. No sobrescribas mis archivos.
+1. Descarga https://www.decklang.dev/deck-starter.zip y pon los archivos de su carpeta deck-starter en la raíz del proyecto. No sobrescribas mis archivos. En deck.yaml, cambia name por el nombre de este proyecto.
 2. Lee DECK.md y síguelo.
 3. Pregúntame qué función describir primero.
-4. Escribe un borrador de su design y su expect.
+4. Crea deck/&lt;module&gt;/&lt;feature&gt;/ con borradores de design.deck y expect.deck.
 5. Detente y enséñame el borrador. No escribas código hasta que una persona lo apruebe.
 
 Nunca rellenes owner ni reviewed_by ni pongas el estado approved. Eso solo lo hacen las personas.</pre>
 <details>
 <summary>Prefiero hacerlo a mano</summary>
 <ol>
-<li>Crea las carpetas <code>design</code>, <code>expect</code> y <code>src</code>, y un archivo <code>deck.yaml</code>.</li>
+<li>Pon el kit inicial en la raíz del proyecto. En <code>deck.yaml</code>, cambia <code>name</code> por el nombre de tu proyecto.</li>
 <li>Pon <a href="DECK.md" hreflang="en" download>DECK.md</a> (las reglas para agentes de IA, en inglés) en la raíz del proyecto. Haz referencia a él desde el archivo de instrucciones de tu agente, como <code>CLAUDE.md</code> o <code>AGENTS.md</code>.</li>
-<li>Describe una funcionalidad: sus reglas y expectativas. El agente puede ayudar con el borrador.</li>
+<li>Crea <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> y describe una funcionalidad: las reglas en <code>design.deck</code> y las expectativas en <code>expect.deck</code>. El agente puede ayudar con el borrador.</li>
 <li>Pide a otra persona que lo revise y lo apruebe.</li>
 <li>Solo entonces deja que el agente escriba el código y las pruebas.</li>
 </ol>
@@ -288,17 +288,17 @@ Nunca rellenes owner ni reviewed_by ni pongas el estado approved. Eso solo lo ha
 <div class="kind-old">
 <pre class="prompt" tabindex="0">Añade DECK a este proyecto. No cambies el código actual.
 
-1. Descarga https://www.decklang.dev/deck-starter.zip y pon los archivos de su carpeta deck-starter en la raíz del proyecto. No sobrescribas mis archivos. Si ya existe AGENTS.md o CLAUDE.md, añade ahí las líneas sobre DECK.
-2. Lee DECK.md y síguelo. Conserva las carpetas que ya tiene el proyecto.
+1. Descarga https://www.decklang.dev/deck-starter.zip y pon los archivos de su carpeta deck-starter en la raíz del proyecto. No sobrescribas mis archivos. Si ya existe AGENTS.md o CLAUDE.md, añade ahí las líneas sobre DECK. Haz lo mismo con .gitattributes y .vscode/settings.json. En deck.yaml, cambia name por el nombre de este proyecto y pon mode: adopt.
+2. Lee DECK.md y síguelo. Guarda todos los archivos DECK en deck/, no junto al código.
 3. Busca la parte con más riesgo: pagos, accesos o datos personales. Pídeme que confirme tu elección.
-4. Describe en un borrador lo que hace hoy ese código. Enumera aparte lo que parezca un error.
+4. En deck/&lt;module&gt;/&lt;feature&gt;/, describe en un borrador lo que hace hoy ese código. Enumera aparte lo que parezca un error.
 5. Detente y enséñame el borrador. No escribas código hasta que una persona lo apruebe.
 
 Nunca rellenes owner ni reviewed_by ni pongas el estado approved. Eso solo lo hacen las personas.</pre>
 <details>
 <summary>Prefiero hacerlo a mano</summary>
 <ol>
-<li>No reescribas nada. Añade <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> y <code>expect</code> junto al código actual.</li>
+<li>No reescribas nada. Añade <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code> y la carpeta <code>deck/</code>. En <code>deck.yaml</code>, pon el nombre de tu proyecto y <code>mode: adopt</code>.</li>
 <li>Elige la parte con más riesgo: pagos, accesos o datos personales.</li>
 <li>Pide al agente que describa en un borrador lo que hace hoy ese código, sin cambiarlo.</li>
 <li>Decide si debe funcionar así. Corrige el borrador y apruébalo.</li>
@@ -344,7 +344,7 @@ Nunca rellenes owner ni reviewed_by ni pongas el estado approved. Eso solo lo ha
 </main>
 
 <footer>
-<p>Versión 0.0.1. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>. <a href="changes-es.html">Cambios e historia</a></p>
+<p>Versión 0.0.2. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>. <a href="changes-es.html">Cambios e historia</a></p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
 <p><a href="#top">Volver arriba</a></p>
 </footer>

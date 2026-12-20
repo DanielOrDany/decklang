@@ -1,6 +1,8 @@
 # Project settings
 name: decklang
-deck: 0.0.1
+deck: 0.0.2
+root: deck
+mode: strict
 code: [cli]
 ignore: [examples]
 test: npm test

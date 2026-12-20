@@ -60,6 +60,27 @@
 <h2>Versiones</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.2">
+<div>
+<h3>0.0.2</h3>
+<p><time datetime="2026-12-20T22:45+02:00">20 de diciembre de 2026<br>22:45, hora de Kiev</time></p>
+</div>
+<div>
+<h4>Una sola carpeta y la extensión .deck</h4>
+<ul>
+<li>Todos los archivos DECK están ahora en <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>. Sustituye la regla de 0.0.1 que permitía cualquier carpeta.</li>
+<li>Los archivos se llaman <code>design.deck</code> y <code>expect.deck</code>. Dentro está el mismo Markdown.</li>
+<li>Nuevo campo <code>code</code> en <code>design.deck</code>: dónde está el código de la función.</li>
+<li>Nuevos ajustes en <code>deck.yaml</code>: <code>root</code> y <code>mode</code>. <code>mode: adopt</code> ayuda a añadir DECK a un proyecto que ya tiene código.</li>
+<li><a href="docs-es.html#migrate">deck migrate</a> muestra cómo mover los archivos antiguos y los mueve con <code>--write</code>.</li>
+<li>Los archivos antiguos dan un aviso. Desde 0.1.0 serán un error.</li>
+<li><a href="docs-es.html#check">deck check</a> encuentra un archivo que falta en la pareja, un <code>id</code> incorrecto, una ruta de código inexistente y archivos DECK fuera de su sitio.</li>
+<li>Los agentes ya no descargan la herramienta por su cuenta: solo ejecutan <code>deck check</code> si está instalada.</li>
+<li>El kit inicial no necesita secretos. Sus actions están fijadas a un commit y la revisión con IA está apagada.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.1">
 <div>
 <h3>0.0.1</h3>
@@ -113,7 +134,7 @@
 </main>
 
 <footer>
-<p>Versión 0.0.1. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>Versión 0.0.2. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
 <p><a href="#top">Volver arriba</a></p>
 </footer>

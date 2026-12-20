@@ -1,8 +1,9 @@
 ---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.mjs]
 ---
 
 # Login

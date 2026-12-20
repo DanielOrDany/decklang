@@ -1,6 +1,6 @@
 # DECK
 
-> DECK (Design, Expectations, Code, Keepers) is a free design language shared by humans and AI agents. It is a set of plain Markdown files that sit next to the code. No line of code appears without a design, and no design exists without a human who answers for it. Author: Nikulshyn Daniel. License: MIT.
+> DECK (Design, Expectations, Code, Keepers) is a free design language shared by humans and AI agents. It is a set of plain text files in one folder, `deck/`. No line of code appears without a design, and no design exists without a human who answers for it. Author: Nikulshyn Daniel. License: MIT.
 
 DECK does not replace a programming language. One identifier connects everything: the rule `AUTH.R1` in design, the expectation `AUTH.E1` in expect, and the `@deck` annotations in the code and tests.
 
@@ -9,9 +9,9 @@ DECK does not replace a programming language. One identifier connects everything
 When a user asks you to use DECK in a project:
 
 1. Read the full rules: https://www.decklang.dev/DECK.md
-2. Save them as `DECK.md` in the project root. Create `design/` and `expect/` if the project has no other place for such files. `*.design.md` and `*.expect.md` can live in any folder, also next to the code.
+2. Save them as `DECK.md` in the project root. Take the rest from the starter kit. If a file already exists, add the missing lines to it and do not replace it. In `deck.yaml`, replace `name` with the name of the project. If the project already has code, set `mode: adopt`.
 3. Refer to `DECK.md` from the project's agent instructions file, such as `AGENTS.md` or `CLAUDE.md`. If that file already exists, add to it and do not replace it.
-4. Describe one feature as a draft: `design/<name>.design.md` and `expect/<name>.expect.md`. Leave `owner` and `reviewed_by` empty.
+4. Describe one feature as a draft: `deck/<module>/<feature>/design.deck` and `expect.deck`. These files are Markdown with frontmatter. Keep them only in `deck/`, never next to the code. Leave `owner` and `reviewed_by` empty.
 5. Stop and ask the human to review it. Write code only after a human sets the status to `approved`.
 
 In an existing project, do not rewrite the code. Start with the riskiest module, describe what it does today as a draft, and list everything unclear as questions for the human.
@@ -20,12 +20,14 @@ Never set `owner`, `reviewed_by` or the status `approved` yourself.
 
 ## Tools
 
-Check the project before you finish a task. Exit code 0 means no errors. Node.js 20 or newer is needed, nothing is installed. Without Node.js, use the program from https://github.com/DanielOrDany/decklang/releases
+Check the project before you finish a task. Exit code 0 means no errors. If the tool is not installed, do not download it: do the checklist from `DECK.md` by hand and tell the human.
 
-- Find violations: `npx github:DanielOrDany/decklang#v0.0.1 check`
+- A human downloads the program for their system at https://www.decklang.dev/docs.html#start. It works with any programming language
+- Find violations: `deck check`
 - Confirm who approved the design, run the tests: add `--github --run`
-- Write an HTML report for people: `npx github:DanielOrDany/decklang#v0.0.1 report`
-- Block merging in CI: `uses: DanielOrDany/decklang@v0.0.1`
+- Write an HTML report for people: `deck report`
+- Show how to move files of an older version into `deck/`: `deck migrate`
+- Block merging in CI: `.github/workflows/deck.yml` from the starter kit
 
 ## Files
 

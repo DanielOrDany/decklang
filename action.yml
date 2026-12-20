@@ -4,7 +4,7 @@ author: Nikulshyn Danylo
 branding: { icon: anchor, color: blue }
 inputs:
   path:
-    description: Folder with design/ and expect/
+    description: Folder with deck.yaml and deck/
     default: "."
   base:
     description: Branch to compare with. On a pull request this is its target branch

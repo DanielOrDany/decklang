@@ -265,19 +265,19 @@ test("le sixième café est offert", () =&gt; {
 <div class="kind-new">
 <pre class="prompt" tabindex="0">Démarre ce projet avec DECK.
 
-1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers.
+1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Dans deck.yaml, remplace name par le nom de ce projet.
 2. Lis DECK.md et respecte-le.
 3. Demande-moi quelle fonctionnalité décrire en premier.
-4. Rédige un brouillon de son design et de son expect.
+4. Crée deck/&lt;module&gt;/&lt;feature&gt;/ avec des brouillons de design.deck et expect.deck.
 5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
 
 Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
 <details>
 <summary>Je préfère le faire à la main</summary>
 <ol>
-<li>Créez les dossiers <code>design</code>, <code>expect</code> et <code>src</code>, ainsi qu'un fichier <code>deck.yaml</code>.</li>
+<li>Placez le kit de départ à la racine du projet. Dans <code>deck.yaml</code>, remplacez <code>name</code> par le nom de votre projet.</li>
 <li>Placez <a href="DECK.md" hreflang="en" download>DECK.md</a> (les règles pour les agents IA, en anglais) à la racine du projet. Faites-y référence dans le fichier d'instructions de votre agent, par exemple <code>CLAUDE.md</code> ou <code>AGENTS.md</code>.</li>
-<li>Décrivez une fonctionnalité : ses règles et ses attentes. L'agent peut aider à rédiger le brouillon.</li>
+<li>Créez <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> et décrivez une fonctionnalité : les règles dans <code>design.deck</code>, les attentes dans <code>expect.deck</code>. L'agent peut aider à rédiger le brouillon.</li>
 <li>Faites-la relire et approuver par une deuxième personne.</li>
 <li>Alors seulement, laissez l'agent écrire le code et les tests.</li>
 </ol>
@@ -288,17 +288,17 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 <div class="kind-old">
 <pre class="prompt" tabindex="0">Ajoute DECK à ce projet. Ne modifie pas le code existant.
 
-1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Si AGENTS.md ou CLAUDE.md existe déjà, ajoutes-y les lignes sur DECK.
-2. Lis DECK.md et respecte-le. Garde les dossiers que le projet a déjà.
+1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Si AGENTS.md ou CLAUDE.md existe déjà, ajoutes-y les lignes sur DECK. Fais de même avec .gitattributes et .vscode/settings.json. Dans deck.yaml, remplace name par le nom de ce projet et mets mode: adopt.
+2. Lis DECK.md et respecte-le. Garde tous les fichiers DECK dans deck/, pas à côté du code.
 3. Trouve la partie la plus risquée : paiements, accès ou données personnelles. Demande-moi de confirmer ton choix.
-4. Décris dans un brouillon ce que ce code fait aujourd'hui. Liste à part ce qui ressemble à une erreur.
+4. Dans deck/&lt;module&gt;/&lt;feature&gt;/, décris dans un brouillon ce que ce code fait aujourd'hui. Liste à part ce qui ressemble à une erreur.
 5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
 
 Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
 <details>
 <summary>Je préfère le faire à la main</summary>
 <ol>
-<li>Ne réécrivez rien. Ajoutez <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> et <code>expect</code> à côté du code actuel.</li>
+<li>Ne réécrivez rien. Ajoutez <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code> et le dossier <code>deck/</code>. Dans <code>deck.yaml</code>, mettez le nom de votre projet et <code>mode: adopt</code>.</li>
 <li>Choisissez la partie la plus risquée : paiements, accès ou données personnelles.</li>
 <li>Demandez à l'agent de décrire dans un brouillon ce que fait ce code aujourd'hui, sans le modifier.</li>
 <li>Décidez s'il doit fonctionner ainsi. Corrigez le brouillon et approuvez-le.</li>
@@ -344,7 +344,7 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 </main>
 
 <footer>
-<p>Version 0.0.1. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
+<p>Version 0.0.2. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

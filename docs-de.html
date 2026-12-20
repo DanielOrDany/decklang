@@ -68,27 +68,30 @@
 <h2>Schnellstart</h2>
 <div>
 <ol>
-<li>Lege das <a href="deck-starter.zip" download>Starterpaket</a> ins Hauptverzeichnis deines Projekts.</li>
-<li>Beschreibe eine Funktion in <code>design</code> und <code>expect</code>. Den Entwurf darf der Agent schreiben.</li>
+<li>Lege das <a href="deck-starter.zip" download>Starterpaket</a> ins Hauptverzeichnis deines Projekts. Wenn es eine Datei schon gibt, ergänze sie, statt sie zu ersetzen. Trage in <code>deck.yaml</code> bei <code>name</code> den Namen deines Projekts ein.</li>
+<li>Beschreibe eine Funktion in <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>: <code>design.deck</code> und <code>expect.deck</code>. Den Entwurf darf der Agent schreiben.</li>
 <li>Zwei Personen unterschreiben: Eine trägt sich in <code>owner</code> ein, eine andere in <code>reviewed_by</code>. Dann wird der Status <code>approved</code>.</li>
 <li>Der Agent schreibt Code und Tests mit <code>@deck</code>-Anmerkungen. Starte die Prüfung:</li>
 </ol>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.1 check</pre>
-<p>Du brauchst Node.js 20 oder neuer und git. Keine Installation nötig. Kein Node.js? Nimm das <a href="https://github.com/DanielOrDany/decklang/releases">fertige Programm</a> für Windows, macOS oder Linux. Weiter unten heißt das Werkzeug <code>deck</code>.</p>
+<pre tabindex="0">deck check</pre>
+<p>Lade das Programm für dein System herunter: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. Es funktioniert mit einem Projekt in jeder Programmiersprache und braucht sonst nichts. Unter macOS und Linux benennst du die Datei in <code>deck</code> um und führst <code>chmod +x deck</code> aus. Blockiert macOS es, führe <code>xattr -d com.apple.quarantine deck</code> aus. Mit Node.js 20 oder neuer geht es ohne Download:</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
 </div>
 </section>
 
 <section class="doc" id="files">
 <h2>Dateien</h2>
 <div>
-<p><b>Design</b> sagt, wie es funktionieren soll. Die Schlüssel sind englisch, weil das Werkzeug sie liest. Der Text darf in jeder Sprache sein.</p>
-<pre tabindex="0">design/auth.design.md
+<p>Eine <code>.deck</code>-Datei ist Markdown mit einem kurzen Kopf. Du öffnest sie mit jedem Editor. GitHub zeigt sie als hervorgehobenen Text, nicht als fertige Seite. Das Starterpaket richtet die Hervorhebung auf GitHub und in VS Code ein.</p>
+<p><b>Design</b> sagt, wie es funktionieren soll. Die Schlüssel sind englisch, weil das Werkzeug sie liest. Der Text darf in jeder Sprache sein. <code>code</code> zeigt, wo der Code der Funktion liegt.</p>
+<pre tabindex="0">deck/shop/auth/design.deck
 
 ---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Login
@@ -97,47 +100,52 @@ reviewed_by: "@maria"
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> sagt, was herauskommen soll. Jede Erwartung nennt die Regel, die sie prüft.</p>
-<pre tabindex="0">expect/auth.expect.md
+<pre tabindex="0">deck/shop/auth/expect.deck
 
 ---
-design: AUTH
+design: SHOP-AUTH
+owner: "@anna"
 ---
 
-## E1 -&gt; AUTH.R1
+## E1 -&gt; SHOP-AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Anmerkungen</b> verbinden Code und Tests mit dem Design. Eine Anmerkung ist ein Kommentar in einer eigenen Zeile.</p>
 <pre tabindex="0">src/auth.ts
-// @deck AUTH.R1
+// @deck SHOP-AUTH.R1
 
 src/auth.test.ts
-// @deck AUTH.E1</pre>
-<p><b>deck.yaml</b> ist optional: wo der Code liegt, was übersprungen wird, wie die Tests starten.</p>
+// @deck SHOP-AUTH.E1</pre>
+<p><b>deck.yaml</b> enthält die Einstellungen: den Namen, wo die DECK-Dateien liegen, wo der Code liegt und wie die Tests starten.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
+deck: 0.0.2
+root: deck
+mode: strict
 code: [src]
 ignore: [src/generated]
 test: npm test
 results: junit.xml</pre>
-<h3 id="folders">Jeder Ordner passt</h3>
-<p>Das Werkzeug sucht <code>*.design.md</code> und <code>*.expect.md</code> im ganzen Projekt und verbindet sie über die <code>id</code>. Lege sie ab, wo es dir passt:</p>
-<p><b>Kleines Projekt: alles an einem Ort</b></p>
+<p><code>mode: strict</code> ist für ein neues Projekt: Neuer und geänderter Code muss seine Regel nennen. <code>mode: adopt</code> ist für ein Projekt, das schon Code hat: Was DECK noch nicht beschreibt, gibt nur eine Warnung.</p>
+<h3 id="folders">Ein Ordner: deck/</h3>
+<p>Alle DECK-Dateien liegen in <code>deck/</code>: ein Modul, darin eine Funktion, darin zwei Dateien. Du öffnest ihn und siehst den ganzen Entwurf des Projekts. Ordnernamen stehen in Kleinbuchstaben mit Bindestrich.</p>
 <pre tabindex="0">my-shop/
-  design/auth.design.md
-  expect/auth.expect.md
+  deck.yaml
+  deck/
+    README.md
+    shop/
+      auth/
+        design.deck
+        expect.deck
+      payments/
+        design.deck
+        expect.deck
   src/auth.ts</pre>
-<p><b>Großes Projekt: neben dem Code jedes Moduls</b></p>
-<pre tabindex="0">my-shop/
-  apps/web/auth/
-    auth.design.md
-    auth.expect.md
-    auth.ts
-  packages/payments/
-    payments.design.md
-    payments.expect.md
-    payments.ts</pre>
+<h3 id="migrate">Dateien einer älteren Version</h3>
+<p><code>*.design.md</code> und <code>*.expect.md</code> funktionieren in 0.0.2 noch, geben aber eine Warnung. Ab 0.1.0 sind sie ein Fehler. Dieser Befehl zeigt, wohin jede Datei kommt. Mit <code>--write</code> werden sie verschoben:</p>
+<pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Beispielprojekte</summary>
 <div>
@@ -147,15 +155,22 @@ results: junit.xml</pre>
 <ul>
 <li><code>DECK.md</code> <span># Regeln für KI-Agenten</span></li>
 <li><code>deck.yaml</code> <span># Projekteinstellungen</span></li>
-<li><code>design/</code> <span># wie es funktionieren soll</span>
+<li><code>deck/</code> <span># alle DECK-Dateien</span>
 <ul>
-<li><code>auth.design.md</code></li>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># Karte der Module</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>auth/</code>
+<ul>
+<li><code>design.deck</code> <span># wie es funktionieren soll</span></li>
+<li><code>expect.deck</code> <span># was herauskommen soll</span></li>
 </ul></li>
-<li><code>expect/</code> <span># was herauskommen soll</span>
+<li><code>payments/</code>
 <ul>
-<li><code>auth.expect.md</code></li>
-<li><code>payments.expect.md</code></li>
+<li><code>design.deck</code> <span># wie es funktionieren soll</span></li>
+<li><code>expect.deck</code> <span># was herauskommen soll</span></li>
+</ul></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># Code und Tests</span>
 <ul>
@@ -176,13 +191,17 @@ results: junit.xml</pre>
 <li><code>package.json</code> <span># war schon da</span></li>
 <li><code>DECK.md</code> <span># mit DECK ergänzt</span></li>
 <li><code>deck.yaml</code> <span># mit DECK ergänzt</span></li>
-<li><code>design/</code> <span># mit DECK ergänzt</span>
+<li><code>deck/</code> <span># mit DECK ergänzt</span>
 <ul>
-<li><code>payments.design.md</code></li>
+<li><code>README.md</code> <span># Karte der Module</span></li>
+<li><code>shop/</code>
+<ul>
+<li><code>payments/</code>
+<ul>
+<li><code>design.deck</code> <span># wie es funktionieren soll</span></li>
+<li><code>expect.deck</code> <span># was herauskommen soll</span></li>
 </ul></li>
-<li><code>expect/</code> <span># mit DECK ergänzt</span>
-<ul>
-<li><code>payments.expect.md</code></li>
+</ul></li>
 </ul></li>
 <li><code>src/</code> <span># war schon da</span>
 <ul>
@@ -198,10 +217,11 @@ results: junit.xml</pre>
 <h3>Eine vollständige Design-Datei</h3>
 <p>Schlüssel und Status sind absichtlich englisch, weil das Werkzeug sie liest. Den Rest schreibst du in deiner Sprache.</p>
 <pre tabindex="0">---
-id: AUTH
+id: SHOP-AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+code: [src/auth.ts]
 ---
 
 # Login
@@ -224,20 +244,20 @@ D1. Wir sperren das Konto, nicht die IP:
 <div>
 <h3>Wie alles zusammenhängt</h3>
 <p>Eine Kennung verbindet Regel, Erwartung, Code und Test.</p>
-<pre tabindex="0">design/auth.design.md
+<pre tabindex="0">deck/shop/auth/design.deck
   R2. Nach 5 Fehlversuchen in Folge
       ist der Login 15 Minuten gesperrt.
 
-expect/auth.expect.md
+deck/shop/auth/expect.deck
   E2. Given 5 Fehlversuche in Folge
       When  1 Minute ist vergangen
       Then  der Login ist noch gesperrt
 
 src/auth.ts
-  // @deck AUTH.R2
+  // @deck SHOP-AUTH.R2
 
 src/auth.test.ts
-  // @deck AUTH.E2</pre>
+  // @deck SHOP-AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -249,9 +269,9 @@ src/auth.test.ts
 <p>Zeigt, was falsch ist, wie du es behebst und wo.</p>
 <pre tabindex="0">$ deck check
 
-✗ AUTH.E2 has no test
-  Fix: add a test: // @deck AUTH.E2
-  expect/auth.expect.md:12
+✗ SHOP-AUTH.E2 has no test
+  Fix: add a test: // @deck SHOP-AUTH.E2
+  deck/shop/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -280,7 +300,7 @@ results: junit.xml</pre>
 <section class="doc" id="action">
 <h2>GitHub Action</h2>
 <div>
-<p>Prüft jeden Pull Request: Freigaben, Tests und, wenn du einen Schlüssel hinterlegst, das KI-Review. Speichere sie als <code>.github/workflows/deck.yml</code> oder nimm sie aus dem Starterpaket. Dort liegt auch eine Datei, die die Prüfung nach jedem Review wiederholt.</p>
+<p>Prüft jeden Pull Request: Freigaben und Tests. Secrets sind nicht nötig. Speichere sie als <code>.github/workflows/deck.yml</code> oder nimm sie aus dem Starterpaket. Jede Action ist auf einen vollständigen Commit festgelegt, ihr Code kann sich also nicht unbemerkt ändern. Im Paket sind zwei weitere Dateien: <code>deck-again.yml</code> wiederholt die Prüfung nach einem Review, <code>deck-review.yml</code> ist das KI-Review.</p>
 <pre tabindex="0">name: deck
 on: pull_request
 permissions:
@@ -290,25 +310,24 @@ jobs:
   deck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@v0.0.1
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.0.2
         id: deck
-        with:
-          # Optional: AI review
-          anthropic-key: ${{ secrets.ANTHROPIC_API_KEY }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
         with:
           name: deck-report
           path: ${{ steps.deck.outputs.report }}</pre>
+<h3>Das KI-Review ist ausgeschaltet</h3>
+<p>Es gibt deinen <code>ANTHROPIC_API_KEY</code> an die DECK-Action und sendet deinen Code an die Claude API. Zum Einschalten legst du dieses Secret und die Repository-Variable <code>DECK_AI_REVIEW</code> mit dem Wert <code>true</code> an. Es läuft nur, wenn der Pull Request <code>deck/</code> oder Dateien mit <code>@deck</code> ändert.</p>
 <h3>So blockierst du den Merge</h3>
 <ol>
 <li>Öffne in deinem Repository Settings, Rules, Rulesets und lege eine Regel für den Haupt-Branch an.</li>
 <li>Schalte „Require status checks to pass“ ein und füge <code>deck</code> hinzu.</li>
-<li>Schalte „Require review from Code Owners“ ein und trage in der Datei CODEOWNERS Menschen für <code>design/</code> und <code>expect/</code> ein.</li>
+<li>Schalte „Require review from Code Owners“ ein und trage in der Datei CODEOWNERS Menschen für <code>deck/</code> ein.</li>
 </ol>
 </div>
 </section>
@@ -325,7 +344,7 @@ jobs:
 </main>
 
 <footer>
-<p>Version 0.0.1. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.0.2. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>
