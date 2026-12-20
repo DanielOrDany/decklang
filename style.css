@@ -1,0 +1,147 @@
+/* Ocean Blue Serenity. The page is a dive: nine layers, nine colours. */
+@font-face { font-family: Manosque; src: url(fonts/manosque.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
+/* Manosque has no Cyrillic, so Ukrainian letters come from Sofia Sans Condensed */
+@font-face { font-family: "Sofia Sans Condensed"; src: url(fonts/sofia-sans-condensed.woff) format("woff"); font-weight: 1 1000; font-display: swap; unicode-range: U+0400-04FF; }
+:root { --display: Manosque, "Sofia Sans Condensed", system-ui, sans-serif; color-scheme: light; --side: max(1.25rem, (100% - 74rem) / 2); }
+* { box-sizing: border-box; min-width: 0; }
+html { background: #03045E; scroll-behavior: smooth; }
+body { margin: 0; color: #03045E; font: 1.125rem/1.6 system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, dt, .logo, .go { font-family: var(--display); font-weight: 900; }
+/* ss01: standard Ukrainian letter shapes instead of Bulgarian ones */
+:lang(uk) { font-feature-settings: "ss01"; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+h3 { font-size: 1.9rem; }
+p { margin: 0 0 1rem; max-width: 42rem; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Surface */
+header { background: #CAF0F8; padding: 1.25rem var(--side) 0; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; font-size: 1rem; }
+nav a, nav b { line-height: 2.75rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav b { color: #0077B6; }
+.logo { display: flex; align-items: center; gap: .75rem; margin-right: 1rem; font-size: 2.1rem; }
+.log-link { margin-right: auto; }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: center; padding-top: 1.5rem; }
+.hero div { padding-bottom: 6rem; }
+.hero img { display: block; width: 100%; height: auto; align-self: end; transform-origin: 50% 90%; animation: sail 7s ease-in-out infinite alternate; }
+@keyframes sail { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg) translateY(6px); } }
+.go { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.go a { padding: .8rem 1.5rem; border: 2px solid #03045E; border-radius: 2rem; font-size: 1.35rem; line-height: 1.3; text-decoration: none; }
+.go a:first-child, .go a:hover { background: #03045E; color: #FFFFFF; }
+.go a:first-child:hover { background: #0077B6; border-color: #0077B6; }
+
+/* Layers of water, each with a wave on top */
+section, footer { position: relative; background-color: var(--water); padding: 5rem var(--side) 10rem; }
+section::before, footer::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 4rem;
+  background-color: var(--water);
+  -webkit-mask: var(--wave) var(--shift, 0) 0 / 60rem 100% repeat-x; mask: var(--wave) var(--shift, 0) 0 / 60rem 100% repeat-x;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 64' preserveAspectRatio='none'%3E%3Cpath d='M0 32C160-10 320-10 480 32S800 74 960 32V64H0Z'/%3E%3C/svg%3E");
+}
+section:nth-child(even) { --shift: 24rem; }
+.problem  { --water: #ADE8F4; }
+.concept  { --water: #90E0EF; }
+.examples { --water: #48CAE4; }
+.new      { --water: #00B4D8; }
+.existing { --water: #0096C7; }
+.value    { --water: #0077B6; color: #FFFFFF; }
+.author   { --water: #023E8A; color: #FFFFFF; }
+footer    { --water: #03045E; color: #CAF0F8; }
+
+.problem, .new, .existing, .origin { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem 5rem; }
+.problem p:first-child { font-size: 1.6rem; line-height: 1.35; font-weight: 600; }
+
+/* D, E, C, K */
+dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 2.5rem 0; }
+dl div { padding: 1.75rem; border-radius: 1.5rem; color: #FFFFFF; }
+dl div:nth-child(1) { background: #03045E; }
+dl div:nth-child(2) { background: #023E8A; }
+dl div:nth-child(3) { background: #0077B6; }
+dl div:nth-child(4) { background: #FFFFFF; color: #03045E; }
+dt { font-size: 1.55rem; line-height: 1.15; }
+dt b { display: block; font-size: 6rem; line-height: 1; }
+dd { margin: .75rem 0 0; font-size: 1.05rem; }
+
+/* Examples */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 1.5rem; }
+.pair > div { display: flex; flex-direction: column; }
+.examples h2 { margin-bottom: 2.5rem; }
+.examples h3 { margin-bottom: .75rem; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+p code, li code { font-weight: 600; }
+pre, .tree { flex: 1; margin: 0; padding: 1.75rem; border-radius: 1.5rem; background: #03045E; color: #CAF0F8; }
+pre { overflow-x: auto; font-size: .9rem; line-height: 1.7; }
+.tree, .tree ul { list-style: none; }
+.tree ul { padding-left: 1.5rem; }
+.tree li { margin-top: .25rem; }
+.tree code { color: #FFFFFF; margin-right: .75rem; }
+.tree span { color: #48CAE4; font-size: .95rem; }
+
+/* Steps */
+ol { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+ol li { counter-increment: step; position: relative; min-height: 4.5rem; padding: .6rem 0 1.4rem 4.5rem; }
+ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 3rem; height: 3rem; border-radius: 50%; background: #03045E; color: #FFFFFF; font: 900 1.6rem/3rem var(--display); text-align: center; }
+
+.value .pair { margin: 2.5rem 0; }
+.value .pair > div { padding: 2rem; border-radius: 1.5rem; background: #023E8A; }
+.value h3 { color: #90E0EF; font-size: 2.3rem; }
+
+/* Sea life, only where there is room for it */
+.new { background: var(--water) url(fish.svg) no-repeat max(1.25rem, (100vw - 74rem) / 2) calc(100% - 9rem) / 22rem; }
+.existing { background: var(--water) url(whale.svg) no-repeat max(1.25rem, (100vw - 74rem) / 2) calc(100% - 8rem) / 25rem; }
+.author { background: var(--water) url(anchor.svg) no-repeat calc(100% - 12%) 3rem / auto 18rem; min-height: 28rem; }
+.author { display: grid; grid-template-columns: auto 1fr; gap: 0 4rem; align-content: start; }
+.author h2 { align-self: end; }
+.author p { font-size: 1.4rem; }
+/* The photo is a porthole */
+.photo { grid-row: span 2; width: 20rem; height: auto; border-radius: 50%; border: 1rem solid #48CAE4; outline: .4rem solid #03045E; box-shadow: 0 0 0 1rem #0096C7; margin: 1rem; }
+
+/* Changes and history: a rope with a knot for every version */
+.log { --water: #ADE8F4; }
+.origin { --water: #48CAE4; }
+.small { grid-template-columns: 1.6fr 1fr; }
+article { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem 4rem; position: relative; margin-left: .75rem; padding: 0 0 3.5rem 3rem; border-left: .35rem dashed #0096C7; scroll-margin-top: 2rem; }
+article::before { content: ""; position: absolute; left: -1.05rem; top: .4rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #FFFFFF; border: .4rem solid #03045E; }
+article h3 { font-size: 3.2rem; line-height: 1; margin-bottom: .5rem; }
+article h4 { font: 900 1.9rem/1.15 var(--display); margin: .4rem 0 1rem; }
+article ul { margin: 0; padding-left: 1.25rem; }
+article li { margin-bottom: .5rem; }
+
+footer { padding-block: 2.5rem; }
+footer p { margin: 0; }
+
+@media (max-width: 60rem) {
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .hero div { padding-bottom: 1rem; }
+  .hero img { max-width: 36rem; margin: 0 auto; padding-bottom: 2rem; }
+  dl { grid-template-columns: 1fr 1fr; }
+  .pair, .problem, .new, .existing, .origin { grid-template-columns: 1fr; }
+  .small img { max-width: 20rem; }
+  section { padding-bottom: 8rem; }
+  .author { background-image: none; }
+  .new, .existing { padding-bottom: 19rem; background-size: 16rem; background-position: 50% calc(100% - 6rem); }
+}
+@media (max-width: 34rem) {
+  body { font-size: 1.05rem; }
+  .logo { width: 100%; }
+  nav { gap: 0 1.1rem; }
+  nav a, nav b { font-size: .95rem; }
+  nav .logo { font-size: 2.1rem; }
+  .log-link { margin-right: 0; }
+  article { grid-template-columns: 1fr; padding-left: 2rem; }
+  dl { grid-template-columns: 1fr; gap: .75rem; }
+  dl div { display: block; }
+  pre { font-size: .72rem; }
+  pre, .tree { padding: 1.1rem; border-radius: 1rem; }
+  ol li { padding-left: 3.75rem; }
+  .author { background-image: url(anchor.svg); background-position: 50% calc(100% - 6rem); background-size: auto 12rem; padding-bottom: 20rem; grid-template-columns: 1fr; }
+  .photo { grid-row: auto; width: 16rem; margin: 1rem 1rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero img { animation: none; }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+  <title>DECK: the deck of a ship, seen from above</title>
+  <clipPath id="f"><rect width="560" height="560" rx="110"/></clipPath>
+  <g clip-path="url(#f)">
+  <path d="M0 0H560V560H0Z" fill="#0077B6"/>
+  <g transform="translate(0 40)">
+  <!-- hull: light and shaded side -->
+  <path d="M280 20C420 120 500 300 500 520H60C60 300 140 120 280 20Z" fill="#CAF0F8"/>
+  <path d="M280 20C420 120 500 300 500 520H280Z" fill="#90E0EF"/>
+  <!-- deck planks -->
+  <clipPath id="d"><path d="M280 66C396 160 462 320 462 520H98C98 320 164 160 280 66Z"/></clipPath>
+  <g clip-path="url(#d)">
+    <path d="M0 0H560V520H0Z" fill="#00B4D8"/>
+    <path d="M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520" stroke="#0077B6" stroke-width="4"/>
+  </g>
+  <!-- anchor -->
+  <g fill="none" stroke="#03045E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="280" cy="226" r="22"/>
+    <path d="M280 248V440M232 290H328M188 366C192 416 232 440 280 440S368 416 372 366M166 386 188 360 212 384M348 384 372 360 394 386"/>
+  </g>
+  </g>
+  </g>
+</svg>

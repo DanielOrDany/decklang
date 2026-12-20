@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK: un lenguaje de diseño para crear software con IA</title>
+<meta name="description" content="DECK es un lenguaje de diseño gratuito: primero el diseño, luego una persona responsable y por último el código.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav aria-label="Menú">
+<a class="logo" href="es.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a class="log-link" href="changes-es.html">Historia</a>
+<a href="index.html" lang="en">English</a>
+<b>Español</b>
+<a href="fr.html" lang="fr">Français</a>
+<a href="de.html" lang="de">Deutsch</a>
+<a href="uk.html" lang="uk">Українська</a>
+</nav>
+<div class="hero">
+<div>
+<h1>Ninguna línea de código sin un diseño. Ningún diseño sin una persona que responda por él.</h1>
+<p>DECK es un lenguaje de diseño gratuito que comparten las personas y los agentes de IA. Funciona en ambos sentidos: una persona puede escribir al agente y el agente puede escribir a la persona. Ambos entienden lo escrito. La persona aprueba el diseño y responde por él, y solo entonces se convierte en código.</p>
+<p class="go">
+<a href="#new">Empieza un proyecto nuevo</a>
+<a href="#existing">Añade DECK a uno existente</a>
+<a href="deck-starter.zip" download>Descargar</a>
+</p>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main>
+<section class="problem">
+<h2>El problema</h2>
+<div>
+<p>El problema que me encontré, y que quiero resolver a nivel global, es el vibe coding sin comprensión ni responsabilidad.</p>
+<p>Últimamente noto que la gente ni siquiera sabe lo que está haciendo. El código aparece más rápido de lo que nadie puede leerlo, y revisarlo todo ya es físicamente imposible. Cuando algo falla, nadie sabe explicar por qué se hizo así.</p>
+<p>Por eso propongo una alternativa, gratis, simplemente para que todos volvamos a pensar.</p>
+</div>
+</section>
+
+<section class="concept">
+<h2>El concepto</h2>
+<div>
+<p>DECK no sustituye a tu lenguaje de programación. Es una capa por encima: archivos Markdown sencillos que pueden leer tanto las personas como los agentes de IA.</p>
+<dl>
+<div>
+<dt><b>D</b> Design (diseño)</dt>
+<dd>Cómo debe funcionar: reglas (R1, R2) y decisiones (D1, D2).</dd>
+</div>
+<div>
+<dt><b>E</b> Expectations (expectativas)</dt>
+<dd>Qué debe resultar: enunciados Given / When / Then que una prueba puede comprobar.</dd>
+</div>
+<div>
+<dt><b>C</b> Code (código)</dt>
+<dd>La implementación y las pruebas. Cada parte indica a qué regla sirve.</dd>
+</div>
+<div>
+<dt><b>K</b> Keepers (responsables)</dt>
+<dd>Las personas que responden. Quien es responsable y quien revisa son dos personas distintas, nunca una IA.</dd>
+</div>
+</dl>
+<p>Cada diseño pasa de <code>draft</code> a <code>review</code> y a <code>approved</code>. El código empieza solo después de <code>approved</code>.</p>
+</div>
+</section>
+
+<section class="examples">
+<h2>Ejemplos</h2>
+<div class="pair">
+<div>
+<h3>Un proyecto nuevo</h3>
+<ul class="tree">
+<li><code>my-shop/</code>
+<ul>
+<li><code>DECK.md</code><span>reglas para agentes de IA</span></li>
+<li><code>deck.yaml</code><span>ajustes del proyecto</span></li>
+<li><code>design/</code><span>cómo debe funcionar</span>
+<ul>
+<li><code>auth.design.md</code></li>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>qué debe resultar</span>
+<ul>
+<li><code>auth.expect.md</code></li>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>código y pruebas</span>
+<ul>
+<li><code>auth.ts</code></li>
+<li><code>auth.test.ts</code></li>
+<li><code>payments.ts</code></li>
+<li><code>payments.test.ts</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Un proyecto existente</h3>
+<p>Tu código se queda donde está. DECK se añade al lado, módulo a módulo.</p>
+<ul class="tree">
+<li><code>old-shop/</code>
+<ul>
+<li><code>package.json</code><span>ya estaba</span></li>
+<li><code>DECK.md</code><span>añadido con DECK</span></li>
+<li><code>deck.yaml</code><span>añadido con DECK</span></li>
+<li><code>design/</code><span>añadido con DECK</span>
+<ul>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>añadido con DECK</span>
+<ul>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>ya estaba</span>
+<ul>
+<li><code>payments.js</code><span>primer módulo en DECK</span></li>
+<li><code>payments.test.js</code><span>añadido con DECK</span></li>
+<li><code>cart.js</code><span>aún sin design: descríbelo antes</span></li>
+<li><code>users.js</code><span>aún sin design: descríbelo antes</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Un archivo design completo</h3>
+<pre tabindex="0">---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Acceso
+
+## Por qué
+Proteger las cuentas contra
+quien intente adivinar contraseñas.
+
+## Reglas
+R1. Solo se accede con el email
+    y la contraseña correctos.
+R2. Tras 5 intentos fallidos seguidos,
+    el acceso se bloquea 15 minutos.
+
+## Decisiones
+D1. Bloqueamos la cuenta, no la IP:
+    una oficina comparte dirección.
+    Decisión de @oleh</pre>
+</div>
+<div>
+<h3>Cómo se conecta todo</h3>
+<p>Un identificador conecta la regla, la expectativa, el código y la prueba.</p>
+<pre tabindex="0">design/auth.design.md
+  R2. Tras 5 intentos fallidos seguidos,
+      el acceso se bloquea 15 minutos.
+
+expect/auth.expect.md
+  E2. Given 5 intentos fallidos seguidos
+      When  ha pasado 1 minuto
+      Then  el acceso sigue bloqueado
+
+src/auth.ts
+  // @deck AUTH.R2
+
+src/auth.test.ts
+  // @deck AUTH.E2</pre>
+</div>
+</div>
+</section>
+
+<section class="new">
+<h2 id="new">Empezar un proyecto nuevo</h2>
+<div>
+<ol>
+<li>Crea las carpetas <code>design</code>, <code>expect</code> y <code>src</code>, y un archivo <code>deck.yaml</code>.</li>
+<li>Pon <a href="DECK.md" hreflang="en" download>DECK.md</a> (las reglas para agentes de IA, en inglés) en la raíz del proyecto. Haz referencia a él desde el archivo de instrucciones de tu agente, como <code>CLAUDE.md</code> o <code>AGENTS.md</code>.</li>
+<li>Describe una funcionalidad: sus reglas y expectativas. El agente puede ayudar con el borrador.</li>
+<li>Pide a otra persona que lo revise y lo apruebe.</li>
+<li>Solo entonces deja que el agente escriba el código y las pruebas.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Descargar el kit inicial (ZIP)</a></p>
+<p>Incluye DECK.md, deck.yaml y plantillas de design y expect.</p>
+</div>
+</section>
+
+<section class="existing">
+<h2 id="existing">Añadir DECK a un proyecto existente</h2>
+<div>
+<ol>
+<li>No reescribas nada. Añade <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> y <code>expect</code> junto al código actual.</li>
+<li>Elige la parte con más riesgo: pagos, accesos o datos personales.</li>
+<li>Pide al agente que describa en un borrador lo que hace hoy ese código, sin cambiarlo.</li>
+<li>Decide si debe funcionar así. Corrige el borrador y apruébalo.</li>
+<li>Añade anotaciones y pruebas. A partir de ahí, describe cada módulo en DECK antes de cambiarlo.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Descargar el kit inicial (ZIP)</a></p>
+<p>Incluye DECK.md, deck.yaml y plantillas de design y expect.</p>
+</div>
+</section>
+
+<section class="value">
+<h2>Qué aporta</h2>
+<div class="pair">
+<div>
+<h3>A la empresa</h3>
+<p>Seguridad, porque los procesos vuelven a estar bajo control. Se ve qué debe hacer el sistema, quién lo aprobó y qué prueba lo confirma.</p>
+</div>
+<div>
+<h3>A quien desarrolla</h3>
+<p>Más trabajo, y del que importa: la arquitectura, de la que debería ocuparse de todos modos. La rutina puede quedar en manos del agente.</p>
+</div>
+</div>
+<p>DECK no promete software sin errores. Te da algo con lo que contrastar el código y alguien a quien preguntar.</p>
+</section>
+
+<section class="author">
+<img class="photo" src="author.jpg" alt="Nikulshyn Daniel" width="680" height="680">
+<h2>Autor</h2>
+<div>
+<p>Nikulshyn Daniel, <a href="https://www.linkedin.com/in/daniel-danny-nikulshyn">LinkedIn</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Versión 0.0.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>. <a href="changes-es.html">Cambios e historia</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK: мова проєктування для розробки з AI</title>
+<meta name="description" content="DECK — безкоштовна мова проєктування: спочатку задум, потім відповідальна людина, і лише тоді код.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav aria-label="Меню">
+<a class="logo" href="uk.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a class="log-link" href="changes-uk.html">Історія</a>
+<a href="index.html" lang="en">English</a>
+<a href="es.html" lang="es">Español</a>
+<a href="fr.html" lang="fr">Français</a>
+<a href="de.html" lang="de">Deutsch</a>
+<b>Українська</b>
+</nav>
+<div class="hero">
+<div>
+<h1>Жоден рядок коду не з'являється без задуму. Жоден задум&nbsp;— без людини, яка за нього відповідає.</h1>
+<p>DECK — безкоштовна мова проєктування, спільна для людей та AI-агентів. Вона працює в обидва боки: людина може писати агентові, а агент — людині. Написане зрозуміле обом. Людина схвалює задум і відповідає за нього, і лише тоді він стає кодом.</p>
+<p class="go">
+<a href="#new">Почати новий проєкт</a>
+<a href="#existing">Додати DECK в існуючий</a>
+<a href="deck-starter.zip" download>Завантажити</a>
+</p>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main>
+<section class="problem">
+<h2>Проблема</h2>
+<div>
+<p>Проблема, з якою я стикнувся і яку хочу вирішити глобально, — це вайб-кодинг без розуміння та відповідальності.</p>
+<p>Останнім часом я помічаю, що люди навіть не знають, що роблять. Код з'являється швидше, ніж його можна прочитати, і перевірити все вже фізично неможливо. Коли щось ламається, ніхто не може пояснити, чому зроблено саме так.</p>
+<p>Тому я пропоную альтернативу. Безкоштовно, щоб усі просто знову почали думати.</p>
+</div>
+</section>
+
+<section class="concept">
+<h2>Концепт</h2>
+<div>
+<p>DECK не замінює твою мову програмування. Це шар над нею: звичайні файли Markdown, які читають і люди, і AI-агенти.</p>
+<dl>
+<div>
+<dt><b>D</b> Design (задум)</dt>
+<dd>Як має працювати: правила (R1, R2) і рішення (D1, D2).</dd>
+</div>
+<div>
+<dt><b>E</b> Expectations (очікування)</dt>
+<dd>Що має вийти: твердження Given / When / Then, які можна перевірити тестом.</dd>
+</div>
+<div>
+<dt><b>C</b> Code (код)</dt>
+<dd>Реалізація й тести. Кожен фрагмент називає правило, якому служить.</dd>
+</div>
+<div>
+<dt><b>K</b> Keepers (відповідальні)</dt>
+<dd>Люди, які відповідають. Власник і рецензент — дві різні людини, і ніколи не AI.</dd>
+</div>
+</dl>
+<p>Кожен задум проходить шлях від <code>draft</code> через <code>review</code> до <code>approved</code>. Код починається лише після <code>approved</code>.</p>
+</div>
+</section>
+
+<section class="examples">
+<h2>Приклади</h2>
+<div class="pair">
+<div>
+<h3>Новий проєкт</h3>
+<ul class="tree">
+<li><code>my-shop/</code>
+<ul>
+<li><code>DECK.md</code><span>правила для AI-агентів</span></li>
+<li><code>deck.yaml</code><span>налаштування проєкту</span></li>
+<li><code>design/</code><span>як має працювати</span>
+<ul>
+<li><code>auth.design.md</code></li>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>що має вийти</span>
+<ul>
+<li><code>auth.expect.md</code></li>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>код і тести</span>
+<ul>
+<li><code>auth.ts</code></li>
+<li><code>auth.test.ts</code></li>
+<li><code>payments.ts</code></li>
+<li><code>payments.test.ts</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Існуючий проєкт</h3>
+<p>Твій код лишається на місці. DECK додається поруч, модуль за модулем.</p>
+<ul class="tree">
+<li><code>old-shop/</code>
+<ul>
+<li><code>package.json</code><span>було раніше</span></li>
+<li><code>DECK.md</code><span>додано з DECK</span></li>
+<li><code>deck.yaml</code><span>додано з DECK</span></li>
+<li><code>design/</code><span>додано з DECK</span>
+<ul>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>додано з DECK</span>
+<ul>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>було раніше</span>
+<ul>
+<li><code>payments.js</code><span>перший модуль у DECK</span></li>
+<li><code>payments.test.js</code><span>додано з DECK</span></li>
+<li><code>cart.js</code><span>ще без design: спочатку опиши</span></li>
+<li><code>users.js</code><span>ще без design: спочатку опиши</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Повний файл design</h3>
+<pre tabindex="0">---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Вхід
+
+## Навіщо
+Захистити акаунти від підбору пароля.
+
+## Правила
+R1. Увійти можна лише з правильними
+    email і паролем.
+R2. Після 5 невдалих спроб поспіль
+    вхід блокується на 15 хвилин.
+
+## Рішення
+D1. Блокуємо акаунт, а не IP:
+    в офісі одна адреса на всіх.
+    Рішення ухвалено: @oleh</pre>
+</div>
+<div>
+<h3>Як усе пов'язано</h3>
+<p>Один ідентифікатор пов'язує правило, очікування, код і тест.</p>
+<pre tabindex="0">design/auth.design.md
+  R2. Після 5 невдалих спроб поспіль
+      вхід блокується на 15 хвилин.
+
+expect/auth.expect.md
+  E2. Given 5 невдалих спроб поспіль
+      When  минула 1 хвилина
+      Then  вхід усе ще заблоковано
+
+src/auth.ts
+  // @deck AUTH.R2
+
+src/auth.test.ts
+  // @deck AUTH.E2</pre>
+</div>
+</div>
+</section>
+
+<section class="new">
+<h2 id="new">Почати новий проєкт</h2>
+<div>
+<ol>
+<li>Створи папки <code>design</code>, <code>expect</code>, <code>src</code> і файл <code>deck.yaml</code>.</li>
+<li>Поклади <a href="DECK.md" hreflang="en" download>DECK.md</a> (правила для AI-агентів англійською, є й <a href="DECK.uk.md" download>українською</a>) у корінь проєкту. Пошлися на нього у файлі інструкцій свого агента, наприклад <code>CLAUDE.md</code> або <code>AGENTS.md</code>.</li>
+<li>Опиши одну фічу: її правила й очікування. Агент може допомогти з чернеткою.</li>
+<li>Нехай друга людина перевірить і схвалить задум.</li>
+<li>Лише тепер дозволь агенту писати код і тести.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Завантажити стартовий набір (ZIP)</a></p>
+<p>Усередині: DECK.md, deck.yaml і шаблони design та expect.</p>
+</div>
+</section>
+
+<section class="existing">
+<h2 id="existing">Додати DECK в існуючий проєкт</h2>
+<div>
+<ol>
+<li>Нічого не переписуй. Додай <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> та <code>expect</code> поруч із наявним кодом.</li>
+<li>Вибери найризикованішу частину: оплату, доступи або персональні дані.</li>
+<li>Попроси агента описати чернеткою, що цей код робить зараз, нічого в ньому не змінюючи.</li>
+<li>Виріши, чи так він має працювати. Виправ чернетку й схвали її.</li>
+<li>Додай анотації й тести. Далі описуй кожен модуль у DECK, перш ніж його змінювати.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Завантажити стартовий набір (ZIP)</a></p>
+<p>Усередині: DECK.md, deck.yaml і шаблони design та expect.</p>
+</div>
+</section>
+
+<section class="value">
+<h2>Що це дає</h2>
+<div class="pair">
+<div>
+<h3>Бізнесу</h3>
+<p>Безпеку, бо процеси знову контрольовані. Видно, що система має робити, хто це схвалив і який тест це підтверджує.</p>
+</div>
+<div>
+<h3>Розробнику</h3>
+<p>Більше роботи, і саме тієї, що треба: архітектури, про яку розробник усе одно повинен дбати. Рутину можна віддати агенту.</p>
+</div>
+</div>
+<p>DECK не обіцяє програм без помилок. Він дає з чим порівняти код і кого запитати.</p>
+</section>
+
+<section class="author">
+<img class="photo" src="author.jpg" alt="Nikulshyn Daniel" width="680" height="680">
+<h2>Автор</h2>
+<div>
+<p>Nikulshyn Daniel, <a href="https://www.linkedin.com/in/daniel-danny-nikulshyn">LinkedIn</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Версія 0.0.0. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>. <a href="changes-uk.html">Зміни та історія</a></p>
+</footer>
+</body>
+</html>

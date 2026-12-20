@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+  <title>A school of fish</title>
+  <g transform="translate(60 60) scale(1)"><path d="M0 0C30-34 82-34 116 0 82 34 30 34 0 0Z" fill="#0077B6"/><path d="M8 0-34-26-24 0-34 26Z" fill="#0077B6"/><path d="M0 0C30 34 82 34 116 0 82 12 30 12 0 0Z" fill="#023E8A"/><circle cx="90" cy="-6" r="5" fill="#03045E"/></g>
+  <g transform="translate(220 110) scale(1.25)"><path d="M0 0C30-34 82-34 116 0 82 34 30 34 0 0Z" fill="#CAF0F8"/><path d="M8 0-34-26-24 0-34 26Z" fill="#CAF0F8"/><path d="M0 0C30 34 82 34 116 0 82 12 30 12 0 0Z" fill="#90E0EF"/><circle cx="90" cy="-6" r="5" fill="#03045E"/></g>
+  <g transform="translate(70 160) scale(0.8)"><path d="M0 0C30-34 82-34 116 0 82 34 30 34 0 0Z" fill="#0096C7"/><path d="M8 0-34-26-24 0-34 26Z" fill="#0096C7"/><path d="M0 0C30 34 82 34 116 0 82 12 30 12 0 0Z" fill="#0077B6"/><circle cx="90" cy="-6" r="5" fill="#03045E"/></g>
+  <g transform="translate(270 36) scale(0.6)"><path d="M0 0C30-34 82-34 116 0 82 34 30 34 0 0Z" fill="#0077B6"/><path d="M8 0-34-26-24 0-34 26Z" fill="#0077B6"/><path d="M0 0C30 34 82 34 116 0 82 12 30 12 0 0Z" fill="#023E8A"/><circle cx="90" cy="-6" r="5" fill="#03045E"/></g>
+</svg>

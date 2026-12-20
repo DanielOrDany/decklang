@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 328 360">
+  <title>An anchor on the sea floor</title>
+  <g fill="none" stroke="#48CAE4" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="150" cy="46" r="30"/>
+    <path d="M150 76V320M84 130H216M30 220C36 290 90 320 150 320S264 290 270 220M4 248 30 214 62 244M238 244 270 214 296 248"/>
+  </g>
+</svg>

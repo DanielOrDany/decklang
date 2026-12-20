@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK: eine Entwurfssprache für Softwareentwicklung mit KI</title>
+<meta name="description" content="DECK ist eine kostenlose Entwurfssprache: zuerst der Entwurf, dann ein verantwortlicher Mensch, zuletzt der Code.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav aria-label="Menü">
+<a class="logo" href="de.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a class="log-link" href="changes-de.html">Verlauf</a>
+<a href="index.html" lang="en">English</a>
+<a href="es.html" lang="es">Español</a>
+<a href="fr.html" lang="fr">Français</a>
+<b>Deutsch</b>
+<a href="uk.html" lang="uk">Українська</a>
+</nav>
+<div class="hero">
+<div>
+<h1>Keine Zeile Code ohne Entwurf. Kein Entwurf ohne einen Menschen, der dafür einsteht.</h1>
+<p>DECK ist eine kostenlose Entwurfssprache, die Menschen und KI-Agenten teilen. Sie funktioniert in beide Richtungen: Ein Mensch kann dem Agenten schreiben, und der Agent dem Menschen. Beide können alles lesen. Der Mensch gibt den Entwurf frei und steht dafür ein, und erst dann wird daraus Code.</p>
+<p class="go">
+<a href="#new">Ein neues Projekt starten</a>
+<a href="#existing">DECK in ein bestehendes einbauen</a>
+<a href="deck-starter.zip" download>Herunterladen</a>
+</p>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main>
+<section class="problem">
+<h2>Das Problem</h2>
+<div>
+<p>Das Problem, auf das ich gestoßen bin und das ich weltweit lösen möchte, ist Vibe Coding ohne Verständnis und Verantwortung.</p>
+<p>In letzter Zeit fällt mir auf, dass Menschen nicht einmal wissen, was sie tun. Code entsteht schneller, als ihn jemand lesen kann, und alles zu prüfen ist physisch nicht mehr möglich. Wenn etwas kaputtgeht, kann niemand erklären, warum es so gebaut wurde.</p>
+<p>Deshalb biete ich eine Alternative an, kostenlos, einfach damit alle wieder anfangen zu denken.</p>
+</div>
+</section>
+
+<section class="concept">
+<h2>Das Konzept</h2>
+<div>
+<p>DECK ersetzt deine Programmiersprache nicht. Es ist eine Schicht darüber: einfache Markdown-Dateien, die Menschen und KI-Agenten gleichermaßen lesen können.</p>
+<dl>
+<div>
+<dt><b>D</b> Design (Entwurf)</dt>
+<dd>Wie es funktionieren soll: Regeln (R1, R2) und Entscheidungen (D1, D2).</dd>
+</div>
+<div>
+<dt><b>E</b> Expectations (Erwartungen)</dt>
+<dd>Was herauskommen soll: Aussagen nach Given / When / Then, die ein Test prüfen kann.</dd>
+</div>
+<div>
+<dt><b>C</b> Code</dt>
+<dd>Die Umsetzung und die Tests. Jeder Teil nennt die Regel, der er dient.</dd>
+</div>
+<div>
+<dt><b>K</b> Keepers (Verantwortliche)</dt>
+<dd>Die Menschen, die dafür einstehen. Verantwortung und Review liegen bei zwei verschiedenen Menschen, nie bei einer KI.</dd>
+</div>
+</dl>
+<p>Jeder Entwurf geht von <code>draft</code> über <code>review</code> zu <code>approved</code>. Code entsteht erst nach <code>approved</code>.</p>
+</div>
+</section>
+
+<section class="examples">
+<h2>Beispiele</h2>
+<div class="pair">
+<div>
+<h3>Ein neues Projekt</h3>
+<ul class="tree">
+<li><code>my-shop/</code>
+<ul>
+<li><code>DECK.md</code><span>Regeln für KI-Agenten</span></li>
+<li><code>deck.yaml</code><span>Projekteinstellungen</span></li>
+<li><code>design/</code><span>wie es funktionieren soll</span>
+<ul>
+<li><code>auth.design.md</code></li>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>was herauskommen soll</span>
+<ul>
+<li><code>auth.expect.md</code></li>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>Code und Tests</span>
+<ul>
+<li><code>auth.ts</code></li>
+<li><code>auth.test.ts</code></li>
+<li><code>payments.ts</code></li>
+<li><code>payments.test.ts</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Ein bestehendes Projekt</h3>
+<p>Dein Code bleibt, wo er ist. DECK kommt daneben, Modul für Modul.</p>
+<ul class="tree">
+<li><code>old-shop/</code>
+<ul>
+<li><code>package.json</code><span>war schon da</span></li>
+<li><code>DECK.md</code><span>mit DECK ergänzt</span></li>
+<li><code>deck.yaml</code><span>mit DECK ergänzt</span></li>
+<li><code>design/</code><span>mit DECK ergänzt</span>
+<ul>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code><span>mit DECK ergänzt</span>
+<ul>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code><span>war schon da</span>
+<ul>
+<li><code>payments.js</code><span>erstes Modul in DECK</span></li>
+<li><code>payments.test.js</code><span>mit DECK ergänzt</span></li>
+<li><code>cart.js</code><span>noch ohne Design: erst beschreiben</span></li>
+<li><code>users.js</code><span>noch ohne Design: erst beschreiben</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Eine vollständige Design-Datei</h3>
+<pre tabindex="0">---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Login
+
+## Warum
+Konten vor dem Erraten
+von Passwörtern schützen.
+
+## Regeln
+R1. Der Login klappt nur mit richtiger
+    E-Mail und richtigem Passwort.
+R2. Nach 5 Fehlversuchen in Folge
+    ist der Login 15 Minuten gesperrt.
+
+## Entscheidungen
+D1. Wir sperren das Konto, nicht die IP:
+    ein Büro teilt sich eine Adresse.
+    Entschieden von @oleh</pre>
+</div>
+<div>
+<h3>Wie alles zusammenhängt</h3>
+<p>Eine Kennung verbindet Regel, Erwartung, Code und Test.</p>
+<pre tabindex="0">design/auth.design.md
+  R2. Nach 5 Fehlversuchen in Folge
+      ist der Login 15 Minuten gesperrt.
+
+expect/auth.expect.md
+  E2. Given 5 Fehlversuche in Folge
+      When  1 Minute ist vergangen
+      Then  der Login ist noch gesperrt
+
+src/auth.ts
+  // @deck AUTH.R2
+
+src/auth.test.ts
+  // @deck AUTH.E2</pre>
+</div>
+</div>
+</section>
+
+<section class="new">
+<h2 id="new">Ein neues Projekt starten</h2>
+<div>
+<ol>
+<li>Lege die Ordner <code>design</code>, <code>expect</code> und <code>src</code> sowie eine Datei <code>deck.yaml</code> an.</li>
+<li>Lege <a href="DECK.md" hreflang="en" download>DECK.md</a> (die Regeln für KI-Agenten, auf Englisch) ins Hauptverzeichnis des Projekts. Verweise in der Anweisungsdatei deines Agenten darauf, zum Beispiel in <code>CLAUDE.md</code> oder <code>AGENTS.md</code>.</li>
+<li>Beschreibe eine Funktion: ihre Regeln und Erwartungen. Der Agent darf beim Entwurf helfen.</li>
+<li>Lass eine zweite Person den Entwurf prüfen und freigeben.</li>
+<li>Erst jetzt darf der Agent Code und Tests schreiben.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Starterpaket herunterladen (ZIP)</a></p>
+<p>Enthält DECK.md, deck.yaml und Vorlagen für design und expect.</p>
+</div>
+</section>
+
+<section class="existing">
+<h2 id="existing">DECK in ein bestehendes Projekt einbauen</h2>
+<div>
+<ol>
+<li>Schreib nichts neu. Lege <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> und <code>expect</code> neben den vorhandenen Code.</li>
+<li>Wähle den riskantesten Teil: Zahlungen, Zugriffsrechte oder personenbezogene Daten.</li>
+<li>Lass den Agenten als Entwurf beschreiben, was dieser Code heute tut, ohne ihn zu ändern.</li>
+<li>Entscheide, ob er so funktionieren soll. Korrigiere den Entwurf und gib ihn frei.</li>
+<li>Ergänze Anmerkungen und Tests. Beschreibe von da an jedes Modul in DECK, bevor du es änderst.</li>
+</ol>
+<p class="go"><a href="deck-starter.zip" download>Starterpaket herunterladen (ZIP)</a></p>
+<p>Enthält DECK.md, deck.yaml und Vorlagen für design und expect.</p>
+</div>
+</section>
+
+<section class="value">
+<h2>Was es bringt</h2>
+<div class="pair">
+<div>
+<h3>Für Unternehmen</h3>
+<p>Sicherheit, weil Prozesse wieder unter Kontrolle sind. Man sieht, was das System tun soll, wer es freigegeben hat und welcher Test es bestätigt.</p>
+</div>
+<div>
+<h3>Für Entwickler</h3>
+<p>Mehr Arbeit, und zwar die richtige: die Architektur, um die sie sich ohnehin kümmern sollten. Die Routine kann der Agent übernehmen.</p>
+</div>
+</div>
+<p>DECK verspricht keine fehlerfreie Software. Es gibt dir etwas, woran du den Code prüfen kannst, und jemanden, den du fragen kannst.</p>
+</section>
+
+<section class="author">
+<img class="photo" src="author.jpg" alt="Nikulshyn Daniel" width="680" height="680">
+<h2>Autor</h2>
+<div>
+<p>Nikulshyn Daniel, <a href="https://www.linkedin.com/in/daniel-danny-nikulshyn">LinkedIn</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Version 0.0.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>. <a href="changes-de.html">Änderungen und Geschichte</a></p>
+</footer>
+</body>
+</html>
