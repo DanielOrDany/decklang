@@ -60,6 +60,33 @@
 <h2>Versiones</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.0">
+<div>
+<h3>0.1.0</h3>
+<p><time datetime="2026-12-20T23:19+02:00">20 de diciembre de 2026<br>TIME, hora de Kiev</time></p>
+</div>
+<div>
+<h4>Reglas, herencia y herramientas para personas</h4>
+<ul>
+<li>Una regla puede tener hijas: <code>R1.1</code>. Más de dos niveles es un error.</li>
+<li>Las expectativas pueden usar <code>Коли:</code>, <code>Дія:</code>, <code>Результат:</code> con <code>language: uk</code>.</li>
+<li>Una decisión termina con un nombre y una fecha. Un design aprobado no tiene preguntas abiertas <code>Q1</code>.</li>
+<li>Campos nuevos <code>parent</code>, <code>uses</code> y <code>risk</code>. Un design con <code>risk: high</code> lo aprueba una persona de <code>engineers</code>.</li>
+<li>Una función hereda reglas de <code>project.deck</code>, <code>module.deck</code>, su función madre y <code>_shared/</code>.</li>
+<li>Una excepción necesita un motivo y la firma del dueño. Un cambio en las reglas heredadas pide otra revisión.</li>
+<li>Comandos nuevos: <code>deck show</code>, <code>deck status</code>, <code>deck approve</code>, <code>deck new</code> con recetas y <code>deck checklist</code>.</li>
+<li><code>mode: beginner</code>: el agente entrevista a la persona e informa con palabras sencillas. Mira <a href="beginners-es.html">DECK para quien nunca ha programado</a>.</li>
+<li>Los archivos <code>*.design.md</code> y <code>*.expect.md</code> ahora son un error. <code>deck migrate</code> los mueve.</li>
+</ul>
+<h4>Menos carpetas</h4>
+<ul>
+<li>Un proyecto sin módulos guarda cada función directamente en <code>deck/&lt;feature&gt;/</code>. <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> queda para los proyectos grandes.</li>
+<li><a href="docs-es.html#migrate">deck migrate</a> mueve un design con un <code>id</code> de una sola palabra, como <code>AUTH</code>, a <code>deck/auth/</code>.</li>
+<li><a href="docs-es.html#check">deck check</a> no permite la carpeta de una función dentro de otra función.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.2">
 <div>
 <h3>0.0.2</h3>
@@ -134,7 +161,7 @@
 </main>
 
 <footer>
-<p>Versión 0.0.2. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>Versión 0.1.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
 <p><a href="#top">Volver arriba</a></p>
 </footer>

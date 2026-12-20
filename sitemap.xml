@@ -150,4 +150,54 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
   </url>
+  <url>
+    <loc>https://www.decklang.dev/beginners.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/beginners-es.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/beginners-fr.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/beginners-de.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/beginners-uk.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html"/>
+  </url>
 </urlset>

@@ -60,6 +60,33 @@
 <h2>Версії</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.0">
+<div>
+<h3>0.1.0</h3>
+<p><time datetime="2026-12-20T23:19+02:00">20 грудня 2026 року<br>23:19 за Києвом</time></p>
+</div>
+<div>
+<h4>Правила, наслідування й інструменти для людей</h4>
+<ul>
+<li>Правило може мати дітей: <code>R1.1</code>. Більше двох рівнів — помилка.</li>
+<li>Очікування можна писати словами <code>Коли:</code>, <code>Дія:</code>, <code>Результат:</code> з <code>language: uk</code>.</li>
+<li>Рішення закінчується іменем і датою. У схваленому design немає відкритих питань <code>Q1</code>.</li>
+<li>Нові поля <code>parent</code>, <code>uses</code> і <code>risk</code>. Design з <code>risk: high</code> схвалює людина з <code>engineers</code>.</li>
+<li>Фіча успадковує правила з <code>project.deck</code>, <code>module.deck</code>, від батьківської фічі й з <code>_shared/</code>.</li>
+<li>Виняток потребує причини й підпису власника. Зміна успадкованих правил вимагає повторного рев'ю.</li>
+<li>Нові команди: <code>deck show</code>, <code>deck status</code>, <code>deck approve</code>, <code>deck new</code> з рецептами і <code>deck checklist</code>.</li>
+<li><code>mode: beginner</code>: агент бере інтерв'ю в людини й звітує простими словами. Дивись <a href="beginners-uk.html">DECK для тих, хто ніколи не програмував</a>.</li>
+<li>Файли <code>*.design.md</code> і <code>*.expect.md</code> тепер дають помилку. <code>deck migrate</code> переносить їх.</li>
+</ul>
+<h4>Менше папок</h4>
+<ul>
+<li>Проєкт без модулів тримає кожну функцію одразу в <code>deck/&lt;feature&gt;/</code>. <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> лишається для великих проєктів.</li>
+<li><a href="docs-uk.html#migrate">deck migrate</a> переносить design з <code>id</code> з одного слова, наприклад <code>AUTH</code>, у <code>deck/auth/</code>.</li>
+<li><a href="docs-uk.html#check">deck check</a> не дозволяє папку функції всередині іншої функції.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.2">
 <div>
 <h3>0.0.2</h3>
@@ -134,7 +161,7 @@
 </main>
 
 <footer>
-<p>Версія 0.0.2. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>Версія 0.1.0. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>

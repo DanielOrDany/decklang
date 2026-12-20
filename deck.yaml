@@ -1,6 +1,6 @@
 # Project settings
 name: decklang
-deck: 0.0.2
+deck: 0.1.0
 root: deck
 mode: strict
 code: [cli]

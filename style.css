@@ -226,6 +226,7 @@ ol li::before { content: counter(step); position: absolute; left: 0; top: 0; wid
 .doc:nth-child(4) { --water: #00B4D8; }
 .doc:nth-child(5) { --water: #0096C7; }
 .doc:nth-child(6) { --water: #0077B6; color: #FFFFFF; }
+.doc:nth-child(7) { --water: #023E8A; color: #FFFFFF; }
 
 /* Changes and history: a rope with a knot for every version */
 .log { --water: #ADE8F4; }

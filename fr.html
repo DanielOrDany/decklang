@@ -268,7 +268,7 @@ test("le sixième café est offert", () =&gt; {
 1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Dans deck.yaml, remplace name par le nom de ce projet.
 2. Lis DECK.md et respecte-le.
 3. Demande-moi quelle fonctionnalité décrire en premier.
-4. Crée deck/&lt;module&gt;/&lt;feature&gt;/ avec des brouillons de design.deck et expect.deck.
+4. Crée deck/&lt;feature&gt;/ avec des brouillons de design.deck et expect.deck.
 5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
 
 Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
@@ -277,7 +277,7 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 <ol>
 <li>Placez le kit de départ à la racine du projet. Dans <code>deck.yaml</code>, remplacez <code>name</code> par le nom de votre projet.</li>
 <li>Placez <a href="DECK.md" hreflang="en" download>DECK.md</a> (les règles pour les agents IA, en anglais) à la racine du projet. Faites-y référence dans le fichier d'instructions de votre agent, par exemple <code>CLAUDE.md</code> ou <code>AGENTS.md</code>.</li>
-<li>Créez <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> et décrivez une fonctionnalité : les règles dans <code>design.deck</code>, les attentes dans <code>expect.deck</code>. L'agent peut aider à rédiger le brouillon.</li>
+<li>Créez <code>deck/&lt;feature&gt;/</code> et décrivez une fonctionnalité : les règles dans <code>design.deck</code>, les attentes dans <code>expect.deck</code>. L'agent peut aider à rédiger le brouillon.</li>
 <li>Faites-la relire et approuver par une deuxième personne.</li>
 <li>Alors seulement, laissez l'agent écrire le code et les tests.</li>
 </ol>
@@ -291,7 +291,7 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Si AGENTS.md ou CLAUDE.md existe déjà, ajoutes-y les lignes sur DECK. Fais de même avec .gitattributes et .vscode/settings.json. Dans deck.yaml, remplace name par le nom de ce projet et mets mode: adopt.
 2. Lis DECK.md et respecte-le. Garde tous les fichiers DECK dans deck/, pas à côté du code.
 3. Trouve la partie la plus risquée : paiements, accès ou données personnelles. Demande-moi de confirmer ton choix.
-4. Dans deck/&lt;module&gt;/&lt;feature&gt;/, décris dans un brouillon ce que ce code fait aujourd'hui. Liste à part ce qui ressemble à une erreur.
+4. Dans deck/&lt;feature&gt;/, décris dans un brouillon ce que ce code fait aujourd'hui. Liste à part ce qui ressemble à une erreur.
 5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
 
 Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
@@ -305,6 +305,7 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 <li>Ajoutez les annotations et les tests. Ensuite, décrivez chaque module dans DECK avant de le modifier.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Télécharger le kit de départ (ZIP)</a></p>
+<p class="go"><a href="beginners-fr.html">Jamais programmé ? DECK pour ceux qui n'ont jamais programmé</a></p>
 <p>Contient DECK.md, AGENTS.md et CLAUDE.md pour les agents IA, deck.yaml, GitHub Action et des modèles design et expect. Si vous avez déjà AGENTS.md ou CLAUDE.md, complétez-les au lieu de les remplacer.</p>
 </details>
 </div>
@@ -344,7 +345,7 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 </main>
 
 <footer>
-<p>Version 0.0.2. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
+<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

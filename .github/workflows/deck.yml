@@ -26,3 +26,7 @@ jobs:
       - uses: ./
         with:
           path: examples/shop
+      - uses: ./
+        with:
+          path: examples/barbershop
+          run: "false"

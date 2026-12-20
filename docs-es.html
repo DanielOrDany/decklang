@@ -57,6 +57,7 @@
 <li><a href="#proof">Tres pruebas</a></li>
 <li><a href="#action">GitHub Action</a></li>
 <li><a href="#report">deck report</a></li>
+<li><a href="#people">Reglas, herencia y personas</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -69,13 +70,22 @@
 <div>
 <ol>
 <li>Pon el <a href="deck-starter.zip" download>kit inicial</a> en la raíz del proyecto. Si un archivo ya existe, complétalo en lugar de reemplazarlo. En <code>deck.yaml</code>, pon el nombre de tu proyecto en <code>name</code>.</li>
-<li>Describe una función en <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>: <code>design.deck</code> y <code>expect.deck</code>. El agente puede escribir el borrador.</li>
+<li>Describe una función en <code>deck/&lt;feature&gt;/</code>: <code>design.deck</code> y <code>expect.deck</code>. El agente puede escribir el borrador.</li>
 <li>Firman dos personas: una se pone en <code>owner</code> y otra en <code>reviewed_by</code>. Entonces el estado pasa a <code>approved</code>.</li>
 <li>El agente escribe el código y las pruebas con anotaciones <code>@deck</code>. Lanza la comprobación:</li>
 </ol>
 <pre tabindex="0">deck check</pre>
-<p>Descarga el programa para tu sistema: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. Funciona con un proyecto en cualquier lenguaje de programación y no necesita nada más. En macOS y Linux, cambia el nombre del archivo a <code>deck</code> y ejecuta <code>chmod +x deck</code>. Si macOS lo bloquea, ejecuta <code>xattr -d com.apple.quarantine deck</code>. Con Node.js 20 o posterior puedes saltarte la descarga:</p>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
+<p>La herramienta es un solo programa. Funciona con un proyecto en cualquier lenguaje: C#, Python, Java, Go, JavaScript y otros, y no necesita nada más. Descárgala con un comando:</p>
+<h3>macOS, Linux</h3>
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+chmod +x deck
+./deck check</pre>
+<h3>Windows (PowerShell)</h3>
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+.\deck.exe check</pre>
+<h3>Con Node.js 20 o posterior</h3>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
+<p>La anotación es un comentario con la sintaxis de tu lenguaje: <code># @deck AUTH.R1</code> en Python y Ruby, <code>// @deck AUTH.R1</code> en C#, Java, Go y JavaScript. O descarga el archivo a mano: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -84,10 +94,10 @@
 <div>
 <p>Un archivo <code>.deck</code> es Markdown con una cabecera corta. Ábrelo con cualquier editor. GitHub lo muestra como texto resaltado, no como página terminada. El kit inicial configura el resaltado en GitHub y en VS Code.</p>
 <p><b>Design</b> dice cómo debe funcionar. Las claves están en inglés porque las lee la herramienta. El texto puede estar en cualquier idioma. <code>code</code> indica dónde está el código de la función.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
 
 ---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -100,28 +110,28 @@ code: [src/auth.ts]
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> dice qué debe resultar. Cada expectativa nombra la regla que comprueba.</p>
-<pre tabindex="0">deck/shop/auth/expect.deck
+<pre tabindex="0">deck/auth/expect.deck
 
 ---
-design: SHOP-AUTH
+design: AUTH
 owner: "@anna"
 ---
 
-## E1 -&gt; SHOP-AUTH.R1
+## E1 -&gt; AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Las anotaciones</b> conectan el código y las pruebas con el design. Una anotación es un comentario en su propia línea.</p>
 <pre tabindex="0">src/auth.ts
-// @deck SHOP-AUTH.R1
+// @deck AUTH.R1
 
 src/auth.test.ts
-// @deck SHOP-AUTH.E1</pre>
+// @deck AUTH.E1</pre>
 <p><b>deck.yaml</b> contiene los ajustes: el nombre, dónde están los archivos DECK, dónde está el código y cómo lanzar las pruebas.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.0.2
+deck: 0.1.0
 root: deck
 mode: strict
 code: [src]
@@ -130,21 +140,20 @@ test: npm test
 results: junit.xml</pre>
 <p><code>mode: strict</code> es para un proyecto nuevo: el código nuevo o modificado debe nombrar su regla. <code>mode: adopt</code> es para un proyecto que ya tiene código: lo que DECK aún no describe solo da un aviso.</p>
 <h3 id="folders">Una sola carpeta: deck/</h3>
-<p>Todos los archivos DECK están en <code>deck/</code>: un módulo, dentro una función y dentro dos archivos. La abres y ves todo el diseño del proyecto. Los nombres van en minúsculas y con guiones.</p>
+<p>Todos los archivos DECK están en <code>deck/</code>: una carpeta por función y dos archivos en ella. La abres y ves todo el diseño del proyecto. Un proyecto grande puede agrupar las funciones por módulo: <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>, por ejemplo <code>deck/billing/refunds/</code>. Los nombres van en minúsculas y con guiones.</p>
 <pre tabindex="0">my-shop/
   deck.yaml
   deck/
     README.md
-    shop/
-      auth/
-        design.deck
-        expect.deck
-      payments/
-        design.deck
-        expect.deck
+    auth/
+      design.deck
+      expect.deck
+    payments/
+      design.deck
+      expect.deck
   src/auth.ts</pre>
 <h3 id="migrate">Archivos de una versión anterior</h3>
-<p><code>*.design.md</code> y <code>*.expect.md</code> aún funcionan en 0.0.2, pero dan un aviso. Desde 0.1.0 son un error. Este comando muestra adónde irá cada archivo. Añade <code>--write</code> para moverlos:</p>
+<p><code>*.design.md</code> y <code>*.expect.md</code> aún funcionan en 0.1.0, pero dan un aviso. Desde 0.1.0 son un error. Este comando muestra adónde irá cada archivo. Añade <code>--write</code> para moverlos:</p>
 <pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Proyectos de ejemplo</summary>
@@ -157,9 +166,7 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># ajustes del proyecto</span></li>
 <li><code>deck/</code> <span># todos los archivos DECK</span>
 <ul>
-<li><code>README.md</code> <span># mapa de los módulos</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># mapa de las funciones</span></li>
 <li><code>auth/</code>
 <ul>
 <li><code>design.deck</code> <span># cómo debe funcionar</span></li>
@@ -169,7 +176,6 @@ results: junit.xml</pre>
 <ul>
 <li><code>design.deck</code> <span># cómo debe funcionar</span></li>
 <li><code>expect.deck</code> <span># qué debe resultar</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># código y pruebas</span>
@@ -193,14 +199,11 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># añadido con DECK</span></li>
 <li><code>deck/</code> <span># añadido con DECK</span>
 <ul>
-<li><code>README.md</code> <span># mapa de los módulos</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># mapa de las funciones</span></li>
 <li><code>payments/</code>
 <ul>
 <li><code>design.deck</code> <span># cómo debe funcionar</span></li>
 <li><code>expect.deck</code> <span># qué debe resultar</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># ya estaba</span>
@@ -217,7 +220,7 @@ results: junit.xml</pre>
 <h3>Un archivo design completo</h3>
 <p>Las claves y los estados están en inglés a propósito: los lee la herramienta. Escribe el resto en tu idioma.</p>
 <pre tabindex="0">---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -244,20 +247,20 @@ D1. Bloqueamos la cuenta, no la IP:
 <div>
 <h3>Cómo se conecta todo</h3>
 <p>Un identificador conecta la regla, la expectativa, el código y la prueba.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
   R2. Tras 5 intentos fallidos seguidos,
       el acceso se bloquea 15 minutos.
 
-deck/shop/auth/expect.deck
+deck/auth/expect.deck
   E2. Given 5 intentos fallidos seguidos
       When  ha pasado 1 minuto
       Then  el acceso sigue bloqueado
 
 src/auth.ts
-  // @deck SHOP-AUTH.R2
+  // @deck AUTH.R2
 
 src/auth.test.ts
-  // @deck SHOP-AUTH.E2</pre>
+  // @deck AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -269,9 +272,9 @@ src/auth.test.ts
 <p>Muestra qué falla, cómo arreglarlo y dónde.</p>
 <pre tabindex="0">$ deck check
 
-✗ SHOP-AUTH.E2 has no test
-  Fix: add a test: // @deck SHOP-AUTH.E2
-  deck/shop/auth/expect.deck:12
+✗ AUTH.E2 has no test
+  Fix: add a test: // @deck AUTH.E2
+  deck/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -314,7 +317,7 @@ jobs:
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@380857fb6623094a4438a1a918044f2c63486884 # v0.0.2
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.1.0
         id: deck
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
@@ -332,6 +335,44 @@ jobs:
 </div>
 </section>
 
+<section class="doc" id="people">
+<h2>Reglas, herencia y personas</h2>
+<div>
+<p>Una regla puede tener hijas: <code>R1.1</code>. Una decisión termina con quién la tomó y cuándo. Una pregunta abierta es <code>Q1</code>. Una función hereda las reglas de <code>project.deck</code>, de su <code>module.deck</code>, de su <code>parent</code> y de los archivos de <code>_shared/</code> que nombra en <code>uses</code>. Una excepción a una regla heredada da un motivo y la firma el dueño de esa regla.</p>
+<pre tabindex="0">---
+id: BOOKING-CREATE
+status: draft
+owner: Olha
+reviewed_by:
+risk: normal
+parent: BOOKING
+uses: [PII]
+---
+
+## Rules
+R1. The client sees only free time.
+  R1.1. Taken time is not shown.
+R2. Exception to PII.R1: the accountant
+    sees the phone of the client.
+    Reason: refunds.
+    Approved by: Danylo, 20.12.2026
+
+## Decisions
+D1. SMS, not email. — Olha, 20.12.2026
+
+## Questions
+Q1. Remind a day before?</pre>
+<ul>
+<li><code>deck status</code>: una luz por función</li>
+<li><code>deck show BOOKING-CREATE</code>: todas las reglas que se aplican a una función</li>
+<li><code>deck new booking/create --recipe booking</code>: una función nueva a partir de una plantilla</li>
+<li><code>deck checklist BOOKING-CREATE</code>: las expectativas como pasos para una persona</li>
+<li><code>deck approve BOOKING-CREATE --as Ihor</code>: una persona aprueba un design, nunca un agente de IA</li>
+</ul>
+<p class="go"><a href="beginners-es.html">DECK para quien nunca ha programado</a></p>
+</div>
+</section>
+
 <section class="doc" id="report">
 <h2>deck report</h2>
 <div>
@@ -344,7 +385,7 @@ jobs:
 </main>
 
 <footer>
-<p>Versión 0.0.2. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>Versión 0.1.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
 <p><a href="#top">Volver arriba</a></p>
 </footer>

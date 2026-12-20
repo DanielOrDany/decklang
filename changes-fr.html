@@ -60,6 +60,33 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.0">
+<div>
+<h3>0.1.0</h3>
+<p><time datetime="2026-12-20T23:19+02:00">20 décembre 2026<br>TIME, heure de Kiev</time></p>
+</div>
+<div>
+<h4>Règles, héritage et outils pour les personnes</h4>
+<ul>
+<li>Une règle peut avoir des enfants : <code>R1.1</code>. Plus de deux niveaux est une erreur.</li>
+<li>Les attentes peuvent utiliser <code>Коли:</code>, <code>Дія:</code>, <code>Результат:</code> avec <code>language: uk</code>.</li>
+<li>Une décision se termine par un nom et une date. Un design approuvé n'a pas de question ouverte <code>Q1</code>.</li>
+<li>Nouveaux champs <code>parent</code>, <code>uses</code> et <code>risk</code>. Un design avec <code>risk: high</code> est approuvé par une personne de <code>engineers</code>.</li>
+<li>Une fonctionnalité hérite des règles de <code>project.deck</code>, de <code>module.deck</code>, de son parent et de <code>_shared/</code>.</li>
+<li>Une exception demande une raison et la signature du propriétaire. Un changement des règles héritées demande une nouvelle relecture.</li>
+<li>Nouvelles commandes : <code>deck show</code>, <code>deck status</code>, <code>deck approve</code>, <code>deck new</code> avec des recettes et <code>deck checklist</code>.</li>
+<li><code>mode: beginner</code> : l'agent interroge la personne et rend compte avec des mots simples. Voir <a href="beginners-fr.html">DECK pour ceux qui n'ont jamais programmé</a>.</li>
+<li>Les fichiers <code>*.design.md</code> et <code>*.expect.md</code> sont maintenant une erreur. <code>deck migrate</code> les déplace.</li>
+</ul>
+<h4>Moins de dossiers</h4>
+<ul>
+<li>Un projet sans modules range chaque fonctionnalité directement dans <code>deck/&lt;feature&gt;/</code>. <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> reste pour les grands projets.</li>
+<li><a href="docs-fr.html#migrate">deck migrate</a> déplace un design dont l'<code>id</code> tient en un mot, comme <code>AUTH</code>, vers <code>deck/auth/</code>.</li>
+<li><a href="docs-fr.html#check">deck check</a> n'accepte pas le dossier d'une fonctionnalité dans une autre fonctionnalité.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.2">
 <div>
 <h3>0.0.2</h3>
@@ -134,7 +161,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.2. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

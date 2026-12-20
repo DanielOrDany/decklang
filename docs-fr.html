@@ -57,6 +57,7 @@
 <li><a href="#proof">Trois preuves</a></li>
 <li><a href="#action">GitHub Action</a></li>
 <li><a href="#report">deck report</a></li>
+<li><a href="#people">Règles, héritage et personnes</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -69,13 +70,22 @@
 <div>
 <ol>
 <li>Placez le <a href="deck-starter.zip" download>kit de départ</a> à la racine du projet. Si un fichier existe déjà, complétez-le au lieu de le remplacer. Dans <code>deck.yaml</code>, mettez le nom de votre projet dans <code>name</code>.</li>
-<li>Décrivez une fonctionnalité dans <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> : <code>design.deck</code> et <code>expect.deck</code>. L'agent peut rédiger le brouillon.</li>
+<li>Décrivez une fonctionnalité dans <code>deck/&lt;feature&gt;/</code> : <code>design.deck</code> et <code>expect.deck</code>. L'agent peut rédiger le brouillon.</li>
 <li>Deux personnes signent : l'une s'inscrit dans <code>owner</code>, l'autre dans <code>reviewed_by</code>. Le statut devient alors <code>approved</code>.</li>
 <li>L'agent écrit le code et les tests avec des annotations <code>@deck</code>. Lancez la vérification :</li>
 </ol>
 <pre tabindex="0">deck check</pre>
-<p>Téléchargez le programme pour votre système: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. Il fonctionne avec un projet dans n'importe quel langage de programmation et n'a besoin de rien d'autre. Sur macOS et Linux, renommez le fichier en <code>deck</code> et lancez <code>chmod +x deck</code>. Si macOS le bloque, lancez <code>xattr -d com.apple.quarantine deck</code>. Avec Node.js 20 ou plus récent, vous pouvez éviter le téléchargement :</p>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
+<p>L'outil est un seul programme. Il fonctionne avec un projet dans n'importe quel langage : C#, Python, Java, Go, JavaScript et d'autres, et n'a besoin de rien d'autre. Téléchargez-le en une commande :</p>
+<h3>macOS, Linux</h3>
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+chmod +x deck
+./deck check</pre>
+<h3>Windows (PowerShell)</h3>
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+.\deck.exe check</pre>
+<h3>Avec Node.js 20 ou plus récent</h3>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
+<p>L'annotation est un commentaire dans la syntaxe de votre langage : <code># @deck AUTH.R1</code> en Python et Ruby, <code>// @deck AUTH.R1</code> en C#, Java, Go et JavaScript. Ou téléchargez le fichier à la main : <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -84,10 +94,10 @@
 <div>
 <p>Un fichier <code>.deck</code> est du Markdown avec un court en-tête. Ouvrez-le avec n'importe quel éditeur. GitHub l'affiche comme du texte coloré, pas comme une page finie. Le kit de départ règle la coloration sur GitHub et dans VS Code.</p>
 <p><b>Design</b> dit comment cela doit fonctionner. Les clés sont en anglais, car l'outil les lit. Le texte peut être dans n'importe quelle langue. <code>code</code> indique où se trouve le code de la fonctionnalité.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
 
 ---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -100,28 +110,28 @@ code: [src/auth.ts]
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> dit ce qui doit en résulter. Chaque attente nomme la règle qu'elle vérifie.</p>
-<pre tabindex="0">deck/shop/auth/expect.deck
+<pre tabindex="0">deck/auth/expect.deck
 
 ---
-design: SHOP-AUTH
+design: AUTH
 owner: "@anna"
 ---
 
-## E1 -&gt; SHOP-AUTH.R1
+## E1 -&gt; AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Les annotations</b> relient le code et les tests au design. Une annotation est un commentaire sur sa propre ligne.</p>
 <pre tabindex="0">src/auth.ts
-// @deck SHOP-AUTH.R1
+// @deck AUTH.R1
 
 src/auth.test.ts
-// @deck SHOP-AUTH.E1</pre>
+// @deck AUTH.E1</pre>
 <p><b>deck.yaml</b> contient les réglages : le nom, où sont les fichiers DECK, où est le code et comment lancer les tests.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.0.2
+deck: 0.1.0
 root: deck
 mode: strict
 code: [src]
@@ -130,21 +140,20 @@ test: npm test
 results: junit.xml</pre>
 <p><code>mode: strict</code> convient à un nouveau projet : le code nouveau ou modifié doit nommer sa règle. <code>mode: adopt</code> convient à un projet qui a déjà du code : ce que DECK ne décrit pas encore ne donne qu'un avertissement.</p>
 <h3 id="folders">Un seul dossier : deck/</h3>
-<p>Tous les fichiers DECK sont dans <code>deck/</code> : un module, puis une fonctionnalité, puis deux fichiers. Ouvrez-le et vous voyez toute la conception du projet. Les noms sont en minuscules avec des traits d'union.</p>
+<p>Tous les fichiers DECK sont dans <code>deck/</code> : un dossier par fonctionnalité, avec deux fichiers dedans. Ouvrez-le et vous voyez toute la conception du projet. Un grand projet peut regrouper les fonctionnalités par module : <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>, par exemple <code>deck/billing/refunds/</code>. Les noms sont en minuscules avec des traits d'union.</p>
 <pre tabindex="0">my-shop/
   deck.yaml
   deck/
     README.md
-    shop/
-      auth/
-        design.deck
-        expect.deck
-      payments/
-        design.deck
-        expect.deck
+    auth/
+      design.deck
+      expect.deck
+    payments/
+      design.deck
+      expect.deck
   src/auth.ts</pre>
 <h3 id="migrate">Fichiers d'une ancienne version</h3>
-<p><code>*.design.md</code> et <code>*.expect.md</code> fonctionnent encore en 0.0.2, mais donnent un avertissement. À partir de 0.1.0, c'est une erreur. Cette commande montre où ira chaque fichier. Ajoutez <code>--write</code> pour les déplacer :</p>
+<p><code>*.design.md</code> et <code>*.expect.md</code> fonctionnent encore en 0.1.0, mais donnent un avertissement. À partir de 0.1.0, c'est une erreur. Cette commande montre où ira chaque fichier. Ajoutez <code>--write</code> pour les déplacer :</p>
 <pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Exemples de projets</summary>
@@ -157,9 +166,7 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># réglages du projet</span></li>
 <li><code>deck/</code> <span># tous les fichiers DECK</span>
 <ul>
-<li><code>README.md</code> <span># carte des modules</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># carte des fonctionnalités</span></li>
 <li><code>auth/</code>
 <ul>
 <li><code>design.deck</code> <span># comment cela doit fonctionner</span></li>
@@ -169,7 +176,6 @@ results: junit.xml</pre>
 <ul>
 <li><code>design.deck</code> <span># comment cela doit fonctionner</span></li>
 <li><code>expect.deck</code> <span># ce qui doit en résulter</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># code et tests</span>
@@ -193,14 +199,11 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># ajouté avec DECK</span></li>
 <li><code>deck/</code> <span># ajouté avec DECK</span>
 <ul>
-<li><code>README.md</code> <span># carte des modules</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># carte des fonctionnalités</span></li>
 <li><code>payments/</code>
 <ul>
 <li><code>design.deck</code> <span># comment cela doit fonctionner</span></li>
 <li><code>expect.deck</code> <span># ce qui doit en résulter</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># déjà présent</span>
@@ -217,7 +220,7 @@ results: junit.xml</pre>
 <h3>Un fichier design complet</h3>
 <p>Les clés et les statuts sont volontairement en anglais : l'outil les lit. Écrivez le reste dans votre langue.</p>
 <pre tabindex="0">---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -244,20 +247,20 @@ D1. On bloque le compte, pas l'IP :
 <div>
 <h3>Comment tout se relie</h3>
 <p>Un seul identifiant relie la règle, l'attente, le code et le test.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
   R2. Après 5 échecs de suite,
       la connexion est bloquée 15 minutes.
 
-deck/shop/auth/expect.deck
+deck/auth/expect.deck
   E2. Given 5 échecs de suite
       When  1 minute s'est écoulée
       Then  la connexion reste bloquée
 
 src/auth.ts
-  // @deck SHOP-AUTH.R2
+  // @deck AUTH.R2
 
 src/auth.test.ts
-  // @deck SHOP-AUTH.E2</pre>
+  // @deck AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -269,9 +272,9 @@ src/auth.test.ts
 <p>Montre ce qui ne va pas, comment le corriger et où.</p>
 <pre tabindex="0">$ deck check
 
-✗ SHOP-AUTH.E2 has no test
-  Fix: add a test: // @deck SHOP-AUTH.E2
-  deck/shop/auth/expect.deck:12
+✗ AUTH.E2 has no test
+  Fix: add a test: // @deck AUTH.E2
+  deck/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -314,7 +317,7 @@ jobs:
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@380857fb6623094a4438a1a918044f2c63486884 # v0.0.2
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.1.0
         id: deck
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
@@ -332,6 +335,44 @@ jobs:
 </div>
 </section>
 
+<section class="doc" id="people">
+<h2>Règles, héritage et personnes</h2>
+<div>
+<p>Une règle peut avoir des enfants : <code>R1.1</code>. Une décision se termine par qui l'a prise et quand. Une question ouverte est <code>Q1</code>. Une fonctionnalité hérite des règles de <code>project.deck</code>, de son <code>module.deck</code>, de son <code>parent</code> et des fichiers de <code>_shared/</code> qu'elle nomme dans <code>uses</code>. Une exception à une règle héritée donne une raison et est signée par le propriétaire de cette règle.</p>
+<pre tabindex="0">---
+id: BOOKING-CREATE
+status: draft
+owner: Olha
+reviewed_by:
+risk: normal
+parent: BOOKING
+uses: [PII]
+---
+
+## Rules
+R1. The client sees only free time.
+  R1.1. Taken time is not shown.
+R2. Exception to PII.R1: the accountant
+    sees the phone of the client.
+    Reason: refunds.
+    Approved by: Danylo, 20.12.2026
+
+## Decisions
+D1. SMS, not email. — Olha, 20.12.2026
+
+## Questions
+Q1. Remind a day before?</pre>
+<ul>
+<li><code>deck status</code>: un voyant par fonctionnalité</li>
+<li><code>deck show BOOKING-CREATE</code>: toutes les règles qui s'appliquent à une fonctionnalité</li>
+<li><code>deck new booking/create --recipe booking</code>: une nouvelle fonctionnalité à partir d'un modèle</li>
+<li><code>deck checklist BOOKING-CREATE</code>: les attentes en étapes pour une personne</li>
+<li><code>deck approve BOOKING-CREATE --as Ihor</code>: une personne approuve un design, jamais un agent IA</li>
+</ul>
+<p class="go"><a href="beginners-fr.html">DECK pour ceux qui n'ont jamais programmé</a></p>
+</div>
+</section>
+
 <section class="doc" id="report">
 <h2>deck report</h2>
 <div>
@@ -344,7 +385,7 @@ jobs:
 </main>
 
 <footer>
-<p>Version 0.0.2. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

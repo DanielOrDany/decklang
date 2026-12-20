@@ -3,18 +3,19 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 
-export const VERSION = '0.0.2'
+export const VERSION = '0.1.0'
 
 export class DeckError extends Error {}
 
 // What to do about each problem, in one line
 export const FIX = {
-  'no-designs': 'describe the first feature in deck/<module>/<feature>/',
+  'no-designs': 'describe the first feature in deck/<feature>/',
   'old-layout': 'run "deck migrate", it shows the plan first',
   'misplaced': 'all DECK files live in one folder',
-  'unexpected-file': 'keep only design.deck, expect.deck and README.md there',
-  'bad-folder': 'use deck/<module>/<feature>/ with names such as data-access',
+  'unexpected-file': 'keep only design.deck, expect.deck, checks.deck, module.deck, project.deck, _shared/*.deck and README.md there',
+  'bad-folder': 'use deck/<feature>/ or deck/<module>/<feature>/, names such as data-access',
   'no-expect-file': 'add expect.deck next to design.deck',
   'no-design-file': 'add design.deck next to expect.deck',
   'design-mismatch': 'write the id from design.deck of the same folder',
@@ -25,12 +26,32 @@ export const FIX = {
   'no-owner': 'a human must put their name in owner',
   'no-reviewer': 'a second person must put their name in reviewed_by',
   'self-review': 'ask another person to review it',
-  'no-rules': 'add a rule: - **R1.** How it must work',
+  'no-rules': 'add a rule: R1. How it must work',
+  'rule-too-deep': 'a rule has at most two levels, such as R1.1: move the rest into its own feature',
+  'orphan-rule': 'add the parent rule, such as R1 for R1.1',
+  'no-signature': 'end the decision with a name and a date: — Olha, 20.12.2026',
+  'open-question': 'answer it (Answer: …) or remove it before approval',
+  'bad-risk': 'write risk: normal or risk: high',
+  'maybe-high-risk': 'set risk: high, or risk: normal if there is no money, password or personal data',
+  'reviewer-not-engineer': 'a person from engineers in deck.yaml must review it',
+  'unknown-parent': 'write the id of an existing design or module',
+  'unknown-uses': 'write the id of a file in _shared/',
+  'inheritance-cycle': 'remove one of the links',
+  'too-deep': 'a feature inherits from the project, a module and one parent feature at most',
+  'unknown-reference': 'name an existing rule',
+  'exception-no-reason': 'add a line: Reason: …',
+  'exception-not-signed': 'the owner of the parent rule signs it: Approved by: Name, 20.12.2026',
+  'exception-not-inherited': 'an exception can only be made to a rule the feature inherits',
+  'exception-without-expectation': 'describe the exception in expect.deck',
+  'inherited-changed': 'the reviewer must review the inherited rules and run deck approve again',
+  'no-inherits': 'run deck approve to record the inherited rules',
+  'mixed-language': 'use the words of the language in deck.yaml',
+  'check-failed': 'fix it, then ask the person to check it again',
   'duplicate-number': 'give the new one the next free number',
   'unknown-design': 'write the id of an existing design',
   'expectation-without-rule': 'name the rule: ## E1 -> AUTH.R1',
   'unknown-rule': 'name an existing rule',
-  'incomplete-expectation': 'write Given, When and Then',
+  'incomplete-expectation': 'write Given, When and Then (or Коли, Дія, Результат with language: uk)',
   'rule-without-expectation': 'describe it in expect.deck',
   'not-implemented': 'write the code, or leave it for later',
   'not-tested': 'add a test: // @deck AUTH.E1',
@@ -54,6 +75,8 @@ export const FIX = {
 }
 
 const STATUSES = ['draft', 'review', 'approved']
+const MODES = ['strict', 'adopt', 'beginner']
+export const WORDS = { en: ['Given', 'When', 'Then'], uk: ['Коли', 'Дія', 'Результат'] }
 const VENDORED = new Set(['.git', 'node_modules', 'vendor'])
 // Without git there is no .gitignore to rely on, so common output folders are skipped too
 const OUTPUT = new Set(['dist', 'build', 'out', 'coverage', 'target', '.venv', 'venv', '__pycache__'])
@@ -69,7 +92,7 @@ const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const ID = /^[A-Z][A-Z0-9_-]*$/
 const TEST = /(^|\/)(tests?|specs?|__tests__)\/|[._-](test|spec)s?\.[^/.]+$|(^|\/)test_[^/]+$/i
 const ANNOTATION = /^\s*(?:\/\/+|#+|\{?\/\*+|\*|<!--|--|;+|%+|"""|''')\s*@deck\b(.*)$/
-const FULL_ID = /\b([A-Z][A-Z0-9_-]*)\.([RED]\d+)\b/g
+const FULL_ID = /\b([A-Z][A-Z0-9_-]*)\.([RED]\d+(?:\.\d+)?)\b/g
 
 const unquote = s => s.trim().replace(/^(["'])(.*)\1$/, '$2').trim()
 
@@ -101,10 +124,18 @@ function splitDoc(text) {
   return { meta: parseYaml(lines.slice(1, end).join('\n')), lines, start: end + 1 }
 }
 
-const isRemoved = t => /^[\s*~`([]*removed\b/i.test(t) || /[([`]removed[)\]`]/i.test(t)
+const isRemoved = t => /^[\s*~`([]*(removed|видалено)(?!\p{L})/iu.test(t) || /[([`](removed|видалено)[)\]`]/iu.test(t)
 const plain = t => t.replace(/\*\*|`/g, '').replace(/\s+/g, ' ').trim()
+const ITEM = /^\s*(?:[-*]\s+)?(?:~~)?(?:\*\*)?([RDQ]\d+(?:\.\d+)*)\.(?:\*\*)?\s+(.*)$/
+// "— Olha, 20.12.2026" at the end of a decision or after "Approved by:"
+export const SIGNATURE = /(?:^|\s[—–-]\s*)([^—–,]+?),\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\.?\s*$/
+export const signature = t => { const m = SIGNATURE.exec(t); return m && +m[3] >= 1 && +m[3] <= 12 && +m[2] >= 1 && +m[2] <= 31 ? { name: m[1].trim(), date: `${m[4]}-${m[3].padStart(2, '0')}-${m[2].padStart(2, '0')}` } : null }
+const EXCEPTION = /^(?:Виняток з|Exception (?:to|from))\s+([A-Z][A-Z0-9_-]*\.R\d+(?:\.\d+)?)\s*:/i
+const REASON = /(?:^|\s)(?:Причина|Reason)\s*:/i
+const APPROVER = /(?:^|\s)(?:Схвалив|Схвалила|Approved by)\s*:\s*(.*)$/i
+const ANSWER = /(?:^|\s)(?:Відповідь|Answer)\s*:/i
 
-export function parseDesign(file, text) {
+export function parseDesign(file, text, kind = 'design') {
   const { meta, lines, start } = splitDoc(text)
   const items = []
   let cur, fence = false
@@ -112,17 +143,32 @@ export function parseDesign(file, text) {
     const l = lines[i]
     if (/^\s*(```|~~~)/.test(l)) { fence = !fence; cur = null; continue }
     if (fence) continue
-    const m = /^\s*(?:[-*]\s+)?(?:~~)?(?:\*\*)?([RD]\d+)\.(?:\*\*)?\s+(.*)$/.exec(l)
+    const m = ITEM.exec(l)
     if (m) items.push(cur = { id: m[1], text: m[2], line: i + 1, end: i + 1 })
     else if (!l.trim() || /^\s*([-*]\s|#)/.test(l)) cur = null
     else if (cur) { cur.text += ' ' + l.trim(); cur.end = i + 1 }
   }
-  for (const it of items) { it.removed = isRemoved(it.text); it.text = plain(it.text) }
+  for (const it of items) {
+    it.removed = isRemoved(it.text); it.text = plain(it.text)
+    it.depth = it.id.split('.').length
+    if (it.depth === 2) it.parent = it.id.split('.')[0]
+    if (it.id[0] === 'R') {
+      const ex = EXCEPTION.exec(it.text)
+      if (ex) {
+        const by = APPROVER.exec(it.text)?.[1] || ''
+        const tail = by.includes('—') ? by.slice(by.lastIndexOf('—') + 1) : by
+        it.exception = { of: ex[1], reason: REASON.test(it.text), signed: signature(tail.trim()) }
+      }
+    }
+    if (it.id[0] === 'D') it.signed = signature(it.text)
+    if (it.id[0] === 'Q') it.answered = ANSWER.test(it.text)
+  }
   const heading = lines.slice(start).find(l => /^#\s+/.test(l))
   return {
-    file, old: OLD_DESIGN.test(file), code: list(meta.code), id: meta.id || '', status: meta.status || '', owner: meta.owner || '', reviewer: meta.reviewed_by || '',
+    file, kind, old: OLD_DESIGN.test(file), code: list(meta.code), id: meta.id || '', status: meta.status || '', owner: meta.owner || '', reviewer: meta.reviewed_by || '',
+    parent: meta.parent || '', uses: list(meta.uses), risk: meta.risk || '', inherits: meta.inherits || '', approved: meta.approved || '',
     title: meta.title || heading?.replace(/^#\s+/, '').trim() || meta.id || file,
-    rules: items.filter(i => i.id[0] === 'R'), decisions: items.filter(i => i.id[0] === 'D'),
+    rules: items.filter(i => i.id[0] === 'R'), decisions: items.filter(i => i.id[0] === 'D'), questions: items.filter(i => i.id[0] === 'Q'),
   }
 }
 
@@ -138,13 +184,29 @@ export function parseExpect(file, text) {
     const m = /^\s*(?:#{1,6}\s+|[-*]\s+)?(?:\*\*)?(E\d+)\b\.?(?:\*\*)?\s*(.*)$/.exec(l)
     if (m) {
       const arrow = /(?:→|->|=>)\s*(.*)$/.exec(m[2])
-      const rules = arrow ? [...arrow[1].matchAll(/\b(?:([A-Z][A-Z0-9_-]*)\.)?(R\d+)\b/g)].map(x => `${x[1] || design}.${x[2]}`) : []
+      const rules = arrow ? [...arrow[1].matchAll(/\b(?:([A-Z][A-Z0-9_-]*)\.)?(R\d+(?:\.\d+)?)\b/g)].map(x => `${x[1] || design}.${x[2]}`) : []
       items.push(cur = { id: m[1], text: arrow ? '' : m[2], rules, line: i + 1, end: i + 1, removed: isRemoved(m[2]) })
     } else if (/^#/.test(l)) cur = null
     else if (cur && l.trim()) { cur.text += ' ' + l.trim().replace(/^[-*]\s+/, ''); cur.end = i + 1 }
   }
   for (const it of items) it.text = plain(it.text)
   return { file, old: OLD_EXPECT.test(file), design, items }
+}
+
+// Which words an expectation uses: the English or the Ukrainian set
+export const wordsOf = (text, lang) => WORDS[lang].filter(w => new RegExp(lang === 'uk' ? `(?<!\\p{L})${w}\\s*:` : `(?<!\\p{L})${w}(?!\\p{L})`, 'iu').test(text))
+
+// Results of manual checks: "- 2026-12-20 · Ihor · E1 · works" or "· fails: the text is wrong"
+export function parseChecks(file, text) {
+  const { meta, lines, start } = splitDoc(text)
+  const results = []
+  for (let i = start; i < lines.length; i++) {
+    const m = /^\s*[-*]\s+(\d{4}-\d{2}-\d{2})\s*·\s*([^·]+?)\s*·\s*(E\d+)\s*·\s*(.+?)\s*$/.exec(lines[i])
+    if (!m) continue
+    const fails = /^(fails|не працює)/i.test(m[4])
+    results.push({ date: m[1], who: m[2], id: m[3], works: !fails, note: fails ? m[4].replace(/^(fails|не працює)\s*:?\s*/i, '') : '', line: i + 1 })
+  }
+  return { file, design: meta.design || '', results }
 }
 
 export function findAnnotations(text) {
@@ -194,24 +256,37 @@ export function readProject(dir = '.') {
   const files = listFiles(root).filter(regular).sort()
   const only = list(config.code), ignore = list(config.ignore)
   const home = homeFolder(config.root), inHome = f => f.startsWith(home + '/')
-  const mode = config.mode || 'strict'
-  if (!['strict', 'adopt'].includes(mode)) throw new DeckError(`deck.yaml: mode is strict or adopt, not "${mode}"`)
+  const mode = config.mode || 'strict', language = config.language || 'en'
+  if (!MODES.includes(mode)) throw new DeckError(`deck.yaml: mode is strict, adopt or beginner, not "${mode}"`)
+  if (!WORDS[language]) throw new DeckError(`deck.yaml: language is en or uk, not "${language}"`)
   const ours = f => !under(f, ignore) && !f.split('/').slice(0, -1).some(p => VENDORED.has(p))
   const own = files.filter(ours), name = f => f.split('/').at(-1), old = f => OLD_DESIGN.test(f) || OLD_EXPECT.test(f)
-  const designs = own.filter(f => inHome(f) && name(f) === 'design.deck' || OLD_DESIGN.test(f)).map(f => parseDesign(f, read(f)))
-  const expects = own.filter(f => inHome(f) && name(f) === 'expect.deck' || OLD_EXPECT.test(f)).map(f => parseExpect(f, read(f)))
+  // @deck CLI.R39
+  const kind = f => {
+    const rel = f.slice(home.length + 1), parts = rel.split('/'), n = parts.at(-1)
+    if (n === 'README.md' || n.startsWith('.')) return 'other'
+    if (rel === 'project.deck') return 'project'
+    if (parts.length === 2 && parts[0] === '_shared' && n.endsWith('.deck')) return 'shared'
+    if (parts.length === 2 && n === 'module.deck') return 'module'
+    return { 'design.deck': 'design', 'expect.deck': 'expect', 'checks.deck': 'checks' }[n] || 'extra'
+  }
+  const mine = own.filter(f => inHome(f) && !old(f))
+  const designs = own.filter(f => mine.includes(f) && kind(f) === 'design' || OLD_DESIGN.test(f)).map(f => parseDesign(f, read(f)))
+  const expects = own.filter(f => mine.includes(f) && kind(f) === 'expect' || OLD_EXPECT.test(f)).map(f => parseExpect(f, read(f)))
+  const sets = mine.filter(f => ['project', 'module', 'shared'].includes(kind(f))).map(f => parseDesign(f, read(f), kind(f)))
+  const checks = mine.filter(f => kind(f) === 'checks').map(f => parseChecks(f, read(f)))
   const stray = own.filter(f => f.endsWith('.deck') && !inHome(f))
-  const extra = own.filter(f => inHome(f) && !old(f) && !['design.deck', 'expect.deck', 'README.md'].includes(name(f)) && !name(f).startsWith('.'))
+  const extra = mine.filter(f => kind(f) === 'extra')
   const code = files
     .filter(f => (CODE.test(f) || MARKUP.test(f)) && ours(f) && !inHome(f))
     .filter(f => !only.length || under(f, only))
     .map(f => ({ file: f, test: TEST.test(f), required: CODE.test(f), annotations: findAnnotations(read(f)) }))
-  return { root, name: config.name || path.basename(root), test: config.test || '', results: list(config.results), home, mode, only, ours, designs, expects, stray, extra, code }
+  return { root, name: config.name || path.basename(root), test: config.test || '', results: list(config.results), home, mode, language, engineers: list(config.engineers), only, ours, designs, expects, sets, checks, stray, extra, code }
 }
 
 export function loadProject(dir = '.') {
   const p = readProject(dir)
-  if (p.mode !== 'adopt' && ![p.designs, p.expects, p.stray, p.extra].some(x => x.length)) throw new DeckError(`There are no design.deck files in ${path.join(p.root, p.home)}`)
+  if (p.mode !== 'adopt' && ![p.designs, p.expects, p.sets, p.stray, p.extra].some(x => x.length)) throw new DeckError(`There are no design.deck files in ${path.join(p.root, p.home)}`)
   for (const d of p.only) if (!fs.existsSync(path.join(p.root, d))) throw new DeckError(`deck.yaml lists the code folder "${d}", but it does not exist`)
   return p
 }
@@ -227,9 +302,11 @@ export function trace(project) {
   return project.designs.map(d => {
     const own = project.expects.filter(e => e.design === d.id)
     const expectations = own.flatMap(e => e.items.map(it => ({ ...it, file: e.file, full: `${d.id}.${it.id}`, tests: refs.get(`${d.id}.${it.id}`) || [] })))
+    // @deck CLI.R25
+    // A child rule shares the code and the expectations of its parent
     const rules = d.rules.map(r => {
-      const full = `${d.id}.${r.id}`
-      return { ...r, full, code: (refs.get(full) || []).filter(x => !x.test), expectations: expectations.filter(e => !e.removed && e.rules.includes(full)) }
+      const full = `${d.id}.${r.id}`, names = r.parent ? [full, `${d.id}.${r.parent}`] : [full]
+      return { ...r, full, code: names.flatMap(n => refs.get(n) || []).filter(x => !x.test), expectations: expectations.filter(e => !e.removed && e.rules.some(x => names.includes(x))) }
     })
     return { ...d, rules, expectations }
   })
@@ -251,23 +328,36 @@ export function readBase({ root, ours }, base) {
   const show = f => git(root, ['show', `${from}:./${f}`]) ?? ''
   return {
     changed,
-    designs: names.filter(f => OLD_DESIGN.test(f) || /(^|\/)design\.deck$/.test(f)).map(f => parseDesign(f, show(f))),
+    designs: names.filter(f => OLD_DESIGN.test(f) || /(^|\/)(design|project|module)\.deck$|(^|\/)_shared\/[^/]+\.deck$/.test(f)).map(f => parseDesign(f, show(f))),
     expects: names.filter(f => OLD_EXPECT.test(f) || /(^|\/)expect\.deck$/.test(f)).map(f => parseExpect(f, show(f))),
   }
 }
 
 // @deck CLI.R19, CLI.R20, CLI.R21, CLI.R22
 function checkLayout(project, designs, add) {
-  const { root, home } = project, place = `${home}/<module>/<feature>/`
+  const { root, home } = project, place = `${home}/<feature>/ or ${home}/<module>/<feature>/`
   const folder = f => f.split('/').slice(0, -1).join('/')
   if (!designs.length) add('warning', 'no-designs', 'deck.yaml', 1, 'No feature is described yet')
   for (const f of project.stray) add('error', 'misplaced', f, 1, `A DECK file outside ${home}/: move to ${place}`)
   for (const f of project.extra) add('error', 'unexpected-file', f, 1, `Only DECK files can live in ${home}/`)
-  for (const x of [...designs, ...project.expects]) {
+  const sets = project.sets || [], checks = project.checks || []
+  for (const x of [...designs, ...project.expects, ...checks]) {
     if (x.old) { add(OLD_LEVEL, 'old-layout', x.file, 1, `An old DECK file: move to ${place}`); continue }
     const parts = folder(x.file).slice(home.length + 1).split('/')
-    if (parts.length !== 2 || !parts.every(p => NAME.test(p))) add('error', 'bad-folder', x.file, 1, `${folder(x.file)}/ is not ${place} in small letters`)
+    if (parts.length > 2 || !parts.every(p => NAME.test(p))) add('error', 'bad-folder', x.file, 1, `${folder(x.file)}/ is not ${place} in small letters`)
   }
+  // A feature folder never holds another feature
+  const feats = new Set([...designs, ...project.expects, ...checks].filter(x => !x.old).map(x => folder(x.file)))
+  for (const x of [...designs, ...project.expects, ...checks]) if (!x.old && [...feats].some(o => o.startsWith(folder(x.file) + '/'))) add('error', 'bad-folder', x.file, 1, `${folder(x.file)}/ is a feature and cannot hold another feature`)
+  // @deck CLI.R39
+  for (const x of sets) {
+    const f = folder(x.file), n = x.file.split('/').at(-1).replace(/\.deck$/, '')
+    if (x.kind === 'module' && !NAME.test(f.split('/').at(-1))) add('error', 'bad-folder', x.file, 1, `${f}/ is not a module name in small letters`)
+    if (x.kind === 'module' && feats.has(f)) add('error', 'bad-folder', x.file, 1, `${f}/ is a module and a feature at the same time`)
+    if (x.kind === 'shared' && !NAME.test(n)) add('error', 'bad-folder', x.file, 1, `${x.file} is not a name in small letters, such as pii.deck`)
+  }
+  const named = new Set(designs.filter(x => !x.old).map(x => folder(x.file)))
+  for (const c of checks) if (!named.has(folder(c.file))) add('error', 'no-design-file', c.file, 1, `${folder(c.file)}/ has no design.deck`)
   const now = list => new Map(list.filter(x => !x.old).map(x => [folder(x.file), x]))
   const d = now(designs), e = now(project.expects)
   for (const [f, x] of d) if (!e.has(f)) add('error', 'no-expect-file', x.file, 1, `${f}/ has no expect.deck`)
@@ -283,19 +373,52 @@ function checkLayout(project, designs, add) {
   return new Set([...e].filter(([f, x]) => d.has(f) && x.design !== d.get(f).id).map(([, x]) => x))
 }
 
+// @deck CLI.R29
+// Where a feature takes its rules from: the project, its module, its parent and the shared sets it uses
+export function inheritance(project, docs) {
+  const byId = new Map()
+  for (const d of docs) if (d.id && !byId.has(d.id)) byId.set(d.id, d)
+  const rel = d => d.file.slice(project.home.length + 1).split('/')
+  const top = docs.find(d => d.kind === 'project' && !d.old)
+  const modules = new Map(docs.filter(d => d.kind === 'module').map(d => [rel(d)[0], d]))
+  const moduleOf = d => d.kind === 'design' && !d.old && rel(d).length === 3 ? modules.get(rel(d)[0]) : null
+  return d => {
+    const out = [], seen = new Set([d.id])
+    const push = x => { if (x && !seen.has(x.id)) { seen.add(x.id); out.push(x) } }
+    const uses = (x, trail = []) => { for (const u of x.uses) { const y = byId.get(u); if (y?.kind === 'shared' && !trail.includes(u)) { push(y); uses(y, [...trail, u]) } } }
+    if (d.kind !== 'project' && d.kind !== 'shared') push(top)
+    push(moduleOf(d))
+    const p = d.kind === 'design' && byId.get(d.parent)
+    if (p && p.id !== d.id) { push(moduleOf(p)); push(p); if (p.kind === 'design') uses(p) }
+    uses(d)
+    return out
+  }
+}
+
+// @deck CLI.R32
+export function inheritedHash(sources) {
+  const text = sources.flatMap(s => s.rules.map(r => `${s.id}.${r.id}${r.removed ? ' removed' : ''} ${r.text}`)).sort().join('\n')
+  return text ? createHash('sha256').update(text).digest('hex').slice(0, 16) : ''
+}
+
+// Money, passwords, access and personal data
+const RISKY = /(?<!\p{L})(pay|payment|money|price|card|password|secret|token|login|access|personal data|refund|грош|оплат|платіж|передоплат|кошт|картк|парол|доступ|персональн|секрет)/iu
+const RISKY_PATH = /auth|login|payment|billing|checkout|password|secret/i
+const person = s => String(s).toLowerCase().replace(/^@/, '').trim()
+
 export function check(project, { base, strict = false, issues = [] } = {}) {
   const found = issues.map(i => ({ ...i }))
   const add = (level, code, file, line, message) => found.push({ level, code, file, line, message })
-  const designs = trace(project)
+  const all = trace({ ...project, designs: [...project.designs, ...(project.sets || [])] })
+  const designs = all.filter(d => d.kind === 'design')
   const byId = new Map()
   const mismatched = checkLayout(project, designs, add)
   // @deck CLI.R24
   const adopt = project.mode === 'adopt'
   const diff = base ? readBase(project, base) : null
 
-  // @deck CLI.R2
-  const person = s => s.toLowerCase().replace(/^@/, '')
-  for (const d of designs) {
+  // @deck CLI.R2, CLI.R27, CLI.R28, CLI.R36
+  for (const d of all) {
     if (!ID.test(d.id)) add('error', 'bad-id', d.file, 1, d.id ? `The id "${d.id}" is not in capital letters` : 'The design has no id')
     else if (byId.has(d.id)) add('error', 'duplicate-id', d.file, 1, `Two designs have the id ${d.id}`)
     else byId.set(d.id, d)
@@ -305,15 +428,67 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
       if (!d.reviewer) add('error', 'no-reviewer', d.file, 1, `${d.id} is approved but has no reviewer`)
       if (d.owner && person(d.owner) === person(d.reviewer)) add('error', 'self-review', d.file, 1, `${d.id} has the same owner and reviewer`)
       if (!d.rules.length) add('error', 'no-rules', d.file, 1, `${d.id} is approved but has no rules`)
+      for (const q of d.questions.filter(q => !q.removed && !q.answered)) add('error', 'open-question', d.file, q.line, `${d.id} is approved but ${q.id} has no answer`)
     }
-    for (const [items, file] of [[d.rules, () => d.file], [d.decisions, () => d.file], [d.expectations, e => e.file]]) {
+    for (const [items, file] of [[d.rules, () => d.file], [d.decisions, () => d.file], [d.questions, () => d.file], [d.expectations, e => e.file]]) {
       const seen = new Set()
       for (const i of items) { if (seen.has(i.id)) add('error', 'duplicate-number', file(i), i.line, `${d.id}.${i.id} is used twice`); seen.add(i.id) }
     }
+    // @deck CLI.R25
+    for (const r of d.rules) {
+      if (r.depth > 2) add('error', 'rule-too-deep', d.file, r.line, `${d.id}.${r.id} has more than two levels`)
+      else if (r.parent && !d.rules.some(x => x.id === r.parent)) add('error', 'orphan-rule', d.file, r.line, `${d.id}.${r.id} has no rule ${r.parent} above it`)
+    }
+    for (const x of d.decisions.filter(x => !x.removed && !x.signed)) add('error', 'no-signature', d.file, x.line, `${d.id}.${x.id} does not say who decided it and when`)
+    if (d.risk && !['normal', 'high'].includes(d.risk)) add('error', 'bad-risk', d.file, 1, `${d.id}: unknown risk "${d.risk}"`)
+    if (d.kind === 'design' && !d.risk && (RISKY.test([d.title, ...d.rules.map(r => r.text)].join(' ')) || d.code.some(c => RISKY_PATH.test(c)))) add('warning', 'maybe-high-risk', d.file, 1, `${d.id} may touch money, passwords, access or personal data, and has no risk`)
+    if (d.status === 'approved' && d.risk === 'high' && !project.engineers?.some(e => person(e) === person(d.reviewer))) add('error', 'reviewer-not-engineer', d.file, 1, `${d.id} has risk: high, but ${d.reviewer || 'nobody'} is not in engineers`)
   }
 
   const known = new Map()
-  for (const d of byId.values()) for (const i of [...d.rules, ...d.decisions, ...d.expectations]) known.set(`${d.id}.${i.id}`, i)
+  for (const d of byId.values()) for (const i of [...d.rules, ...d.decisions, ...d.questions, ...d.expectations]) known.set(`${d.id}.${i.id}`, i)
+
+  // @deck CLI.R29
+  const from = inheritance(project, all)
+  for (const d of byId.values()) {
+    if (d.parent) {
+      const p = byId.get(d.parent)
+      if (!p || p === d || p.kind === 'shared') add('error', 'unknown-parent', d.file, 1, `${d.id}: there is no design or module ${d.parent}`)
+      else if (p.kind === 'design' && p.parent === d.id) add('error', 'inheritance-cycle', d.file, 1, `${d.id} and ${p.id} are each other's parent`)
+      else if (p.kind === 'design' && byId.get(p.parent)?.kind === 'design') add('error', 'too-deep', d.file, 1, `${d.id}: its parent ${p.id} has a parent feature too`)
+    }
+    for (const u of d.uses) if (byId.get(u)?.kind !== 'shared') add('error', 'unknown-uses', d.file, 1, `${d.id} uses ${u}, which is not in ${project.home}/_shared/`)
+    const loop = (x, trail) => x.uses.some(u => u === d.id || (!trail.includes(u) && byId.get(u)?.kind === 'shared' && loop(byId.get(u), [...trail, u])))
+    if (d.kind === 'shared' && loop(d, [d.id])) add('error', 'inheritance-cycle', d.file, 1, `${d.id} uses itself through uses`)
+  }
+
+  // @deck CLI.R30, CLI.R31
+  for (const d of byId.values()) {
+    const sources = from(d)
+    for (const i of [...d.rules, ...d.decisions]) {
+      if (i.removed) continue
+      for (const [, x, n] of i.text.matchAll(FULL_ID)) {
+        const id = `${x}.${n}`
+        if (byId.has(x) && (!known.has(id) || known.get(id).removed)) add('error', 'unknown-reference', d.file, i.line, `${d.id}.${i.id} refers to ${id}, which ${known.has(id) ? 'was removed' : 'does not exist'}`)
+      }
+      const ex = i.exception
+      if (!ex) continue
+      const owner = byId.get(ex.of.split('.')[0])
+      if (!owner || !sources.includes(owner)) add('error', 'exception-not-inherited', d.file, i.line, `${d.id}.${i.id} is an exception to ${ex.of}, which ${d.id} does not inherit`)
+      if (!ex.reason) add('error', 'exception-no-reason', d.file, i.line, `${d.id}.${i.id} does not give a reason`)
+      if (!ex.signed || !owner || person(ex.signed.name) !== person(owner.owner)) add('error', 'exception-not-signed', d.file, i.line, `${d.id}.${i.id} is not signed with a date by ${owner?.owner || 'the owner'} of ${ex.of.split('.')[0]}`)
+      if (d.kind === 'design' && !i.expectations?.length) add('error', 'exception-without-expectation', d.file, i.line, `${d.id}.${i.id} is an exception and has no expectation`)
+    }
+    // @deck CLI.R32
+    if (d.kind === 'design' && d.status === 'approved') {
+      const h = inheritedHash(sources)
+      if (h && !d.inherits) add('warning', 'no-inherits', d.file, 1, `${d.id} does not record which inherited rules were approved`)
+      else if (d.inherits && d.inherits !== h) add('error', 'inherited-changed', d.file, 1, `The inherited rules of ${d.id} changed after it was approved: it needs another review`)
+    }
+  }
+
+  // @deck CLI.R26
+  const lang = project.language || 'en', other = lang === 'en' ? 'uk' : 'en'
   for (const e of project.expects) {
     if (mismatched.has(e)) continue
     if (!byId.has(e.design)) add('error', 'unknown-design', e.file, 1, e.design ? `There is no design ${e.design}` : 'The file does not name its design')
@@ -321,17 +496,27 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
       if (i.removed) continue
       if (!i.rules.length) add('error', 'expectation-without-rule', e.file, i.line, `${e.design}.${i.id} does not name its rule`)
       for (const r of i.rules) if (byId.has(e.design) && (!known.has(r) || known.get(r).removed)) add('error', 'unknown-rule', e.file, i.line, `${e.design}.${i.id} checks ${r}, which ${known.has(r) ? 'was removed' : 'does not exist'}`)
-      const missing = ['Given', 'When', 'Then'].filter(w => !new RegExp(`\\b${w}\\b`, 'i').test(i.text))
-      if (missing.length) add('warning', 'incomplete-expectation', e.file, i.line, `${e.design}.${i.id} has no ${missing.join(', ')}`)
+      const mine = wordsOf(i.text, lang)
+      if (mine.length < 3 && wordsOf(i.text, other).length === 3) add('warning', 'mixed-language', e.file, i.line, `${e.design}.${i.id} uses the words of language ${other}, but deck.yaml says ${lang}`)
+      else if (mine.length < 3) add('warning', 'incomplete-expectation', e.file, i.line, `${e.design}.${i.id} has no ${WORDS[lang].filter(w => !mine.includes(w)).join(', ')}`)
     }
   }
 
-  // @deck CLI.R5
-  for (const d of byId.values()) {
+  // @deck CLI.R38
+  for (const c of project.checks || []) {
+    const last = new Map()
+    for (const r of c.results) last.set(r.id, r)
+    for (const r of last.values()) if (!r.works) add('warning', 'check-failed', c.file, r.line, `${c.design}.${r.id} does not work, says ${r.who}${r.note ? `: ${r.note}` : ''}`)
+  }
+
+  // @deck CLI.R5, CLI.R25
+  for (const d of designs.filter(d => byId.get(d.id) === d)) {
     const live = d.status === 'approved' ? 'error' : 'warning'
-    for (const r of d.rules.filter(r => !r.removed)) {
-      if (!r.expectations.length) add(live, 'rule-without-expectation', d.file, r.line, `${r.full} has no expectation`)
-      if (d.status === 'approved' && !r.code.length) add('warning', 'not-implemented', d.file, r.line, `${r.full} has no code yet`)
+    for (const r of d.rules.filter(r => !r.removed && !r.parent)) {
+      const kids = d.rules.filter(c => c.parent === r.id && !c.removed)
+      const open = kids.filter(c => !c.expectations.length)
+      if (!r.expectations.length && (!kids.length || open.length)) add(live, 'rule-without-expectation', d.file, r.line, kids.length ? `${r.full} has no expectation, and neither has ${open.map(c => c.id).join(', ')}` : `${r.full} has no expectation`)
+      if (d.status === 'approved' && !r.code.length && !(kids.length && kids.every(c => c.code.length))) add('warning', 'not-implemented', d.file, r.line, `${r.full} has no code yet`)
     }
     if (d.status === 'approved') for (const e of d.expectations.filter(e => !e.removed && !e.tests.length)) {
       const inCode = e.rules.some(r => known.has(r) && d.rules.find(x => x.full === r)?.code.length)

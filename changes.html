@@ -60,6 +60,33 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.0">
+<div>
+<h3>0.1.0</h3>
+<p><time datetime="2026-12-20T23:19+02:00">December 20, 2026<br>23:19 Kyiv time</time></p>
+</div>
+<div>
+<h4>Rules, inheritance and tools for people</h4>
+<ul>
+<li>A rule can have children: <code>R1.1</code>. More than two levels is an error.</li>
+<li>Expectations can use <code>Коли:</code>, <code>Дія:</code>, <code>Результат:</code> with <code>language: uk</code>.</li>
+<li>A decision ends with a name and a date. An approved design has no open questions <code>Q1</code>.</li>
+<li>New fields <code>parent</code>, <code>uses</code> and <code>risk</code>. A design with <code>risk: high</code> is approved by a person from <code>engineers</code>.</li>
+<li>A feature inherits rules from <code>project.deck</code>, <code>module.deck</code>, its parent and <code>_shared/</code>.</li>
+<li>An exception needs a reason and the signature of the owner. A change in inherited rules asks for another review.</li>
+<li>New commands: <code>deck show</code>, <code>deck status</code>, <code>deck approve</code>, <code>deck new</code> with recipes and <code>deck checklist</code>.</li>
+<li><code>mode: beginner</code>: the agent interviews the person and reports in plain words. See <a href="beginners.html">DECK for people who have never coded</a>.</li>
+<li>Files <code>*.design.md</code> and <code>*.expect.md</code> are now an error. <code>deck migrate</code> moves them.</li>
+</ul>
+<h4>Fewer folders</h4>
+<ul>
+<li>A project without modules keeps each feature right in <code>deck/&lt;feature&gt;/</code>. <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> stays for large projects.</li>
+<li><a href="docs.html#migrate">deck migrate</a> moves a design with a one-word <code>id</code>, such as <code>AUTH</code>, to <code>deck/auth/</code>.</li>
+<li><a href="docs.html#check">deck check</a> does not allow a feature folder inside another feature.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.2">
 <div>
 <h3>0.0.2</h3>
@@ -134,7 +161,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.2. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.1.0. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

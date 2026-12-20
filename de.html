@@ -268,7 +268,7 @@ test("der sechste Kaffee ist gratis", () =&gt; {
 1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht. Ersetze in deck.yaml name durch den Namen dieses Projekts.
 2. Lies DECK.md und halte dich daran.
 3. Frag mich, welche Funktion zuerst beschrieben werden soll.
-4. Lege deck/&lt;module&gt;/&lt;feature&gt;/ mit Entwürfen von design.deck und expect.deck an.
+4. Lege deck/&lt;feature&gt;/ mit Entwürfen von design.deck und expect.deck an.
 5. Halte an und zeig mir den Entwurf. Schreibe keinen Code, bis ein Mensch ihn freigibt.
 
 Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved. Das tun nur Menschen.</pre>
@@ -277,7 +277,7 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 <ol>
 <li>Lege das Starterpaket ins Hauptverzeichnis des Projekts. Ersetze in <code>deck.yaml</code> <code>name</code> durch den Namen deines Projekts.</li>
 <li>Lege <a href="DECK.md" hreflang="en" download>DECK.md</a> (die Regeln für KI-Agenten, auf Englisch) ins Hauptverzeichnis des Projekts. Verweise in der Anweisungsdatei deines Agenten darauf, zum Beispiel in <code>CLAUDE.md</code> oder <code>AGENTS.md</code>.</li>
-<li>Lege <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> an und beschreibe eine Funktion: Regeln in <code>design.deck</code>, Erwartungen in <code>expect.deck</code>. Der Agent darf beim Entwurf helfen.</li>
+<li>Lege <code>deck/&lt;feature&gt;/</code> an und beschreibe eine Funktion: Regeln in <code>design.deck</code>, Erwartungen in <code>expect.deck</code>. Der Agent darf beim Entwurf helfen.</li>
 <li>Lass eine zweite Person den Entwurf prüfen und freigeben.</li>
 <li>Erst jetzt darf der Agent Code und Tests schreiben.</li>
 </ol>
@@ -291,7 +291,7 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 1. Lade https://www.decklang.dev/deck-starter.zip herunter und lege die Dateien aus dem Ordner deck-starter ins Hauptverzeichnis des Projekts. Überschreibe meine Dateien nicht. Gibt es AGENTS.md oder CLAUDE.md schon, ergänze dort die Zeilen zu DECK. Mach dasselbe mit .gitattributes und .vscode/settings.json. Ersetze in deck.yaml name durch den Namen dieses Projekts und setze mode: adopt.
 2. Lies DECK.md und halte dich daran. Halte alle DECK-Dateien in deck/, nicht neben dem Code.
 3. Finde den riskantesten Teil: Zahlungen, Zugriffe oder persönliche Daten. Bitte mich, deine Wahl zu bestätigen.
-4. Beschreibe in deck/&lt;module&gt;/&lt;feature&gt;/ als Entwurf, was dieser Code heute tut. Liste getrennt auf, was nach einem Fehler aussieht.
+4. Beschreibe in deck/&lt;feature&gt;/ als Entwurf, was dieser Code heute tut. Liste getrennt auf, was nach einem Fehler aussieht.
 5. Halte an und zeig mir den Entwurf. Schreibe keinen Code, bis ein Mensch ihn freigibt.
 
 Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved. Das tun nur Menschen.</pre>
@@ -305,6 +305,7 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 <li>Ergänze Anmerkungen und Tests. Beschreibe von da an jedes Modul in DECK, bevor du es änderst.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Starterpaket herunterladen (ZIP)</a></p>
+<p class="go"><a href="beginners-de.html">Nie programmiert? DECK für alle, die nie programmiert haben</a></p>
 <p>Enthält DECK.md, AGENTS.md und CLAUDE.md für KI-Agenten, deck.yaml, GitHub Action und Vorlagen für design und expect. Wenn du AGENTS.md oder CLAUDE.md schon hast, ergänze sie, statt sie zu ersetzen.</p>
 </details>
 </div>
@@ -344,7 +345,7 @@ Fülle niemals owner oder reviewed_by aus und setze niemals den Status approved.
 </main>
 
 <footer>
-<p>Version 0.0.2. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>. <a href="changes-de.html">Änderungen und Geschichte</a></p>
+<p>Version 0.1.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>. <a href="changes-de.html">Änderungen und Geschichte</a></p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

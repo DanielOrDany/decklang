@@ -18,20 +18,23 @@ You are the one who carries out the work, not the owner. You may write texts, co
 
 ```
 deck/
-  README.md              # a map: which modules there are and who answers for them
-  <module>/              # a part of the system: base, payments…
-    <feature>/           # one feature
-      design.deck        # how it should work
-      expect.deck        # what should come out (QA)
+  README.md              # a map: which features there are and who answers for them
+  project.deck           # rules for the whole project (optional)
+  _shared/pii.deck       # shared rules a feature can use (optional)
+  <feature>/             # one feature
+    design.deck          # how it should work
+    expect.deck          # what should come out (QA)
+    checks.deck          # what people found when they checked it (optional)
 deck.yaml                # project config
 DECK.md                  # these rules
 AGENTS.md, CLAUDE.md     # instructions for agents
 ```
 
 - All DECK files live only in `deck/`. Never put them next to the code. The folder can have another name if `root` in `deck.yaml` says so.
-- One feature = one folder `deck/<module>/<feature>/` with exactly two files: `design.deck` and `expect.deck`.
+- One feature = one folder `deck/<feature>/` with exactly two files: `design.deck` and `expect.deck`.
+- A large project can group features by module: `deck/<module>/<feature>/`, for example `deck/billing/refunds/`. A feature folder never holds another feature.
 - Folder names use small letters and hyphens: `data-access`.
-- `deck/` holds no code, only `.deck` files and `README.md`.
+- `deck/` holds no code, only `.deck` files and `README.md`. Besides a feature folder, it may hold `project.deck`, `<module>/module.deck` and `_shared/*.deck` (section 10).
 - Do not rename or move folders in `deck/` without the consent of a human. The path is a part of the history of decisions.
 
 ### The `.deck` file
@@ -75,11 +78,11 @@ owner:
 
 Before any code change, follow these steps **in order**:
 
-1. **Read** `deck.yaml`, then `deck/<module>/<feature>/design.deck` and `expect.deck`.
+1. **Read** `deck.yaml`, then `deck/<feature>/design.deck` and `expect.deck`.
 2. **Check the status** of the design:
    - `approved` → you may write code.
    - `draft` or `review` → **do not write** code. You may help improve the design, but start implementing only after `approved`.
-   - the design does not exist → **do not write code**. Create the folder `deck/<module>/<feature>/` with drafts of `design.deck` and `expect.deck` (status `draft`, `owner` and `reviewed_by` empty), and ask a human to review and approve them. If it is not clear which module the feature belongs to, ask the human.
+   - the design does not exist → **do not write code**. Create the folder `deck/<feature>/` with drafts of `design.deck` and `expect.deck` (status `draft`, `owner` and `reviewed_by` empty), and ask a human to review and approve them. If the project has modules and it is not clear which one the feature belongs to, ask the human.
 3. **Find the rules** that apply to the task (`AUTH.R1`, `AUTH.R2`…). If the task requires behaviour that no rule describes, **stop** and propose adding a rule to the design. Do not invent behaviour yourself.
 4. **Implement** only what the rules describe. Nothing beyond that.
 5. **Annotate the code** and **write tests** (section 4).
@@ -89,8 +92,8 @@ Before any code change, follow these steps **in order**:
 
 ## 3. Identifiers
 
-- A design has an `id` in capital letters, unique in the whole project: `AUTH`, `PAYMENTS`. The recommended form is `<MODULE>-<FEATURE>`: `BASE-DATA-ACCESS`.
-- Rules: `R1, R2…`, decisions: `D1, D2…`, expectations: `E1, E2…`.
+- A design has an `id` in capital letters, unique in the whole project: `AUTH`, `PAYMENTS`. The recommended form is `<FEATURE>`, or `<MODULE>-<FEATURE>` in a project with modules: `BASE-DATA-ACCESS`.
+- Rules: `R1, R2…` and their children `R1.1`, decisions: `D1, D2…`, questions: `Q1, Q2…`, expectations: `E1, E2…`.
 - Full ID: `AUTH.R1`, `AUTH.E1`, `AUTH.D1`.
 - Numbers are **never reused**. A deleted rule gets the status `removed`; a new rule gets the next free number.
 
@@ -125,6 +128,7 @@ Never, even if asked:
 - ❌ Rewrite old decisions. A new decision is added as a new `D` with the note "replaces D1".
 - ❌ Add functionality that is not in the rules ("while I was at it, I also…").
 - ❌ Delete or weaken tests so that a check passes.
+- ❌ Run `deck approve`, sign an exception or write results into `checks.deck`.
 
 ---
 
@@ -180,3 +184,103 @@ If something needs a human decision, **stop and ask**. Do not decide it yourself
 - Completing the task requires changing an approved design.
 
 In all these cases: explain the problem, propose an option (a draft rule, expectation or decision) and wait for an answer.
+
+---
+
+## 9. The format
+
+```
+---
+id: BOOKING-CREATE
+status: draft
+owner: Olha
+reviewed_by:
+risk: normal          # or high: money, passwords, access, personal data
+parent: BOOKING       # optional: the module or feature it belongs to
+uses: [PII]           # optional: shared rules from deck/_shared/
+code: [src/booking]
+---
+
+## Rules
+R1. The client sees only free time.
+  R1.1. Taken time is not shown at all.
+  R1.2. Time less than 2 hours ahead is not shown (from BOOKING.R1).
+R2. (removed) Old rule.
+
+## Decisions
+D1. SMS, not email, because clients read SMS more often. — Olha, 20.12.2026
+
+## Questions
+Q1. Do we remind the client a day before?
+```
+
+- A rule has at most two levels: `R1` and `R1.1`, indented by two spaces. If you need `R1.1.1`, it is a separate feature.
+- `@deck BOOKING-CREATE.R1` covers the rule with all its children. `@deck BOOKING-CREATE.R1.2` covers one child.
+- A rule needs an expectation. A parent is covered if it has its own expectation, or if all its children have one.
+- A decision always ends with who decided and when: `— Name, DD.MM.YYYY`.
+- An open question is `Q1.` A human answers it with a line that starts with `Answer:`. An approved design has no open questions.
+- An expectation uses the words of the `language` in `deck.yaml`: `Given / When / Then` for `en`, `Коли: / Дія: / Результат:` for `uk`. An empty action is `Дія: —`.
+- You fill `risk`, `parent` and `uses` yourself. A human may not know them. Set `risk: high` when the feature touches money, payments, passwords, access or personal data, and tell the human why. A design with `risk: high` is approved only by a person from `engineers` in `deck.yaml`.
+
+---
+
+## 10. Inheritance
+
+A feature follows more rules than its own:
+
+1. `deck/project.deck`: rules for the whole project.
+2. `deck/<module>/module.deck`: rules for its module.
+3. `parent`: the rules of a parent feature, one level at most.
+4. `uses`: shared rules from `deck/_shared/`.
+
+- A child may only make a rule stronger. To make it weaker, write an exception:
+  ```
+  R4. Exception to PII.R1: the accountant sees the phone of the client.
+      Reason: a refund is impossible without it.
+      Approved by: owner of PII — Danylo, 20.12.2026
+  ```
+  Only the owner of the parent rule signs an exception. Never sign it yourself. An exception needs its own expectation.
+- A rule may refer to another rule: `(from BOOKING.R1)`. The rule must exist.
+- When a design is approved, `inherits` records the inherited rules. If they change later, `deck check` asks for another review.
+- `owner` is never inherited.
+- `deck show <ID>` shows every rule that applies to a feature.
+
+---
+
+## 11. Tools for people
+
+- `deck status`: one light per feature. 🟢 approved and checked, 🟡 approved and not checked yet, ⚪ draft, 🔴 errors.
+- `deck new <module>/<feature> --recipe booking`: a new feature from a template. Recipes: `login`, `signup`, `form`, `booking`, `payment`, `admin`.
+- `deck checklist <ID>`: the expectations as steps a person can follow. The results go to `checks.deck`. A result "does not work" with a comment is a task for you. Never write results into `checks.deck` yourself.
+- `deck approve <ID> --as <name>`: a human approves a design. **An AI agent never runs it.**
+
+---
+
+## 12. Beginner mode
+
+With `mode: beginner` in `deck.yaml`, the human has no coding experience. Then:
+
+- Ask more than seems necessary.
+- Explain every decision in one simple sentence.
+- Take small steps: one feature at a time.
+- Before code, show a mock-up or a prototype and wait for approval.
+- Never deploy by yourself.
+- Report in plain words (below).
+
+### Interview
+
+When a feature has no design, do not write it silently. Ask the human one question at a time:
+
+1. What should the feature do? Describe it as you would to a friend.
+2. Who uses it?
+3. What should happen when everything goes well?
+4. What if something goes wrong: the time is taken, an error, no access?
+5. Are there money, passwords or personal data? (→ `risk: high`)
+
+Then show the design in simple words and ask: "Is everything right?" `deck new <module>/<feature>` creates an empty template without AI.
+
+### Report in plain words
+
+> I did R1 and R2. Now the client sees only free time. Please check E1 and E2: `deck checklist BOOKING-CREATE`.
+
+No diffs, paths or technical terms unless the human asks for them.

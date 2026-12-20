@@ -1,8 +1,9 @@
 ---
-id: SHOP-PAYMENTS
+id: PAYMENTS
 status: review
 owner: "@oleh"
 reviewed_by:
+risk: high
 code:
 ---
 

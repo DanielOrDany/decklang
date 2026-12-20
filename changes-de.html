@@ -60,6 +60,33 @@
 <h2>Versionen</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.0">
+<div>
+<h3>0.1.0</h3>
+<p><time datetime="2026-12-20T23:19+02:00">20. Dezember 2026<br>23:19 Uhr, Kiewer Zeit</time></p>
+</div>
+<div>
+<h4>Regeln, Vererbung und Werkzeuge für Menschen</h4>
+<ul>
+<li>Eine Regel kann Kinder haben: <code>R1.1</code>. Mehr als zwei Ebenen sind ein Fehler.</li>
+<li>Erwartungen können <code>Коли:</code>, <code>Дія:</code>, <code>Результат:</code> mit <code>language: uk</code> nutzen.</li>
+<li>Eine Entscheidung endet mit einem Namen und einem Datum. Ein freigegebenes Design hat keine offenen Fragen <code>Q1</code>.</li>
+<li>Neue Felder <code>parent</code>, <code>uses</code> und <code>risk</code>. Ein Design mit <code>risk: high</code> gibt ein Mensch aus <code>engineers</code> frei.</li>
+<li>Eine Funktion erbt Regeln aus <code>project.deck</code>, <code>module.deck</code>, ihrer Elternfunktion und <code>_shared/</code>.</li>
+<li>Eine Ausnahme braucht einen Grund und die Unterschrift des Eigentümers. Eine Änderung geerbter Regeln verlangt ein neues Review.</li>
+<li>Neue Befehle: <code>deck show</code>, <code>deck status</code>, <code>deck approve</code>, <code>deck new</code> mit Rezepten und <code>deck checklist</code>.</li>
+<li><code>mode: beginner</code>: Der Agent interviewt den Menschen und berichtet in einfachen Worten. Siehe <a href="beginners-de.html">DECK für alle, die nie programmiert haben</a>.</li>
+<li>Dateien <code>*.design.md</code> und <code>*.expect.md</code> sind jetzt ein Fehler. <code>deck migrate</code> verschiebt sie.</li>
+</ul>
+<h4>Weniger Ordner</h4>
+<ul>
+<li>Ein Projekt ohne Module legt jede Funktion direkt in <code>deck/&lt;feature&gt;/</code>. <code>deck/&lt;module&gt;/&lt;feature&gt;/</code> bleibt für große Projekte.</li>
+<li><a href="docs-de.html#migrate">deck migrate</a> verschiebt ein Design mit einer <code>id</code> aus einem Wort, etwa <code>AUTH</code>, nach <code>deck/auth/</code>.</li>
+<li><a href="docs-de.html#check">deck check</a> erlaubt keinen Funktionsordner in einer anderen Funktion.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.2">
 <div>
 <h3>0.0.2</h3>
@@ -134,7 +161,7 @@
 </main>
 
 <footer>
-<p>Version 0.0.2. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.1.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

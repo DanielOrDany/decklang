@@ -5,8 +5,8 @@ This repository is the DECK website, https://www.decklang.dev. It follows its ow
 Read these before you change anything:
 
 1. `DECK.md`: the rules. They are mandatory.
-2. `deck/site/site/design.deck`: how the site must work (`SITE.R1`, `SITE.R2`…).
-3. `deck/site/site/expect.deck`: what must come out (`SITE.E1`, `SITE.E2`…).
+2. `deck/site/design.deck`: how the site must work (`SITE.R1`, `SITE.R2`…).
+3. `deck/site/expect.deck`: what must come out (`SITE.E1`, `SITE.E2`…).
 
 ## What to keep in mind
 
@@ -21,7 +21,7 @@ Read these before you change anything:
 
 ## The tools
 
-- `cli/` holds `deck check`, `deck report`, `deck migrate` and the GitHub Action. Their rules are in `deck/cli/cli/design.deck` and `deck/cli/cli/expect.deck`. No dependencies.
+- `cli/` holds `deck check`, `deck report`, `deck migrate` and the GitHub Action. Their rules are in `deck/cli/design.deck` and `deck/cli/expect.deck`. No dependencies.
 - Run `npm test` after every change there.
 - `examples/shop/` is a working example. After a change in it or in the report, run `node cli/deck.mjs report examples/shop --run --out examples/shop/deck-report.html`. The sample report is not in `sitemap.xml`.
 

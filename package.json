@@ -1,11 +1,11 @@
 {
   "name": "decklang",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "DECK: a design language shared by humans and AI agents. Checks that code follows an approved design.",
   "type": "module",
   "bin": { "deck": "cli/deck.mjs" },
   "files": ["cli/*.mjs", "!cli/*.test.mjs", "NOTICE.md"],
-  "scripts": { "test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=junit.xml cli/deck.test.mjs examples/shop/src/auth.test.mjs" },
+  "scripts": { "test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=junit.xml cli/deck.test.mjs cli/format.test.mjs examples/shop/src/auth.test.mjs" },
   "optionalDependencies": { "@anthropic-ai/sdk": "1.23.0" },
   "engines": { "node": ">=20" },
   "author": "Nikulshyn Danylo",

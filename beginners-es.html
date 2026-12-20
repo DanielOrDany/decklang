@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK para quien nunca ha programado</title>
+<meta name="description" content="Cómo una persona sin experiencia en programación crea un producto con un agente de IA y DECK.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.decklang.dev/beginners-es.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="DECK para quien nunca ha programado">
+<meta property="og:description" content="Cómo una persona sin experiencia en programación crea un producto con un agente de IA y DECK.">
+<meta property="og:url" content="https://www.decklang.dev/beginners-es.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Ir al contenido</a>
+<header>
+<nav aria-label="Menú">
+<a class="logo" href="es.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a href="docs-es.html">Docs</a>
+<a class="log-link" href="changes-es.html">Historia</a>
+<details class="lang">
+<summary><span class="hide">Idioma: </span>Español</summary>
+<ul>
+<li><a href="beginners.html" lang="en" hreflang="en">English</a></li>
+<li><a href="beginners-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="beginners-de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="beginners-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
+</nav>
+<div class="hero small">
+<div>
+<h1>DECK para quien nunca ha programado</h1>
+<p>Dices lo que quieres con palabras sencillas. El agente de IA escribe el código. Un ingeniero revisa lo que es arriesgado.</p>
+<ul class="toc" aria-label="Índice">
+<li><a href="#how">Cómo funciona</a></li>
+<li><a href="#recipes">Recetas</a></li>
+<li><a href="#checklist">Lo compruebas tú</a></li>
+<li><a href="#engineer">Cuándo hace falta un ingeniero</a></li>
+<li><a href="#example">Ejemplo: una barbería</a></li>
+</ul>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main id="main">
+<section class="doc" id="how">
+<h2>Cómo funciona</h2>
+<div>
+<ol>
+<li>Pon <code>mode: beginner</code> en <code>deck.yaml</code>. Así el agente pregunta más, explica cada decisión en una frase y avanza a pasos pequeños.</li>
+<li>El agente te entrevista, una pregunta cada vez: qué debe hacer, quién lo usa, qué pasa cuando todo va bien, qué pasa si algo falla, si hay dinero, contraseñas o datos personales.</li>
+<li>Te muestra el design con palabras sencillas y pregunta: «¿Está todo bien?»</li>
+<li>Otra persona lo aprueba. Si hay dinero, contraseñas o datos personales, esa persona es un ingeniero.</li>
+<li>El agente primero muestra una maqueta, luego escribe el código y te dice con palabras sencillas qué comprobar.</li>
+</ol>
+</div>
+</section>
+
+<section class="doc" id="recipes">
+<h2>Recetas</h2>
+<div>
+<p>Una receta es una función con reglas listas. Cámbialas para tu producto.</p>
+<pre tabindex="0">deck new booking/create --recipe booking
+deck new auth/login --recipe login</pre>
+<p><code>login</code>, <code>signup</code>, <code>payment</code> y <code>admin</code> tienen riesgo alto desde el principio. <code>form</code> y <code>booking</code>, riesgo normal.</p>
+</div>
+</section>
+
+<section class="doc" id="checklist">
+<h2>Lo compruebas tú</h2>
+<div>
+<p>Cada expectativa se convierte en pasos que puedes seguir sin abrir el código. Tu respuesta se guarda en <code>checks.deck</code>. «No funciona» con un comentario se convierte en una tarea para el agente.</p>
+<pre tabindex="0">$ deck checklist BOOKING-CREATE
+✅ Check E1 → R1.1
+First: 14:00 is already taken
+Do: the client opens the schedule
+Expect: 14:00 is not in the list</pre>
+<pre tabindex="0">deck checklist BOOKING-CREATE --as Ihor</pre>
+</div>
+</section>
+
+<section class="doc" id="engineer">
+<h2>Cuándo hace falta un ingeniero</h2>
+<div>
+<p>El dinero, los pagos, las contraseñas, los accesos y los datos personales necesitan a alguien que sepa de código. Ese design tiene <code>risk: high</code>. Escribe a esas personas en <code>deck.yaml</code>: <code>engineers: [Danylo, Andrii]</code>. <code>deck approve</code> rechaza a cualquier otra persona y también al autor del design.</p>
+</div>
+</section>
+
+<section class="doc" id="example">
+<h2>Ejemplo: una barbería</h2>
+<div>
+<p>El ejemplo del plan de DECK: reservas en línea para una barbería. Está en ucraniano, porque DECK funciona en cualquier idioma.</p>
+<pre tabindex="0">barbershop/
+  deck.yaml           # language: uk, mode: beginner
+  deck/
+    project.deck      # PROJECT
+    _shared/pii.deck  # PII
+    booking/
+      module.deck     # BOOKING
+      create/         # BOOKING-CREATE
+      payment/        # BOOKING-PAYMENT, risk: high</pre>
+<pre tabindex="0">$ deck show BOOKING-CREATE
+BOOKING-CREATE — Створення запису   ⚪ чернетка · ризик: звичайний
+  власник: Оля · рецензент: Данило
+
+  з PROJECT:  R1 Сайт працює українською · …
+  з BOOKING:  R1 Записатись можна не раніше… · …
+  з PII:      R1 Телефон клієнта бачать лише · …
+  власні:     R1 Клієнт бачить лише вільний… (2) · …
+
+  очікування: 4 з 4 правил покрито ✅
+  питання:    1 без відповіді ❓</pre>
+<p class="go"><a href="barbershop.zip" download>Descargar el ejemplo de la barbería (ZIP)</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Versión 0.1.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
+<p><a href="#top">Volver arriba</a></p>
+</footer>
+</body>
+</html>

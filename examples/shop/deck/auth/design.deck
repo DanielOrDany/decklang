@@ -1,8 +1,9 @@
 ---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
+risk: high
 code: [src/auth.mjs]
 ---
 
@@ -17,4 +18,4 @@ Protect accounts from password guessing.
 - **R3.** The owner of the account gets an email when login is locked.
 
 ## Decisions
-- **D1.** We lock the account, not the IP: an office shares one address. Decided by: @oleh
+- **D1.** We lock the account, not the IP: an office shares one address. — @oleh, 20.12.2026

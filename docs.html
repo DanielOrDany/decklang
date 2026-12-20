@@ -57,6 +57,7 @@
 <li><a href="#proof">Three proofs</a></li>
 <li><a href="#action">GitHub Action</a></li>
 <li><a href="#report">deck report</a></li>
+<li><a href="#people">Rules, inheritance and people</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -69,13 +70,22 @@
 <div>
 <ol>
 <li>Put the <a href="deck-starter.zip" download>starter kit</a> in the root of your project. If a file already exists, add to it instead of replacing it. In <code>deck.yaml</code>, put the name of your project in <code>name</code>.</li>
-<li>Describe one feature in <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>: <code>design.deck</code> and <code>expect.deck</code>. The agent may write the draft.</li>
+<li>Describe one feature in <code>deck/&lt;feature&gt;/</code>: <code>design.deck</code> and <code>expect.deck</code>. The agent may write the draft.</li>
 <li>Two people sign it: one sets <code>owner</code>, another sets <code>reviewed_by</code>. Then the status becomes <code>approved</code>.</li>
 <li>The agent writes code and tests with <code>@deck</code> annotations. Run the check:</li>
 </ol>
 <pre tabindex="0">deck check</pre>
-<p>Download the program for your system: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.0.2/deck-linux-arm64">Linux ARM</a>. It works for a project in any programming language and needs nothing else. On macOS and Linux, rename the file to <code>deck</code> and run <code>chmod +x deck</code>. If macOS blocks it, run <code>xattr -d com.apple.quarantine deck</code>. With Node.js 20 or newer you can skip the download:</p>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.2 check</pre>
+<p>The tool is one program. It works with a project in any language: C#, Python, Java, Go, JavaScript and others, and needs nothing else. Download it with one command:</p>
+<h3>macOS, Linux</h3>
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+chmod +x deck
+./deck check</pre>
+<h3>Windows (PowerShell)</h3>
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+.\deck.exe check</pre>
+<h3>With Node.js 20 or newer</h3>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
+<p>The annotation is a comment in the syntax of your language: <code># @deck AUTH.R1</code> in Python and Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go and JavaScript. Or download the file by hand: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -84,10 +94,10 @@
 <div>
 <p>A <code>.deck</code> file is Markdown with a short header. Open it with any editor. GitHub shows it as highlighted text, not as a finished page. The starter kit sets up the highlighting on GitHub and in VS Code.</p>
 <p><b>Design</b> says how it must work. The keys are in English because the tool reads them. The text can be in any language. <code>code</code> shows where the code of the feature is.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
 
 ---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -100,28 +110,28 @@ code: [src/auth.ts]
 - **R1.** Login works only with the
   correct email and password.</pre>
 <p><b>Expect</b> says what must come out. Every expectation names the rule it checks.</p>
-<pre tabindex="0">deck/shop/auth/expect.deck
+<pre tabindex="0">deck/auth/expect.deck
 
 ---
-design: SHOP-AUTH
+design: AUTH
 owner: "@anna"
 ---
 
-## E1 -&gt; SHOP-AUTH.R1
+## E1 -&gt; AUTH.R1
 - **Given** an account
 - **When** someone enters a wrong password
 - **Then** login is refused</pre>
 <p><b>Annotations</b> connect code and tests to the design. An annotation is a comment on its own line.</p>
 <pre tabindex="0">src/auth.ts
-// @deck SHOP-AUTH.R1
+// @deck AUTH.R1
 
 src/auth.test.ts
-// @deck SHOP-AUTH.E1</pre>
+// @deck AUTH.E1</pre>
 <p><b>deck.yaml</b> holds the settings: the name, where the DECK files are, where the code is and how to run the tests.</p>
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.0.2
+deck: 0.1.0
 root: deck
 mode: strict
 code: [src]
@@ -130,21 +140,20 @@ test: npm test
 results: junit.xml</pre>
 <p><code>mode: strict</code> is for a new project: new and changed code must name its rule. <code>mode: adopt</code> is for a project that already has code: code that DECK does not describe yet gives only a warning.</p>
 <h3 id="folders">One folder: deck/</h3>
-<p>All DECK files live in <code>deck/</code>: a module, then a feature, then two files. Open it and you see the whole design of the project. Folder names use small letters and hyphens.</p>
+<p>All DECK files live in <code>deck/</code>: one folder per feature, two files in it. Open it and you see the whole design of the project. A large project can group features by module: <code>deck/&lt;module&gt;/&lt;feature&gt;/</code>, for example <code>deck/billing/refunds/</code>. Folder names use small letters and hyphens.</p>
 <pre tabindex="0">my-shop/
   deck.yaml
   deck/
     README.md
-    shop/
-      auth/
-        design.deck
-        expect.deck
-      payments/
-        design.deck
-        expect.deck
+    auth/
+      design.deck
+      expect.deck
+    payments/
+      design.deck
+      expect.deck
   src/auth.ts</pre>
 <h3 id="migrate">Files from an older version</h3>
-<p><code>*.design.md</code> and <code>*.expect.md</code> still work in 0.0.2 but give a warning. From 0.1.0 they are an error. This command shows where each file will go. Add <code>--write</code> to move them:</p>
+<p><code>*.design.md</code> and <code>*.expect.md</code> still work in 0.1.0 but give a warning. From 0.1.0 they are an error. This command shows where each file will go. Add <code>--write</code> to move them:</p>
 <pre tabindex="0">deck migrate</pre>
 <details id="examples">
 <summary>Example projects</summary>
@@ -157,9 +166,7 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># project settings</span></li>
 <li><code>deck/</code> <span># all DECK files</span>
 <ul>
-<li><code>README.md</code> <span># map of the modules</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># map of the features</span></li>
 <li><code>auth/</code>
 <ul>
 <li><code>design.deck</code> <span># how it should work</span></li>
@@ -169,7 +176,6 @@ results: junit.xml</pre>
 <ul>
 <li><code>design.deck</code> <span># how it should work</span></li>
 <li><code>expect.deck</code> <span># what should come out</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># code and tests</span>
@@ -193,14 +199,11 @@ results: junit.xml</pre>
 <li><code>deck.yaml</code> <span># added with DECK</span></li>
 <li><code>deck/</code> <span># added with DECK</span>
 <ul>
-<li><code>README.md</code> <span># map of the modules</span></li>
-<li><code>shop/</code>
-<ul>
+<li><code>README.md</code> <span># map of the features</span></li>
 <li><code>payments/</code>
 <ul>
 <li><code>design.deck</code> <span># how it should work</span></li>
 <li><code>expect.deck</code> <span># what should come out</span></li>
-</ul></li>
 </ul></li>
 </ul></li>
 <li><code>src/</code> <span># was here before</span>
@@ -216,7 +219,7 @@ results: junit.xml</pre>
 <div>
 <h3>A complete design file</h3>
 <pre tabindex="0">---
-id: SHOP-AUTH
+id: AUTH
 status: approved
 owner: "@oleh"
 reviewed_by: "@maria"
@@ -242,20 +245,20 @@ D1. We lock the account, not the IP:
 <div>
 <h3>How it all connects</h3>
 <p>One identifier connects the rule, the expectation, the code and the test.</p>
-<pre tabindex="0">deck/shop/auth/design.deck
+<pre tabindex="0">deck/auth/design.deck
   R2. After 5 failed logins in a row,
       login is locked for 15 minutes.
 
-deck/shop/auth/expect.deck
+deck/auth/expect.deck
   E2. Given 5 failed logins in a row
       When  1 minute has passed
       Then  login is still locked
 
 src/auth.ts
-  // @deck SHOP-AUTH.R2
+  // @deck AUTH.R2
 
 src/auth.test.ts
-  // @deck SHOP-AUTH.E2</pre>
+  // @deck AUTH.E2</pre>
 </div>
 </details>
 </div>
@@ -267,9 +270,9 @@ src/auth.test.ts
 <p>Shows what is wrong, how to fix it and where.</p>
 <pre tabindex="0">$ deck check
 
-✗ SHOP-AUTH.E2 has no test
-  Fix: add a test: // @deck SHOP-AUTH.E2
-  deck/shop/auth/expect.deck:12
+✗ AUTH.E2 has no test
+  Fix: add a test: // @deck AUTH.E2
+  deck/auth/expect.deck:12
 
 ✗ 1 error</pre>
 <ul>
@@ -312,7 +315,7 @@ jobs:
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@380857fb6623094a4438a1a918044f2c63486884 # v0.0.2
+      - uses: DanielOrDany/decklang@RELEASE_SHA # v0.1.0
         id: deck
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
@@ -330,6 +333,44 @@ jobs:
 </div>
 </section>
 
+<section class="doc" id="people">
+<h2>Rules, inheritance and people</h2>
+<div>
+<p>A rule can have children: <code>R1.1</code>. A decision ends with who decided it and when. An open question is <code>Q1</code>. A feature inherits the rules of <code>project.deck</code>, of its <code>module.deck</code>, of its <code>parent</code> and of the files in <code>_shared/</code> that it names in <code>uses</code>. An exception to an inherited rule gives a reason and is signed by the owner of that rule.</p>
+<pre tabindex="0">---
+id: BOOKING-CREATE
+status: draft
+owner: Olha
+reviewed_by:
+risk: normal
+parent: BOOKING
+uses: [PII]
+---
+
+## Rules
+R1. The client sees only free time.
+  R1.1. Taken time is not shown.
+R2. Exception to PII.R1: the accountant
+    sees the phone of the client.
+    Reason: refunds.
+    Approved by: Danylo, 20.12.2026
+
+## Decisions
+D1. SMS, not email. — Olha, 20.12.2026
+
+## Questions
+Q1. Remind a day before?</pre>
+<ul>
+<li><code>deck status</code>: one light per feature</li>
+<li><code>deck show BOOKING-CREATE</code>: every rule that applies to a feature</li>
+<li><code>deck new booking/create --recipe booking</code>: a new feature from a template</li>
+<li><code>deck checklist BOOKING-CREATE</code>: the expectations as steps for a person</li>
+<li><code>deck approve BOOKING-CREATE --as Ihor</code>: a human approves a design, never an AI agent</li>
+</ul>
+<p class="go"><a href="beginners.html">DECK for people who have never coded</a></p>
+</div>
+</section>
+
 <section class="doc" id="report">
 <h2>deck report</h2>
 <div>
@@ -342,7 +383,7 @@ jobs:
 </main>
 
 <footer>
-<p>Version 0.0.2. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.1.0. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK для тих, хто ніколи не програмував</title>
+<meta name="description" content="Як людина без досвіду програмування створює продукт з AI-агентом і DECK.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.decklang.dev/beginners-uk.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/beginners.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/beginners-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/beginners-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/beginners-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/beginners-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/beginners.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="DECK для тих, хто ніколи не програмував">
+<meta property="og:description" content="Як людина без досвіду програмування створює продукт з AI-агентом і DECK.">
+<meta property="og:url" content="https://www.decklang.dev/beginners-uk.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header>
+<nav aria-label="Меню">
+<a class="logo" href="uk.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a href="docs-uk.html">Документація</a>
+<a class="log-link" href="changes-uk.html">Історія</a>
+<details class="lang">
+<summary><span class="hide">Мова: </span>Українська</summary>
+<ul>
+<li><a href="beginners.html" lang="en" hreflang="en">English</a></li>
+<li><a href="beginners-es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="beginners-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="beginners-de.html" lang="de" hreflang="de">Deutsch</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
+</nav>
+<div class="hero small">
+<div>
+<h1>DECK для тих, хто ніколи не програмував</h1>
+<p>Ти простими словами кажеш, що хочеш. AI-агент пише код. Інженер перевіряє те, що ризиковано.</p>
+<ul class="toc" aria-label="Зміст">
+<li><a href="#how">Як це працює</a></li>
+<li><a href="#recipes">Рецепти</a></li>
+<li><a href="#checklist">Перевіряєш сам</a></li>
+<li><a href="#engineer">Коли потрібен інженер</a></li>
+<li><a href="#example">Приклад: барбершоп</a></li>
+</ul>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main id="main">
+<section class="doc" id="how">
+<h2>Як це працює</h2>
+<div>
+<ol>
+<li>Постав <code>mode: beginner</code> у <code>deck.yaml</code>. Тоді агент питає більше, пояснює кожне рішення одним реченням і робить маленькі кроки.</li>
+<li>Агент бере в тебе інтерв'ю, по одному питанню: що має робити фіча, хто нею користується, що має статися, коли все добре, а що, якщо щось пішло не так, чи є гроші, паролі чи особисті дані.</li>
+<li>Він показує design простими словами й питає: «Все правильно?»</li>
+<li>Інша людина його схвалює. Якщо є гроші, паролі чи особисті дані, це має бути інженер.</li>
+<li>Спершу агент показує макет, потім пише код і простими словами каже, що перевірити.</li>
+</ol>
+</div>
+</section>
+
+<section class="doc" id="recipes">
+<h2>Рецепти</h2>
+<div>
+<p>Рецепт — це фіча з готовими правилами. Зміни їх під свій продукт.</p>
+<pre tabindex="0">deck new booking/create --recipe booking
+deck new auth/login --recipe login</pre>
+<p><code>login</code>, <code>signup</code>, <code>payment</code> і <code>admin</code> одразу мають високий ризик. <code>form</code> і <code>booking</code> — звичайний.</p>
+</div>
+</section>
+
+<section class="doc" id="checklist">
+<h2>Перевіряєш сам</h2>
+<div>
+<p>Кожне очікування стає кроками, які можна пройти, не відкриваючи код. Твоя відповідь записується в <code>checks.deck</code>. «Не працює» з коментарем стає задачею для агента.</p>
+<pre tabindex="0">$ deck checklist BOOKING-CREATE
+✅ Перевірка E1 → R1.1
+Спершу: о 14:00 у майстра Максима вже є запис
+Зроби: клієнт відкриває розклад Максима
+Має бути: часу 14:00 немає у списку</pre>
+<pre tabindex="0">deck checklist BOOKING-CREATE --as Ігор</pre>
+</div>
+</section>
+
+<section class="doc" id="engineer">
+<h2>Коли потрібен інженер</h2>
+<div>
+<p>Гроші, оплата, паролі, доступи й особисті дані потребують людини, яка знає код. Такий design має <code>risk: high</code>. Перелічи цих людей у <code>deck.yaml</code>: <code>engineers: [Данило, Андрій]</code>. <code>deck approve</code> відмовить будь-кому іншому, а також автору design.</p>
+</div>
+</section>
+
+<section class="doc" id="example">
+<h2>Приклад: барбершоп</h2>
+<div>
+<p>Приклад із плану DECK: онлайн-запис у барбершоп.</p>
+<pre tabindex="0">barbershop/
+  deck.yaml           # language: uk, mode: beginner
+  deck/
+    project.deck      # PROJECT
+    _shared/pii.deck  # PII
+    booking/
+      module.deck     # BOOKING
+      create/         # BOOKING-CREATE
+      payment/        # BOOKING-PAYMENT, risk: high</pre>
+<pre tabindex="0">$ deck show BOOKING-CREATE
+BOOKING-CREATE — Створення запису   ⚪ чернетка · ризик: звичайний
+  власник: Оля · рецензент: Данило
+
+  з PROJECT:  R1 Сайт працює українською · …
+  з BOOKING:  R1 Записатись можна не раніше… · …
+  з PII:      R1 Телефон клієнта бачать лише · …
+  власні:     R1 Клієнт бачить лише вільний… (2) · …
+
+  очікування: 4 з 4 правил покрито ✅
+  питання:    1 без відповіді ❓</pre>
+<p class="go"><a href="barbershop.zip" download>Завантажити приклад барбершопу (ZIP)</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Версія 0.1.0. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
+<p><a href="#top">На початок</a></p>
+</footer>
+</body>
+</html>

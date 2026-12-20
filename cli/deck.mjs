@@ -1,16 +1,23 @@
 #!/usr/bin/env node
-// @deck CLI.R1, CLI.R8, CLI.R10, CLI.R18, CLI.R23
+// @deck CLI.R1, CLI.R8, CLI.R10, CLI.R18, CLI.R23, CLI.R33, CLI.R34, CLI.R35, CLI.R37, CLI.R38
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import { loadProject, check, group, DeckError, VERSION } from './core.mjs'
+import readline from 'node:readline/promises'
+import { loadProject, readProject, check, group, DeckError, VERSION } from './core.mjs'
+import { show, status, approve, create, checklist, record } from './human.mjs'
 import { buildReport } from './report.mjs'
 import { collect } from './evidence.mjs'
 import { planMigration, migrate } from './migrate.mjs'
 
-const HELP = `deck check [folder]    find problems
-deck report [folder]   write one HTML page for people
-deck migrate [folder]  show how to move old files into deck/
+const HELP = `deck check [folder]               find problems
+deck status [folder]              how far each feature is
+deck show <ID> [folder]           every rule that applies to a feature
+deck new <module/feature>         a new feature from a template
+deck checklist <ID> [folder]      the expectations as steps for a person
+deck approve <ID> --as <name>     approve a design (a human, never an AI agent)
+deck report [folder]              write one HTML page for people
+deck migrate [folder]             show how to move old files into deck/
 
   --base <branch>   be stricter with what changed, such as --base origin/main
   --github          ask GitHub who approved the design
@@ -19,6 +26,9 @@ deck migrate [folder]  show how to move old files into deck/
   --strict          treat warnings as errors
   --out <file>      name of the report
   --write           with migrate: move the files
+  --as <name>       who approves, or who checked
+  --recipe <name>   with new: login, signup, form, booking, payment, admin
+  --result E1=works with checklist and --as: write a result (E2="fails: why")
 
 Exit code: 0 good, 1 problems, 2 could not check`
 
@@ -59,17 +69,61 @@ function runMigration(dir, write) {
   return 0
 }
 
+async function ask(q) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
+  try { return (await rl.question(q)).trim() } finally { rl.close() }
+}
+const tty = () => process.stdin.isTTY && process.stdout.isTTY
+
 async function main(argv) {
   if (parseInt(process.versions.node) < 20) throw new DeckError(`Node.js ${process.versions.node} is too old. Version 20 or newer is needed`)
   let args
   const flag = { type: 'boolean' }, text = { type: 'string' }
   try {
-    args = parseArgs({ args: argv, allowPositionals: true, options: { base: text, out: text, strict: flag, github: flag, run: flag, review: flag, write: flag, help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' } } })
+    args = parseArgs({ args: argv, allowPositionals: true, options: { base: text, out: text, as: text, recipe: text, result: { type: 'string', multiple: true }, strict: flag, github: flag, run: flag, review: flag, write: flag, help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' } } })
   } catch (e) { throw new DeckError(e.message) }
-  const { values: o, positionals: [command, dir = '.', extra] } = args
+  const { values: o, positionals: [command, ...rest] } = args
   if (o.version) { console.log(VERSION); return 0 }
   if (o.help) { console.log(HELP); return 0 }
-  if (!['check', 'report', 'migrate'].includes(command) || extra) throw new DeckError(`Use "deck check", "deck report" or "deck migrate"\n\n${HELP}`)
+  const WITH_ID = ['show', 'approve', 'new', 'checklist']
+  if (![...WITH_ID, 'check', 'report', 'migrate', 'status'].includes(command) || rest.length > (WITH_ID.includes(command) ? 2 : 1)) throw new DeckError(`Unknown command\n\n${HELP}`)
+  const [id, dir = '.'] = WITH_ID.includes(command) ? rest : [null, ...rest]
+  if (WITH_ID.includes(command) && !id) throw new DeckError(`deck ${command} needs ${command === 'new' ? 'a name, such as booking/create' : 'an id, such as BOOKING-CREATE'}`)
+  if (command === 'status') { console.log(status(loadProject(dir))); return 0 }
+  if (command === 'show') { console.log(show(loadProject(dir), id)); return 0 }
+  if (command === 'new') {
+    const r = create(readProject(dir), id, o.recipe)
+    for (const f of r.files) console.log(`✓ ${f}`)
+    console.log(`\nNext: describe ${r.id} with a human, then add it to the map in deck/README.md`)
+    return 0
+  }
+  if (command === 'checklist') {
+    const project = loadProject(dir)
+    if (!o.as) { console.log(checklist(project, id)); return 0 }
+    let results = (o.result || []).map(x => { const m = /^(E\d+)=(works|fails|ok|no)(?::\s*(.*))?$/i.exec(x); if (!m) throw new DeckError(`Write --result E1=works or E2="fails: what is wrong", not "${x}"`); return { id: m[1], works: /^(works|ok)$/i.test(m[2]), note: m[3] || '' } })
+    if (!results.length) {
+      if (!tty()) throw new DeckError('Give --result E1=works, or run it in a terminal to answer step by step')
+      const { words } = await import('./human.mjs'), t = words(project)
+      for (const block of checklist(project, id).split('\n\n')) {
+        console.log(`\n${block}`)
+        const e = /E\d+/.exec(block)[0], works = t.yes.test(await ask(t.ask(e)))
+        results.push({ id: e, works, note: works ? '' : await ask(t.what) })
+      }
+    }
+    console.log(`✓ ${record(project, id, o.as, results)}`)
+    return 0
+  }
+  // @deck CLI.R35
+  if (command === 'approve') {
+    if (!tty()) throw new DeckError('deck approve asks a human at a terminal. An AI agent never approves a design')
+    const project = loadProject(dir)
+    const r = approve(project, id, o.as)
+    if (!r.ok) { console.log(`✗ ${r.reason}`); return 1 }
+    if (await ask(`Type ${id} to approve it as ${o.as}: `) !== id) { console.log('✗ Nothing was changed'); return 1 }
+    fs.writeFileSync(r.file, r.text)
+    console.log(`✓ ${id} is approved by ${o.as}`)
+    return 0
+  }
   if (o.base === '') throw new DeckError('--base is empty')
 
   if (command === 'migrate') return runMigration(dir, o.write)

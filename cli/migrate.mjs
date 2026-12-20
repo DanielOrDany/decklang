@@ -1,19 +1,15 @@
 // @deck CLI.R23
-// Moves the files of an older DECK into deck/<module>/<feature>/. The texts stay exactly as they are.
+// Moves the files of an older DECK into deck/<feature>/ or deck/<module>/<feature>/. The texts stay exactly as they are.
 import fs from 'node:fs'
 import path from 'node:path'
 import { readProject } from './core.mjs'
 
-// Folder names that say nothing about the part of the system
-const GENERIC = new Set(['design', 'designs', 'expect', 'expects', 'src', 'lib', 'app', 'apps', 'packages', 'services', 'modules', 'features', 'routes', 'docs', 'deck'])
 const kebab = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
-// BASE-DATA-ACCESS gives base/data-access. A one-word id takes its module from the path
+// BASE-DATA-ACCESS gives base/data-access, AUTH gives auth
 function target(design) {
   const [first, ...rest] = design.id.split('-').map(kebab).filter(Boolean)
-  if (rest.length) return [first, rest.join('-')]
-  const folders = design.file.split('/').slice(0, -1).map(kebab).filter(f => f && f !== first && !GENERIC.has(f))
-  return [folders.at(-1) || first, first]
+  return rest.length ? [first, rest.join('-')] : [first]
 }
 
 export function planMigration(dir) {
