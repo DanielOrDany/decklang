@@ -1,0 +1,32 @@
+name: deck check
+description: Blocks code that nobody approved, that has no test or that breaks its rule. Writes one HTML report.
+author: Nikulshyn Danylo
+branding: { icon: anchor, color: blue }
+inputs:
+  path:
+    description: Folder with design/ and expect/
+    default: "."
+  base:
+    description: Branch to compare with. On a pull request this is its target branch
+    default: ""
+  strict:
+    description: Set to "true" to treat warnings as errors
+    default: "false"
+  run:
+    description: Runs the test command from deck.yaml. Set to "false" to skip it
+    default: "true"
+  token:
+    description: Reads the reviews of the pull request, to confirm who approved the design
+    default: ${{ github.token }}
+  anthropic-key:
+    description: Claude API key. If it is set, Claude checks that the code follows the rules. The code is sent to the Claude API
+    default: ""
+  report:
+    description: Where to write the HTML report
+    default: deck-report.html
+outputs:
+  report:
+    description: Full path of the HTML report
+runs:
+  using: node24
+  main: cli/action.mjs

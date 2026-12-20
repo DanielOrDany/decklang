@@ -1,0 +1,28 @@
+# A tag such as v0.0.1 makes a release with a program for every system
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm install --prefix "$RUNNER_TEMP/bun" --ignore-scripts --no-audit --no-fund @oven/bun-linux-x64@1.5.0
+      - run: |
+          mkdir out
+          for t in linux-x64 linux-arm64 darwin-x64 darwin-arm64 windows-x64; do
+            "$RUNNER_TEMP/bun/node_modules/@oven/bun-linux-x64/bin/bun" build cli/deck.mjs --compile --target=bun-$t --outfile out/deck-$t
+          done
+          DECK_BIN="$PWD/out/deck-linux-x64" npm test
+          cd out && sha256sum * > SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/* --title "DECK $GITHUB_REF_NAME" --notes "See https://www.decklang.dev/changes.html"

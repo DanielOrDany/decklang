@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK: Dokumentation</title>
+<meta name="description" content="DECK-Dokumentation: Dateien, deck check, GitHub Action und deck report.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.decklang.dev/docs-de.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="DECK: Dokumentation">
+<meta property="og:description" content="DECK-Dokumentation: Dateien, deck check, GitHub Action und deck report.">
+<meta property="og:url" content="https://www.decklang.dev/docs-de.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header>
+<nav aria-label="Menü">
+<a class="logo" href="de.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<b aria-current="page">Doku</b>
+<a class="log-link" href="changes-de.html">Verlauf</a>
+<details class="lang">
+<summary><span class="hide">Sprache: </span>Deutsch</summary>
+<ul>
+<li><a href="docs.html" lang="en" hreflang="en">English</a></li>
+<li><a href="docs-es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="docs-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="docs-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
+</nav>
+<div class="hero small">
+<div>
+<h1>Dokumentation</h1>
+<p>So fügst du DECK einem Projekt hinzu, prüfst den Code und zeigst das Ergebnis.</p>
+<ul class="toc" aria-label="Inhalt">
+<li><a href="#start">Schnellstart</a></li>
+<li><a href="#files">Dateien</a></li>
+<li><a href="#check">deck check</a></li>
+<li><a href="#proof">Drei Nachweise</a></li>
+<li><a href="#action">GitHub Action</a></li>
+<li><a href="#report">deck report</a></li>
+</ul>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main id="main">
+<section class="doc" id="start">
+<h2>Schnellstart</h2>
+<div>
+<ol>
+<li>Lege das <a href="deck-starter.zip" download>Starterpaket</a> ins Hauptverzeichnis deines Projekts.</li>
+<li>Beschreibe eine Funktion in <code>design</code> und <code>expect</code>. Den Entwurf darf der Agent schreiben.</li>
+<li>Zwei Personen unterschreiben: Eine trägt sich in <code>owner</code> ein, eine andere in <code>reviewed_by</code>. Dann wird der Status <code>approved</code>.</li>
+<li>Der Agent schreibt Code und Tests mit <code>@deck</code>-Anmerkungen. Starte die Prüfung:</li>
+</ol>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.1 check</pre>
+<p>Du brauchst Node.js 20 oder neuer und git. Keine Installation nötig. Kein Node.js? Nimm das <a href="https://github.com/DanielOrDany/decklang/releases">fertige Programm</a> für Windows, macOS oder Linux. Weiter unten heißt das Werkzeug <code>deck</code>.</p>
+</div>
+</section>
+
+<section class="doc" id="files">
+<h2>Dateien</h2>
+<div>
+<p><b>Design</b> sagt, wie es funktionieren soll. Die Schlüssel sind englisch, weil das Werkzeug sie liest. Der Text darf in jeder Sprache sein.</p>
+<pre tabindex="0">design/auth.design.md
+
+---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Login
+
+## Rules
+- **R1.** Login works only with the
+  correct email and password.</pre>
+<p><b>Expect</b> sagt, was herauskommen soll. Jede Erwartung nennt die Regel, die sie prüft.</p>
+<pre tabindex="0">expect/auth.expect.md
+
+---
+design: AUTH
+---
+
+## E1 -&gt; AUTH.R1
+- **Given** an account
+- **When** someone enters a wrong password
+- **Then** login is refused</pre>
+<p><b>Anmerkungen</b> verbinden Code und Tests mit dem Design. Eine Anmerkung ist ein Kommentar in einer eigenen Zeile.</p>
+<pre tabindex="0">src/auth.ts
+// @deck AUTH.R1
+
+src/auth.test.ts
+// @deck AUTH.E1</pre>
+<p><b>deck.yaml</b> ist optional: wo der Code liegt, was übersprungen wird, wie die Tests starten.</p>
+<pre tabindex="0">deck.yaml
+
+name: my-shop
+code: [src]
+ignore: [src/generated]
+test: npm test
+results: junit.xml</pre>
+<h3 id="folders">Jeder Ordner passt</h3>
+<p>Das Werkzeug sucht <code>*.design.md</code> und <code>*.expect.md</code> im ganzen Projekt und verbindet sie über die <code>id</code>. Lege sie ab, wo es dir passt:</p>
+<p><b>Kleines Projekt: alles an einem Ort</b></p>
+<pre tabindex="0">my-shop/
+  design/auth.design.md
+  expect/auth.expect.md
+  src/auth.ts</pre>
+<p><b>Großes Projekt: neben dem Code jedes Moduls</b></p>
+<pre tabindex="0">my-shop/
+  apps/web/auth/
+    auth.design.md
+    auth.expect.md
+    auth.ts
+  packages/payments/
+    payments.design.md
+    payments.expect.md
+    payments.ts</pre>
+<details id="examples">
+<summary>Beispielprojekte</summary>
+<div>
+<h3>Ein neues Projekt</h3>
+<ul class="tree">
+<li><code>my-shop/</code>
+<ul>
+<li><code>DECK.md</code> <span># Regeln für KI-Agenten</span></li>
+<li><code>deck.yaml</code> <span># Projekteinstellungen</span></li>
+<li><code>design/</code> <span># wie es funktionieren soll</span>
+<ul>
+<li><code>auth.design.md</code></li>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code> <span># was herauskommen soll</span>
+<ul>
+<li><code>auth.expect.md</code></li>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code> <span># Code und Tests</span>
+<ul>
+<li><code>auth.ts</code></li>
+<li><code>auth.test.ts</code></li>
+<li><code>payments.ts</code></li>
+<li><code>payments.test.ts</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Ein bestehendes Projekt</h3>
+<p>Dein Code bleibt, wo er ist. DECK kommt daneben, Modul für Modul.</p>
+<ul class="tree">
+<li><code>old-shop/</code>
+<ul>
+<li><code>package.json</code> <span># war schon da</span></li>
+<li><code>DECK.md</code> <span># mit DECK ergänzt</span></li>
+<li><code>deck.yaml</code> <span># mit DECK ergänzt</span></li>
+<li><code>design/</code> <span># mit DECK ergänzt</span>
+<ul>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code> <span># mit DECK ergänzt</span>
+<ul>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code> <span># war schon da</span>
+<ul>
+<li><code>payments.js</code> <span># erstes Modul in DECK</span></li>
+<li><code>payments.test.js</code> <span># mit DECK ergänzt</span></li>
+<li><code>cart.js</code> <span># noch ohne Design: erst beschreiben</span></li>
+<li><code>users.js</code> <span># noch ohne Design: erst beschreiben</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Eine vollständige Design-Datei</h3>
+<p>Schlüssel und Status sind absichtlich englisch, weil das Werkzeug sie liest. Den Rest schreibst du in deiner Sprache.</p>
+<pre tabindex="0">---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Login
+
+## Warum
+Konten vor dem Erraten
+von Passwörtern schützen.
+
+## Regeln
+R1. Der Login klappt nur mit richtiger
+    E-Mail und richtigem Passwort.
+R2. Nach 5 Fehlversuchen in Folge
+    ist der Login 15 Minuten gesperrt.
+
+## Entscheidungen
+D1. Wir sperren das Konto, nicht die IP:
+    ein Büro teilt sich eine Adresse.
+    Entschieden von @oleh</pre>
+</div>
+<div>
+<h3>Wie alles zusammenhängt</h3>
+<p>Eine Kennung verbindet Regel, Erwartung, Code und Test.</p>
+<pre tabindex="0">design/auth.design.md
+  R2. Nach 5 Fehlversuchen in Folge
+      ist der Login 15 Minuten gesperrt.
+
+expect/auth.expect.md
+  E2. Given 5 Fehlversuche in Folge
+      When  1 Minute ist vergangen
+      Then  der Login ist noch gesperrt
+
+src/auth.ts
+  // @deck AUTH.R2
+
+src/auth.test.ts
+  // @deck AUTH.E2</pre>
+</div>
+</details>
+</div>
+</section>
+
+<section class="doc" id="check">
+<h2>deck check</h2>
+<div>
+<p>Zeigt, was falsch ist, wie du es behebst und wo.</p>
+<pre tabindex="0">$ deck check
+
+✗ AUTH.E2 has no test
+  Fix: add a test: // @deck AUTH.E2
+  expect/auth.expect.md:12
+
+✗ 1 error</pre>
+<ul>
+<li><code>--base origin/main</code>: neuer und geänderter Code muss seine Regel nennen</li>
+<li><code>--strict</code>: Warnungen werden zu Fehlern</li>
+</ul>
+<p>Exit-Code: 0 gut, 1 Probleme, 2 Prüfung nicht möglich.</p>
+</div>
+</section>
+
+<section class="doc" id="proof">
+<h2>Drei Nachweise</h2>
+<div>
+<h3>Wer hat freigegeben?</h3>
+<p><code>--github</code> fragt GitHub. Die Person aus <code>reviewed_by</code> muss genau diesen Text freigegeben haben. Neuer Text braucht eine neue Freigabe. Bots zählen nicht.</p>
+<h3>Laufen die Tests durch?</h3>
+<p><code>--run</code> startet deine Tests und zeigt das Ergebnis jeder Erwartung. Ein übersprungener Test ist ein Fehler. Trage den Befehl in <code>deck.yaml</code> ein:</p>
+<pre tabindex="0">test: npm test
+results: junit.xml</pre>
+<h3>Hält sich der Code an die Regel?</h3>
+<p><code>--review</code> lässt Claude Regel, Code und Test vergleichen. Claude nennt die Zeile, die gegen die Regel verstößt. Dein Code geht an die Claude API, deshalb brauchst du <code>ANTHROPIC_API_KEY</code>.</p>
+<p><b>KI kann sich irren. Das letzte Wort hat ein Mensch.</b></p>
+</div>
+</section>
+
+<section class="doc" id="action">
+<h2>GitHub Action</h2>
+<div>
+<p>Prüft jeden Pull Request: Freigaben, Tests und, wenn du einen Schlüssel hinterlegst, das KI-Review. Speichere sie als <code>.github/workflows/deck.yml</code> oder nimm sie aus dem Starterpaket. Dort liegt auch eine Datei, die die Prüfung nach jedem Review wiederholt.</p>
+<pre tabindex="0">name: deck
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  deck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Install what your tests need here
+      - uses: DanielOrDany/decklang@v0.0.1
+        id: deck
+        with:
+          # Optional: AI review
+          anthropic-key: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
+        with:
+          name: deck-report
+          path: ${{ steps.deck.outputs.report }}</pre>
+<h3>So blockierst du den Merge</h3>
+<ol>
+<li>Öffne in deinem Repository Settings, Rules, Rulesets und lege eine Regel für den Haupt-Branch an.</li>
+<li>Schalte „Require status checks to pass“ ein und füge <code>deck</code> hinzu.</li>
+<li>Schalte „Require review from Code Owners“ ein und trage in der Datei CODEOWNERS Menschen für <code>design/</code> und <code>expect/</code> ein.</li>
+</ol>
+</div>
+</section>
+
+<section class="doc" id="report">
+<h2>deck report</h2>
+<div>
+<p>Eine HTML-Seite fürs Meeting oder für eine E-Mail: zuerst die Probleme, dann jede Regel mit Verantwortlichen, Code und Tests. Mit <code>--github --run --review</code> zeigt sie die Nachweise.</p>
+<pre tabindex="0">deck report --github --run</pre>
+<p><b>Stale</b> (veraltet): Die Regel wurde später geändert als ihr Code.</p>
+<p class="go"><a href="examples/shop/deck-report.html" hreflang="en">Beispielbericht öffnen</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Version 0.0.1. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
+<p><a href="#top">Nach oben</a></p>
+</footer>
+</body>
+</html>

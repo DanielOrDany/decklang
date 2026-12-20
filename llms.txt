@@ -9,7 +9,7 @@ DECK does not replace a programming language. One identifier connects everything
 When a user asks you to use DECK in a project:
 
 1. Read the full rules: https://www.decklang.dev/DECK.md
-2. Save them as `DECK.md` in the project root. Create `design/`, `expect/` and `deck.yaml` if they are missing.
+2. Save them as `DECK.md` in the project root. Create `design/` and `expect/` if the project has no other place for such files. `*.design.md` and `*.expect.md` can live in any folder, also next to the code.
 3. Refer to `DECK.md` from the project's agent instructions file, such as `AGENTS.md` or `CLAUDE.md`. If that file already exists, add to it and do not replace it.
 4. Describe one feature as a draft: `design/<name>.design.md` and `expect/<name>.expect.md`. Leave `owner` and `reviewed_by` empty.
 5. Stop and ask the human to review it. Write code only after a human sets the status to `approved`.
@@ -17,6 +17,15 @@ When a user asks you to use DECK in a project:
 In an existing project, do not rewrite the code. Start with the riskiest module, describe what it does today as a draft, and list everything unclear as questions for the human.
 
 Never set `owner`, `reviewed_by` or the status `approved` yourself.
+
+## Tools
+
+Check the project before you finish a task. Exit code 0 means no errors. Node.js 20 or newer is needed, nothing is installed. Without Node.js, use the program from https://github.com/DanielOrDany/decklang/releases
+
+- Find violations: `npx github:DanielOrDany/decklang#v0.0.1 check`
+- Confirm who approved the design, run the tests: add `--github --run`
+- Write an HTML report for people: `npx github:DanielOrDany/decklang#v0.0.1 report`
+- Block merging in CI: `uses: DanielOrDany/decklang@v0.0.1`
 
 ## Files
 
@@ -27,6 +36,7 @@ Never set `owner`, `reviewed_by` or the status `approved` yourself.
 
 ## Pages
 
+- [Documentation](https://www.decklang.dev/docs.html): files, deck check, GitHub Action, deck report
 - [Main page](https://www.decklang.dev/): the problem, the concept, examples and steps
 - [Changes and history](https://www.decklang.dev/changes.html): every version of DECK
 

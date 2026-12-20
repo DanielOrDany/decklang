@@ -100,4 +100,54 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/changes-uk.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/changes.html"/>
   </url>
+  <url>
+    <loc>https://www.decklang.dev/docs.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/docs-es.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/docs-fr.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/docs-de.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
+  </url>
+  <url>
+    <loc>https://www.decklang.dev/docs-uk.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html"/>
+  </url>
 </urlset>

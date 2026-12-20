@@ -1,1 +1,4 @@
 .DS_Store
+/deck-report.html
+node_modules
+junit.xml

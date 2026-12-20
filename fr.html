@@ -8,176 +8,272 @@
 <meta name="author" content="Nikulshyn Daniel">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.decklang.dev/fr.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DECK : un langage de conception pour développer avec l'IA">
+<meta property="og:description" content="DECK est un langage de conception gratuit : d'abord la conception, puis un humain responsable, et enfin le code.">
+<meta property="og:url" content="https://www.decklang.dev/fr.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Aller au contenu</a>
 <header>
 <nav aria-label="Menu">
 <a class="logo" href="fr.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a href="docs-fr.html">Docs</a>
 <a class="log-link" href="changes-fr.html">Historique</a>
-<a href="index.html" lang="en">English</a>
-<a href="es.html" lang="es">Español</a>
-<b>Français</b>
-<a href="de.html" lang="de">Deutsch</a>
-<a href="uk.html" lang="uk">Українська</a>
+<details class="lang">
+<summary><span class="hide">Langue: </span>Français</summary>
+<ul>
+<li><a href="index.html" lang="en" hreflang="en">English</a></li>
+<li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="uk.html" lang="uk" hreflang="uk">Українська</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
 </nav>
 <div class="hero">
 <div>
-<h1>Aucune ligne de code sans conception. Aucune conception sans un humain qui en répond.</h1>
-<p>DECK est un langage de conception gratuit, commun aux humains et aux agents IA. Il fonctionne dans les deux sens : un humain peut écrire à l'agent, et l'agent peut écrire à l'humain. Le texte est lisible par les deux. L'humain approuve la conception et en répond, et c'est seulement alors qu'elle devient du code.</p>
+<h1>D'abord la conception. Ensuite le code.</h1>
+<p class="lead">DECK vous aide à travailler avec l'IA sans chaos. Vous décrivez avec des mots simples ce qui doit en sortir. Un humain l'approuve. Alors seulement, l'IA écrit le code.</p>
 <p class="go">
-<a href="#new">Démarrer un nouveau projet</a>
-<a href="#existing">Ajouter DECK à un projet existant</a>
-<a href="deck-starter.zip" download>Télécharger</a>
+<a href="#new">Commencer</a>
+<a href="#demo">Voir un exemple</a>
 </p>
+<p class="note">Gratuit et open source.</p>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
 </div>
 </header>
 
-<main>
+<main id="main">
 <section class="problem">
-<h2>Le problème</h2>
-<div>
-<p>Le problème que j'ai rencontré, et que je veux résoudre à l'échelle mondiale, c'est le vibe coding sans compréhension ni responsabilité.</p>
-<p>Ces derniers temps, je remarque que les gens ne savent même plus ce qu'ils font. Le code apparaît plus vite qu'on ne peut le lire, et tout vérifier est devenu physiquement impossible. Quand quelque chose casse, personne ne peut expliquer pourquoi c'est fait ainsi.</p>
-<p>Je propose donc une alternative, gratuitement, simplement pour que tout le monde se remette à réfléchir.</p>
+<div class="agents">
+<h2>Fonctionne avec tous les agents IA</h2>
+<div class="belt" tabindex="0" role="group" aria-label="Fonctionne avec tous les agents IA">
+<ul><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li>Windsurf</li><li>Devin</li><li>Cline</li><li>Aider</li><li>Amp</li><li>Junie</li><li>Kiro</li><li>Roo Code</li><li>OpenCode</li><li>Goose</li><li>Jules</li><li>Zed</li><li>Warp</li><li>Replit Agent</li><li>Qwen Code</li></ul>
+<ul aria-hidden="true"><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li>Windsurf</li><li>Devin</li><li>Cline</li><li>Aider</li><li>Amp</li><li>Junie</li><li>Kiro</li><li>Roo Code</li><li>OpenCode</li><li>Goose</li><li>Jules</li><li>Zed</li><li>Warp</li><li>Replit Agent</li><li>Qwen Code</li></ul>
+</div>
+<p>DECK est du simple texte. Tout agent qui sait lire un fichier le comprend.</p>
+</div>
+<div class="say">
+<h2>L'IA écrit du code plus vite que les gens ne peuvent le lire</h2>
+<p>Alors, souvent, personne ne le vérifie : on clique sur « Approuver » et on passe à la suite. Le système devient une boîte noire.</p>
+<ul class="cards two">
+<li class="box">
+<p>Sans DECK</p>
+<h3>Une boîte noire</h3>
+<p>Tout semble marcher, mais personne ne sait ce qu'il y a dedans ni pourquoi. Quand quelque chose casse, il n'y a personne à qui demander.</p></li>
+<li>
+<p>Avec DECK</p>
+<h3>Un système que vous connaissez</h3>
+<p>Vous lisez d'abord une courte page de règles, pas des milliers de lignes de code. Vous gardez en tête de quoi le système est fait, et vous pouvez en répondre.</p></li>
+</ul>
+<p>J'ai vécu cela, alors j'ai créé DECK, pour que l'on se remette à réfléchir.</p>
 </div>
 </section>
 
 <section class="concept">
-<h2>Le concept</h2>
-<div>
-<p>DECK ne remplace pas votre langage de programmation. C'est une couche au-dessus : de simples fichiers Markdown, lisibles par les humains comme par les agents IA.</p>
-<dl>
-<div>
-<dt><b>D</b> Design (conception)</dt>
-<dd>Comment cela doit fonctionner : des règles (R1, R2) et des décisions (D1, D2).</dd>
-</div>
-<div>
-<dt><b>E</b> Expectations (attentes)</dt>
-<dd>Ce qui doit en résulter : des énoncés Given / When / Then qu'un test peut vérifier.</dd>
-</div>
-<div>
-<dt><b>C</b> Code</dt>
-<dd>L'implémentation et les tests. Chaque partie indique la règle qu'elle sert.</dd>
-</div>
-<div>
-<dt><b>K</b> Keepers (responsables)</dt>
-<dd>Les personnes qui en répondent. Le responsable et le relecteur sont deux humains différents, jamais une IA.</dd>
-</div>
-</dl>
-<p>Chaque conception passe de <code>draft</code> à <code>review</code>, puis à <code>approved</code>. Le code ne commence qu'après <code>approved</code>.</p>
-</div>
+<h2>Comment ça marche</h2>
+<p class="lead">Quatre parties dans de simples fichiers texte. Un humain peut écrire à l'agent, l'agent à l'humain, et les deux comprennent tout.</p>
+<ul class="cards four">
+<li><b aria-hidden="true">D</b>
+<h3>Conception <span lang="en">Design</span></h3>
+<p>Ce que l'on fait, et selon quelles règles.</p></li>
+<li><b aria-hidden="true">E</b>
+<h3>Attentes <span lang="en">Expectations</span></h3>
+<p>Comment savoir que tout fonctionne bien.</p></li>
+<li><b aria-hidden="true">C</b>
+<h3>Code</h3>
+<p>L'IA l'écrit seulement une fois la conception approuvée.</p></li>
+<li><b aria-hidden="true">K</b>
+<h3>Responsables <span lang="en">Keepers</span></h3>
+<p>Deux personnes : l'une porte la conception, l'autre la relit.</p></li>
+</ul>
+<p class="motto">Aucune ligne de code sans conception. Aucune conception sans un humain qui en répond.</p>
 </section>
 
 <section class="examples">
-<h2>Exemples</h2>
-<div class="pair">
-<div>
-<h3>Un nouveau projet</h3>
-<ul class="tree">
-<li><code>my-shop/</code>
-<ul>
-<li><code>DECK.md</code><span>règles pour les agents IA</span></li>
-<li><code>deck.yaml</code><span>réglages du projet</span></li>
-<li><code>design/</code><span>comment cela doit fonctionner</span>
-<ul>
-<li><code>auth.design.md</code></li>
-<li><code>payments.design.md</code></li>
-</ul></li>
-<li><code>expect/</code><span>ce qui doit en résulter</span>
-<ul>
-<li><code>auth.expect.md</code></li>
-<li><code>payments.expect.md</code></li>
-</ul></li>
-<li><code>src/</code><span>code et tests</span>
-<ul>
-<li><code>auth.ts</code></li>
-<li><code>auth.test.ts</code></li>
-<li><code>payments.ts</code></li>
-<li><code>payments.test.ts</code></li>
-</ul></li>
-</ul></li>
-</ul>
+<h2>Voyez-le sur un exemple</h2>
+<p class="lead">Un café veut une carte : cinq cafés payés, le sixième offert. Suivez cinq étapes, puis « achetez » un café vous-même. C'est une simulation, rien n'est vraiment vendu.</p>
+<div class="demo" id="demo">
+<fieldset class="tabs">
+<legend>Étapes</legend>
+<label><input type="radio" name="step" id="step1" checked> 1. Demande</label>
+<label><input type="radio" name="step" id="step2"> 2. Brouillon</label>
+<label><input type="radio" name="step" id="step3"> 3. Approbation</label>
+<label><input type="radio" name="step" id="step4"> 4. Code</label>
+<label><input type="radio" name="step" id="step5"> 5. Résultat</label>
+</fieldset>
+<div class="step step1">
+<div class="talk">
+<p class="human"><b>Propriétaire du café</b> Fais une carte pour nos clients : un café sur six est offert.</p>
+<p class="agent"><b>Agent IA</b> J'écris d'abord les règles avec des mots simples. Le code viendra quand vous les aurez approuvées.</p>
 </div>
-<div>
-<h3>Un projet existant</h3>
-<p>Votre code reste où il est. DECK s'ajoute à côté, un module à la fois.</p>
-<ul class="tree">
-<li><code>old-shop/</code>
-<ul>
-<li><code>package.json</code><span>déjà présent</span></li>
-<li><code>DECK.md</code><span>ajouté avec DECK</span></li>
-<li><code>deck.yaml</code><span>ajouté avec DECK</span></li>
-<li><code>design/</code><span>ajouté avec DECK</span>
-<ul>
-<li><code>payments.design.md</code></li>
-</ul></li>
-<li><code>expect/</code><span>ajouté avec DECK</span>
-<ul>
-<li><code>payments.expect.md</code></li>
-</ul></li>
-<li><code>src/</code><span>déjà présent</span>
-<ul>
-<li><code>payments.js</code><span>premier module dans DECK</span></li>
-<li><code>payments.test.js</code><span>ajouté avec DECK</span></li>
-<li><code>cart.js</code><span>pas encore de design : à décrire d'abord</span></li>
-<li><code>users.js</code><span>pas encore de design : à décrire d'abord</span></li>
-</ul></li>
-</ul></li>
-</ul>
+<dl class="sheet">
+<dt>Règles</dt>
+<dd>Pas encore écrites</dd>
+<dt>Code</dt>
+<dd>Pas encore</dd>
+</dl>
 </div>
-<div>
-<h3>Un fichier design complet</h3>
-<pre tabindex="0">---
-id: AUTH
-status: approved
-owner: "@oleh"
-reviewed_by: "@maria"
----
-
-# Connexion
-
-## Pourquoi
-Protéger les comptes contre
-les tentatives de deviner le mot de passe.
-
-## Règles
-R1. La connexion exige l'email et
-    le mot de passe corrects.
-R2. Après 5 échecs de suite,
-    la connexion est bloquée 15 minutes.
-
-## Décisions
-D1. On bloque le compte, pas l'IP :
-    un bureau partage une adresse.
-    Décidé par @oleh</pre>
+<div class="step step2">
+<div class="talk">
+<p class="agent"><b>Agent IA</b> Le brouillon est prêt. Une question : le café offert donne-t-il un tampon ?</p>
+<p class="human"><b>Oleh</b> Non. Seulement un café payé.</p>
 </div>
-<div>
-<h3>Comment tout se relie</h3>
-<p>Un seul identifiant relie la règle, l'attente, le code et le test.</p>
-<pre tabindex="0">design/auth.design.md
-  R2. Après 5 échecs de suite,
-      la connexion est bloquée 15 minutes.
+<dl class="sheet">
+<dt>Statut</dt>
+<dd>Brouillon</dd>
+<dt>Règles</dt>
+<dd><b>R1</b> Pour chaque café payé, le client reçoit un tampon.</dd>
+<dd><b>R2</b> Après cinq tampons, le café suivant est offert et la carte est de nouveau vide.</dd>
+<dt>Comment on vérifie</dt>
+<dd><b>E1</b> Un client a cinq tampons et prend un café. Il coûte 0 et la carte est de nouveau vide.</dd>
+<dt>En répond</dt>
+<dd>Personne encore</dd>
+</dl>
+</div>
+<div class="step step3">
+<div class="talk">
+<p class="human"><b>Oleh</b> Ce sont mes règles, et j'en réponds.</p>
+<p class="human"><b>Maria</b> J'ai tout vérifié. Approuvé.</p>
+</div>
+<dl class="sheet">
+<dt>Statut</dt>
+<dd>✓ Approuvé</dd>
+<dt>Règles</dt>
+<dd><b>R1</b> Pour chaque café payé, le client reçoit un tampon.</dd>
+<dd><b>R2</b> Après cinq tampons, le café suivant est offert et la carte est de nouveau vide.</dd>
+<dt>Décision</dt>
+<dd>Le café offert ne donne pas de tampon. C'est Oleh qui l'a décidé.</dd>
+<dt>En répond</dt>
+<dd>Oleh</dd>
+<dt>Vérifie</dt>
+<dd>Maria</dd>
+</dl>
+</div>
+<div class="step step4">
+<div class="talk">
+<p class="agent"><b>Agent IA</b> Les règles sont approuvées, j'écris donc le code. À côté de chaque partie, j'indique la règle suivie.</p>
+</div>
+<pre tabindex="0"><b>// @deck CARD.R1</b>
+<b>// @deck CARD.R2</b>
+function nextCard(stamps) {
+  return stamps === 5 ? 0 : stamps + 1
+}
 
-expect/auth.expect.md
-  E2. Given 5 échecs de suite
-      When  1 minute s'est écoulée
-      Then  la connexion reste bloquée
+<b>// @deck CARD.R2</b>
+function price(stamps) {
+  return stamps === 5 ? 0 : 3
+}
 
-src/auth.ts
-  // @deck AUTH.R2
-
-src/auth.test.ts
-  // @deck AUTH.E2</pre>
+<b>// @deck CARD.E1</b>
+test("le sixième café est offert", () =&gt; {
+  expect(price(5)).toBe(0)
+  expect(nextCard(5)).toBe(0)
+})</pre>
+</div>
+<div class="step step5">
+<div class="talk">
+<p class="agent"><b>Agent IA</b> C'est prêt. Tout marche comme le disent les règles. Essayez.</p>
+<div class="guest">
+<h3>Carte du client</h3>
+<div class="state cup0">
+<p class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+<p>Tampons: 0 sur 5</p>
+<label class="press" for="cup1">Acheter un café</label>
+</div>
+<div class="state cup1">
+<p class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></p>
+<p>Tampons: 1 sur 5</p>
+<label class="press" for="cup2">Acheter un café</label>
+</div>
+<div class="state cup2">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></p>
+<p>Tampons: 2 sur 5</p>
+<label class="press" for="cup3">Acheter un café</label>
+</div>
+<div class="state cup3">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></p>
+<p>Tampons: 3 sur 5</p>
+<label class="press" for="cup4">Acheter un café</label>
+</div>
+<div class="state cup4">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></p>
+<p>Tampons: 4 sur 5</p>
+<label class="press" for="cup5">Acheter un café</label>
+</div>
+<div class="state cup5">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></p>
+<p>Tampons: 5 sur 5</p>
+<label class="press" for="free">Acheter un café</label>
+</div>
+<div class="state free">
+<p class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+<p>Ce café est offert ! La carte est de nouveau vide.</p>
+<label class="press" for="cup1">En acheter un autre</label>
+</div>
+<fieldset class="tabs">
+<legend>Tampons</legend>
+<label><input type="radio" name="cup" id="cup0" checked> 0</label>
+<label><input type="radio" name="cup" id="cup1"> 1</label>
+<label><input type="radio" name="cup" id="cup2"> 2</label>
+<label><input type="radio" name="cup" id="cup3"> 3</label>
+<label><input type="radio" name="cup" id="cup4"> 4</label>
+<label><input type="radio" name="cup" id="cup5"> 5</label>
+<label><input type="radio" name="cup" id="free"> Offert</label>
+</fieldset>
+</div>
+</div>
+<dl class="sheet">
+<dt>Fait</dt>
+<dd>✓ 2 règles sur 2</dd>
+<dt>Vérifié</dt>
+<dd>✓ Le sixième café est bien offert</dd>
+<dt>En répond</dt>
+<dd>Oleh</dd>
+<dt>Vérifie</dt>
+<dd>Maria</dd>
+</dl>
 </div>
 </div>
 </section>
 
-<section class="new">
-<h2 id="new">Démarrer un nouveau projet</h2>
-<div>
+<section class="new" id="new">
+<h2>Démarrez en quelques minutes</h2>
+<div class="start">
+<fieldset class="tabs" aria-label="Démarrez en quelques minutes">
+<label><input type="radio" name="kind" value="new" checked> Nouveau projet</label>
+<label id="existing"><input type="radio" name="kind" value="old"> Projet existant</label>
+</fieldset>
+<p>Cliquez sur le texte pour le sélectionner en entier. Copiez-le et collez-le dans votre agent.</p>
+<div class="kind-new">
+<pre class="prompt" tabindex="0">Démarre ce projet avec DECK.
+
+1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers.
+2. Lis DECK.md et respecte-le.
+3. Demande-moi quelle fonctionnalité décrire en premier.
+4. Rédige un brouillon de son design et de son expect.
+5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
+
+Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
+<details>
+<summary>Je préfère le faire à la main</summary>
 <ol>
 <li>Créez les dossiers <code>design</code>, <code>expect</code> et <code>src</code>, ainsi qu'un fichier <code>deck.yaml</code>.</li>
 <li>Placez <a href="DECK.md" hreflang="en" download>DECK.md</a> (les règles pour les agents IA, en anglais) à la racine du projet. Faites-y référence dans le fichier d'instructions de votre agent, par exemple <code>CLAUDE.md</code> ou <code>AGENTS.md</code>.</li>
@@ -186,13 +282,21 @@ src/auth.test.ts
 <li>Alors seulement, laissez l'agent écrire le code et les tests.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Télécharger le kit de départ (ZIP)</a></p>
-<p>Contient DECK.md, AGENTS.md et CLAUDE.md pour les agents IA, deck.yaml et des modèles design et expect.</p>
+<p>Contient DECK.md, AGENTS.md et CLAUDE.md pour les agents IA, deck.yaml, GitHub Action et des modèles design et expect.</p>
+</details>
 </div>
-</section>
+<div class="kind-old">
+<pre class="prompt" tabindex="0">Ajoute DECK à ce projet. Ne modifie pas le code existant.
 
-<section class="existing">
-<h2 id="existing">Ajouter DECK à un projet existant</h2>
-<div>
+1. Télécharge https://www.decklang.dev/deck-starter.zip et place les fichiers de son dossier deck-starter à la racine du projet. N'écrase pas mes fichiers. Si AGENTS.md ou CLAUDE.md existe déjà, ajoutes-y les lignes sur DECK.
+2. Lis DECK.md et respecte-le. Garde les dossiers que le projet a déjà.
+3. Trouve la partie la plus risquée : paiements, accès ou données personnelles. Demande-moi de confirmer ton choix.
+4. Décris dans un brouillon ce que ce code fait aujourd'hui. Liste à part ce qui ressemble à une erreur.
+5. Arrête-toi et montre-moi le brouillon. N'écris aucun code avant qu'un humain l'approuve.
+
+Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seuls les humains le font.</pre>
+<details>
+<summary>Je préfère le faire à la main</summary>
 <ol>
 <li>Ne réécrivez rien. Ajoutez <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> et <code>expect</code> à côté du code actuel.</li>
 <li>Choisissez la partie la plus risquée : paiements, accès ou données personnelles.</li>
@@ -201,23 +305,30 @@ src/auth.test.ts
 <li>Ajoutez les annotations et les tests. Ensuite, décrivez chaque module dans DECK avant de le modifier.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Télécharger le kit de départ (ZIP)</a></p>
-<p>Contient DECK.md, AGENTS.md et CLAUDE.md pour les agents IA, deck.yaml et des modèles design et expect. Si vous avez déjà AGENTS.md ou CLAUDE.md, complétez-les au lieu de les remplacer.</p>
+<p>Contient DECK.md, AGENTS.md et CLAUDE.md pour les agents IA, deck.yaml, GitHub Action et des modèles design et expect. Si vous avez déjà AGENTS.md ou CLAUDE.md, complétez-les au lieu de les remplacer.</p>
+</details>
+</div>
 </div>
 </section>
 
-<section class="value">
-<h2>Ce que cela apporte</h2>
-<div class="pair">
-<div>
-<h3>À l'entreprise</h3>
-<p>De la sécurité, car les processus sont de nouveau maîtrisés. On voit ce que le système doit faire, qui l'a approuvé et quel test le confirme.</p>
-</div>
-<div>
-<h3>Aux développeurs</h3>
-<p>Plus de travail, et le bon : l'architecture, dont ils devraient s'occuper de toute façon. La routine peut être confiée à l'agent.</p>
-</div>
-</div>
-<p>DECK ne promet pas des logiciels sans bugs. Il vous donne une référence pour vérifier le code et quelqu'un à qui poser la question.</p>
+<section class="value" id="tools">
+<h2>Ce que vous obtenez</h2>
+<ul class="cards">
+<li>
+<h3>De la clarté</h3>
+<p>On voit toujours ce que le système doit faire et qui l'a approuvé.</p></li>
+<li>
+<h3>Du contrôle</h3>
+<p>Un outil vérifie chaque changement : ce qui ne va pas, comment le corriger et où. Vous pouvez bloquer les erreurs avant la version principale.</p></li>
+<li>
+<h3>Un rapport pour la direction</h3>
+<p>Une page : ce qui est fait, ce qui est testé et qui en répond.</p></li>
+</ul>
+<p>DECK ne promet pas des logiciels sans bugs. Il donne de quoi comparer le code, et quelqu'un à qui demander.</p>
+<p class="go">
+<a href="docs-fr.html">Documentation</a>
+<a href="examples/shop/deck-report.html" hreflang="en">Exemple de rapport</a>
+</p>
 </section>
 
 <section class="author">
@@ -233,8 +344,9 @@ src/auth.test.ts
 </main>
 
 <footer>
-<p>Version 0.0.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
+<p>Version 0.0.1. Publié le <time datetime="2026-12-20">20 décembre 2026</time>. <a href="changes-fr.html">Changements et historique</a></p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
+<p><a href="#top">Haut de page</a></p>
 </footer>
 </body>
 </html>

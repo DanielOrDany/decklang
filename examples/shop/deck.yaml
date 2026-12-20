@@ -1,0 +1,6 @@
+# Project settings
+name: my-shop
+deck: 0.0.1
+code: [src]
+test: node --test --test-reporter=junit --test-reporter-destination=junit.xml src/auth.test.mjs
+results: junit.xml

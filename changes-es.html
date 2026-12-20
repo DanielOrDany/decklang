@@ -8,18 +8,43 @@
 <meta name="author" content="Nikulshyn Daniel">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.decklang.dev/changes-es.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/changes.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/changes-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/changes-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/changes-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/changes-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/changes.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="DECK: cambios e historia">
+<meta property="og:description" content="Todas las versiones de DECK: qué se añadió, qué cambió y por qué. La más reciente está arriba.">
+<meta property="og:url" content="https://www.decklang.dev/changes-es.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Ir al contenido</a>
 <header>
 <nav aria-label="Menú">
 <a class="logo" href="es.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
-<b class="log-link">Historia</b>
-<a href="changes.html" lang="en">English</a>
-<b>Español</b>
-<a href="changes-fr.html" lang="fr">Français</a>
-<a href="changes-de.html" lang="de">Deutsch</a>
-<a href="changes-uk.html" lang="uk">Українська</a>
+<a href="docs-es.html">Docs</a>
+<b aria-current="page" class="log-link">Historia</b>
+<details class="lang">
+<summary><span class="hide">Idioma: </span>Español</summary>
+<ul>
+<li><a href="changes.html" lang="en" hreflang="en">English</a></li>
+<li><a href="changes-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="changes-de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="changes-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
 </nav>
 <div class="hero small">
 <div>
@@ -30,27 +55,46 @@
 </div>
 </header>
 
-<main>
+<main id="main">
 <section class="log">
 <h2>Versiones</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.0.1">
+<div>
+<h3>0.0.1</h3>
+<p><time datetime="2026-12-20T21:42+02:00">20 de diciembre de 2026<br>21:42, hora de Kiev</time></p>
+</div>
+<div>
+<h4>Tus propias carpetas y comprobación automática</h4>
+<ul>
+<li>Nueva regla: los archivos design y expect pueden estar en cualquier carpeta, incluso junto al código de su módulo.</li>
+<li>Nueva regla: el <code>id</code> une estos archivos, por eso es único en todo el proyecto.</li>
+<li>Nuevos ajustes en <code>deck.yaml</code>: <code>code</code>, <code>ignore</code>, <code>test</code>, <code>results</code>.</li>
+<li><a href="docs-es.html#check">deck check</a> encuentra por sí solo las infracciones de las reglas.</li>
+<li><a href="docs-es.html#action">GitHub Action</a> comprueba cada pull request y puede bloquear el merge.</li>
+<li><a href="docs-es.html#proof">Tres pruebas</a>: quién aprobó, si pasan los tests, si el código cumple la regla.</li>
+<li><a href="docs-es.html#report">deck report</a> muestra qué está hecho, qué está probado y quién responde.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.0.0">
 <div>
 <h3>0.0.0</h3>
-<p><time datetime="2026-12-20">20 de diciembre de 2026</time></p>
+<p><time datetime="2026-12-20T15:05+02:00">20 de diciembre de 2026<br>15:05, hora de Kiev</time></p>
 </div>
 <div>
 <h4>Primera versión</h4>
 <ul>
-<li>El concepto DECK: Design, Expectations, Code, Keepers.</li>
-<li><a href="DECK.md" hreflang="en" download>DECK.md</a>: las reglas para agentes de IA, en inglés.</li>
-<li>Un <a href="deck-starter.zip" download>kit inicial</a> con plantillas de design y expect.</li>
-<li>Pasos para un proyecto nuevo y para uno existente.</li>
-<li>Ejemplos de cómo se ve un proyecto con DECK.</li>
-<li>Un sitio web en cinco idiomas.</li>
-<li>Una invitación abierta a enviar ideas por LinkedIn.</li>
-<li>Instrucciones para agentes de IA: <a href="llms.txt" hreflang="en">llms.txt</a>, AGENTS.md y CLAUDE.md.</li>
+<li>Cuatro partes: Design, Expectations, Code, Keepers.</li>
+<li>El camino de un diseño: <code>draft</code>, <code>review</code>, <code>approved</code>. El código empieza solo después de <code>approved</code>.</li>
+<li><code>owner</code> y <code>reviewed_by</code> son dos personas distintas, y nunca una IA.</li>
+<li>Números para reglas (R), decisiones (D) y expectativas (E). Nunca se reutilizan.</li>
+<li>Expectativas en formato Given / When / Then. Cada una tiene al menos un test.</li>
+<li>La anotación <code>@deck</code> une el código y los tests con las reglas y expectativas.</li>
+<li>Las reglas para agentes de IA: <a href="DECK.md" hreflang="en" download>DECK.md</a>, en inglés.</li>
+<li>Un <a href="deck-starter.zip" download>kit inicial</a> con plantillas.</li>
 <li>La <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</li>
 </ul>
 </div>
@@ -69,8 +113,9 @@
 </main>
 
 <footer>
-<p>Versión 0.0.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>Versión 0.0.1. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
+<p><a href="#top">Volver arriba</a></p>
 </footer>
 </body>
 </html>

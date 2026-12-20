@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK: документація</title>
+<meta name="description" content="Документація DECK: файли, deck check, GitHub Action і deck report.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.decklang.dev/docs-uk.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/docs.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/docs-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/docs-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/docs-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/docs-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/docs.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="DECK: документація">
+<meta property="og:description" content="Документація DECK: файли, deck check, GitHub Action і deck report.">
+<meta property="og:url" content="https://www.decklang.dev/docs-uk.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header>
+<nav aria-label="Меню">
+<a class="logo" href="uk.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<b aria-current="page">Документація</b>
+<a class="log-link" href="changes-uk.html">Історія</a>
+<details class="lang">
+<summary><span class="hide">Мова: </span>Українська</summary>
+<ul>
+<li><a href="docs.html" lang="en" hreflang="en">English</a></li>
+<li><a href="docs-es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="docs-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="docs-de.html" lang="de" hreflang="de">Deutsch</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
+</nav>
+<div class="hero small">
+<div>
+<h1>Документація</h1>
+<p>Як додати DECK у проєкт, перевірити код і показати результат.</p>
+<ul class="toc" aria-label="Зміст">
+<li><a href="#start">Швидкий старт</a></li>
+<li><a href="#files">Файли</a></li>
+<li><a href="#check">deck check</a></li>
+<li><a href="#proof">Три докази</a></li>
+<li><a href="#action">GitHub Action</a></li>
+<li><a href="#report">deck report</a></li>
+</ul>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main id="main">
+<section class="doc" id="start">
+<h2>Швидкий старт</h2>
+<div>
+<ol>
+<li>Поклади <a href="deck-starter.zip" download>стартовий набір</a> у корінь проєкту.</li>
+<li>Опиши одну функцію в <code>design</code> та <code>expect</code>. Чернетку може написати агент.</li>
+<li>Підписують двоє: одна людина вписує себе в <code>owner</code>, інша — в <code>reviewed_by</code>. Тоді статус стає <code>approved</code>.</li>
+<li>Агент пише код і тести з анотаціями <code>@deck</code>. Запусти перевірку:</li>
+</ol>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.0.1 check</pre>
+<p>Потрібні Node.js 20 або новіший і git. Встановлювати нічого не треба. Немає Node.js? Візьми <a href="https://github.com/DanielOrDany/decklang/releases">готову програму</a> для Windows, macOS або Linux. Далі інструмент називається <code>deck</code>.</p>
+</div>
+</section>
+
+<section class="doc" id="files">
+<h2>Файли</h2>
+<div>
+<p><b>Design</b> описує, як має працювати. Ключі англійською, бо їх читає інструмент. Текст може бути будь-якою мовою.</p>
+<pre tabindex="0">design/auth.design.md
+
+---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Login
+
+## Rules
+- **R1.** Login works only with the
+  correct email and password.</pre>
+<p><b>Expect</b> описує, що має вийти. Кожне очікування називає правило, яке воно перевіряє.</p>
+<pre tabindex="0">expect/auth.expect.md
+
+---
+design: AUTH
+---
+
+## E1 -&gt; AUTH.R1
+- **Given** an account
+- **When** someone enters a wrong password
+- **Then** login is refused</pre>
+<p><b>Анотації</b> пов'язують код і тести з design. Анотація — це коментар в окремому рядку.</p>
+<pre tabindex="0">src/auth.ts
+// @deck AUTH.R1
+
+src/auth.test.ts
+// @deck AUTH.E1</pre>
+<p><b>deck.yaml</b> необов'язковий: де лежить код, що пропустити, як запускати тести.</p>
+<pre tabindex="0">deck.yaml
+
+name: my-shop
+code: [src]
+ignore: [src/generated]
+test: npm test
+results: junit.xml</pre>
+<h3 id="folders">Підійде будь-яка папка</h3>
+<p>Інструмент шукає <code>*.design.md</code> та <code>*.expect.md</code> у всьому проєкті й пов'язує їх за <code>id</code>. Тримай їх там, де зручно:</p>
+<p><b>Малий проєкт: усе в одному місці</b></p>
+<pre tabindex="0">my-shop/
+  design/auth.design.md
+  expect/auth.expect.md
+  src/auth.ts</pre>
+<p><b>Великий проєкт: поруч із кодом кожного модуля</b></p>
+<pre tabindex="0">my-shop/
+  apps/web/auth/
+    auth.design.md
+    auth.expect.md
+    auth.ts
+  packages/payments/
+    payments.design.md
+    payments.expect.md
+    payments.ts</pre>
+<details id="examples">
+<summary>Приклади проєктів</summary>
+<div>
+<h3>Новий проєкт</h3>
+<ul class="tree">
+<li><code>my-shop/</code>
+<ul>
+<li><code>DECK.md</code> <span># правила для AI-агентів</span></li>
+<li><code>deck.yaml</code> <span># налаштування проєкту</span></li>
+<li><code>design/</code> <span># як має працювати</span>
+<ul>
+<li><code>auth.design.md</code></li>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code> <span># що має вийти</span>
+<ul>
+<li><code>auth.expect.md</code></li>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code> <span># код і тести</span>
+<ul>
+<li><code>auth.ts</code></li>
+<li><code>auth.test.ts</code></li>
+<li><code>payments.ts</code></li>
+<li><code>payments.test.ts</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Існуючий проєкт</h3>
+<p>Твій код лишається на місці. DECK додається поруч, модуль за модулем.</p>
+<ul class="tree">
+<li><code>old-shop/</code>
+<ul>
+<li><code>package.json</code> <span># було раніше</span></li>
+<li><code>DECK.md</code> <span># додано з DECK</span></li>
+<li><code>deck.yaml</code> <span># додано з DECK</span></li>
+<li><code>design/</code> <span># додано з DECK</span>
+<ul>
+<li><code>payments.design.md</code></li>
+</ul></li>
+<li><code>expect/</code> <span># додано з DECK</span>
+<ul>
+<li><code>payments.expect.md</code></li>
+</ul></li>
+<li><code>src/</code> <span># було раніше</span>
+<ul>
+<li><code>payments.js</code> <span># перший модуль у DECK</span></li>
+<li><code>payments.test.js</code> <span># додано з DECK</span></li>
+<li><code>cart.js</code> <span># ще без design: спочатку опиши</span></li>
+<li><code>users.js</code> <span># ще без design: спочатку опиши</span></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<div>
+<h3>Повний файл design</h3>
+<p>Ключі та статуси написано англійською навмисно: їх читає інструмент. Решту тексту пиши своєю мовою.</p>
+<pre tabindex="0">---
+id: AUTH
+status: approved
+owner: "@oleh"
+reviewed_by: "@maria"
+---
+
+# Вхід
+
+## Навіщо
+Захистити акаунти від підбору пароля.
+
+## Правила
+R1. Увійти можна лише з правильними
+    email і паролем.
+R2. Після 5 невдалих спроб поспіль
+    вхід блокується на 15 хвилин.
+
+## Рішення
+D1. Блокуємо акаунт, а не IP:
+    в офісі одна адреса на всіх.
+    Рішення ухвалено: @oleh</pre>
+</div>
+<div>
+<h3>Як усе пов'язано</h3>
+<p>Один ідентифікатор пов'язує правило, очікування, код і тест.</p>
+<pre tabindex="0">design/auth.design.md
+  R2. Після 5 невдалих спроб поспіль
+      вхід блокується на 15 хвилин.
+
+expect/auth.expect.md
+  E2. Given 5 невдалих спроб поспіль
+      When  минула 1 хвилина
+      Then  вхід усе ще заблоковано
+
+src/auth.ts
+  // @deck AUTH.R2
+
+src/auth.test.ts
+  // @deck AUTH.E2</pre>
+</div>
+</details>
+</div>
+</section>
+
+<section class="doc" id="check">
+<h2>deck check</h2>
+<div>
+<p>Показує, що не так, як виправити і де саме.</p>
+<pre tabindex="0">$ deck check
+
+✗ AUTH.E2 has no test
+  Fix: add a test: // @deck AUTH.E2
+  expect/auth.expect.md:12
+
+✗ 1 error</pre>
+<ul>
+<li><code>--base origin/main</code>: новий і змінений код має назвати своє правило</li>
+<li><code>--strict</code>: попередження стають помилками</li>
+</ul>
+<p>Код виходу: 0 — добре, 1 — є проблеми, 2 — не вдалося перевірити.</p>
+</div>
+</section>
+
+<section class="doc" id="proof">
+<h2>Три докази</h2>
+<div>
+<h3>Хто схвалив?</h3>
+<p><code>--github</code> питає GitHub. Людина з <code>reviewed_by</code> мала апрувнути саме цей текст. Новий текст потребує нового апруву. Боти не рахуються.</p>
+<h3>Чи проходять тести?</h3>
+<p><code>--run</code> запускає твої тести й показує результат кожного очікування. Пропущений тест — це помилка. Додай команду в <code>deck.yaml</code>:</p>
+<pre tabindex="0">test: npm test
+results: junit.xml</pre>
+<h3>Чи код виконує правило?</h3>
+<p><code>--review</code> просить Claude порівняти правило, код і тест. Він називає рядок, який порушує правило. Код надсилається в Claude API, тому потрібен <code>ANTHROPIC_API_KEY</code>.</p>
+<p><b>AI може помилятися. Останнє слово за людиною.</b></p>
+</div>
+</section>
+
+<section class="doc" id="action">
+<h2>GitHub Action</h2>
+<div>
+<p>Перевіряє кожен pull request: апруви, тести і, якщо додати ключ, AI-рев'ю. Збережи як <code>.github/workflows/deck.yml</code> або візьми зі стартового набору. Там є й файл, який повторює перевірку після кожного рев'ю.</p>
+<pre tabindex="0">name: deck
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  deck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Install what your tests need here
+      - uses: DanielOrDany/decklang@v0.0.1
+        id: deck
+        with:
+          # Optional: AI review
+          anthropic-key: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
+        with:
+          name: deck-report
+          path: ${{ steps.deck.outputs.report }}</pre>
+<h3>Як заблокувати мердж</h3>
+<ol>
+<li>У репозиторії відкрий Settings, Rules, Rulesets і створи правило для головної гілки.</li>
+<li>Увімкни «Require status checks to pass» і додай <code>deck</code>.</li>
+<li>Увімкни «Require review from Code Owners» і признач людей власниками <code>design/</code> та <code>expect/</code> у файлі CODEOWNERS.</li>
+</ol>
+</div>
+</section>
+
+<section class="doc" id="report">
+<h2>deck report</h2>
+<div>
+<p>Одна HTML-сторінка для зустрічі чи листа: спершу проблеми, далі кожне правило з власником, кодом і тестами. Додай <code>--github --run --review</code>, щоб показати докази.</p>
+<pre tabindex="0">deck report --github --run</pre>
+<p><b>Stale</b> (застаріло): правило змінили пізніше за його код.</p>
+<p class="go"><a href="examples/shop/deck-report.html" hreflang="en">Відкрити приклад звіту</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Версія 0.0.1. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
+<p><a href="#top">На початок</a></p>
+</footer>
+</body>
+</html>

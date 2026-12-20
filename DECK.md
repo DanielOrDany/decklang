@@ -25,6 +25,7 @@ deck.yaml # project config
 
 - `design/` and `expect/` hold only Markdown with frontmatter. Do not put code there.
 - One feature = one pair of files with the same `<name>`.
+- The folders may be different. `*.design.md` and `*.expect.md` can live next to the code of their module. The `id` connects them, so it is unique in the whole project. Follow the structure the project already has.
 
 ---
 
@@ -92,6 +93,8 @@ If the project has the CLI, run:
 ```
 deck check
 ```
+
+The CLI needs no installation: `npx github:DanielOrDany/decklang#v0.0.1 check`.
 
 The task is not finished while `deck check` returns errors.
 

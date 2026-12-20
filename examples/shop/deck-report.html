@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DECK report: my-shop</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #CAF0F8; color: #03045E; font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: break-word; }
+header, main { max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem; }
+main { padding-top: 0; }
+h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; }
+h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+h2 small { color: #0077B6; }
+header p { margin: .5rem 0 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.cards div { padding: 1rem 1.25rem; border-radius: 1rem; background: #03045E; color: #FFFFFF; }
+.cards b { display: block; font-size: 2.2rem; line-height: 1.2; }
+section { margin-bottom: 1.25rem; padding: 1.5rem; border-radius: 1rem; background: #FFFFFF; }
+.who { margin: 0 0 1rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 46rem; border-collapse: collapse; }
+th, td { padding: .7rem .75rem .7rem 0; border-top: 1px solid #90E0EF; text-align: left; vertical-align: top; }
+th { border: 0; font-size: .9rem; }
+td:first-child { width: 42%; }
+td p { margin: 0 0 .35rem; }
+code { font: .88em ui-monospace, Menlo, Consolas, monospace; }
+a { color: #023E8A; }
+.tag { display: inline-block; padding: .1rem .65rem; border: 2px solid #03045E; border-radius: 1rem; font-size: .88rem; font-weight: 600; }
+.good { background: #ADE8F4; }
+.wait { background: #FFFFFF; border-style: dashed; }
+.old { background: #48CAE4; }
+.bad { background: #03045E; color: #FFFFFF; }
+.none { color: #0077B6; }
+li { margin-bottom: .4rem; }
+.problems { margin: 0; padding: 0; list-style: none; }
+.problems li { padding: .8rem 0; border-top: 1px solid #90E0EF; }
+.ai { margin: .35rem 0 0; color: #023E8A; }
+@media (max-width: 46rem) {
+  table { min-width: 0; }
+  thead { display: none; }
+  tr, td, td:first-child { display: block; width: auto; }
+  tr { padding: .75rem 0; border-top: 1px solid #90E0EF; }
+  td { padding: .25rem 0; border: 0; }
+  td[data-l]::before { content: attr(data-l) ": "; font-size: .9rem; font-weight: 600; }
+}
+@media print { body { background: #FFFFFF; } section { padding: 0; } .tag, .cards div { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header>
+<h1>DECK report: my-shop</h1>
+<p>2026-12-20, commit 1b59298 with local changes. <b>No errors.</b></p>
+</header>
+<main>
+<div class="cards">
+<div class=""><b>4</b>rules</div>
+<div class=""><b>50%</b>in code (2 of 4)</div>
+<div class=""><b>50%</b>tests pass (2 of 4)</div>
+<div class=""><b>0</b>stale</div>
+<div class=""><b>0</b>files without a rule</div>
+</div>
+<section>
+<h2>Problems</h2>
+<ul class="problems">
+<li><span class="tag wait">Warning</span> <b>AUTH.R3 has no code yet</b><br>Fix: write the code, or leave it for later<br><code>design/auth.design.md:16</code></li>
+<li><span class="tag wait">Warning</span> <b>AUTH.E3 has no test yet</b><br>Fix: add a test: // @deck AUTH.E3<br><code>expect/auth.expect.md:17</code></li>
+</ul>
+</section>
+<section>
+<h2>Login <small>AUTH</small></h2>
+<p class="who"><span class="tag good">approved</span> Owner: <b>@oleh</b>. Reviewed by: <b>@maria</b>. <code>design/auth.design.md</code></p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Rule</th><th>State</th><th>Code</th><th>Expectations and tests</th></tr></thead>
+<tbody>
+<tr><td><b>R1</b> Login works only with the correct email and password.</td><td data-l="State"><span class="tag good">Tests pass</span></td><td data-l="Code"><code>src/auth.mjs:9</code></td><td data-l="Expectations and tests"><p><b>E1</b> <code>src/auth.test.mjs:7</code> <b>passed</b></p></td></tr>
+<tr><td><b>R2</b> After 5 failed logins in a row, login is locked for 15 minutes.</td><td data-l="State"><span class="tag good">Tests pass</span></td><td data-l="Code"><code>src/auth.mjs:4</code></td><td data-l="Expectations and tests"><p><b>E2</b> <code>src/auth.test.mjs:13</code> <b>passed</b></p></td></tr>
+<tr><td><b>R3</b> The owner of the account gets an email when login is locked.</td><td data-l="State"><span class="tag wait">Not implemented</span></td><td data-l="Code"><span class="none">none</span></td><td data-l="Expectations and tests"><p><b>E3</b> <span class="none">none</span></p></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Payments <small>PAYMENTS</small></h2>
+<p class="who"><span class="tag wait">review</span> Owner: <b>@oleh</b>. Reviewed by: <b>nobody</b>. <code>design/payments.design.md</code></p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Rule</th><th>State</th><th>Code</th><th>Expectations and tests</th></tr></thead>
+<tbody>
+<tr><td><b>R1</b> One order can be paid only once.</td><td data-l="State"><span class="tag wait">Waiting for approval</span></td><td data-l="Code"><span class="none">none</span></td><td data-l="Expectations and tests"><p><b>E1</b> <span class="none">none</span></p></td></tr>
+</tbody></table></div>
+</section>
+<p>Stale: the rule changed after its code. The approvals were not checked on GitHub.</p>
+</main>
+</body>
+</html>

@@ -11,13 +11,19 @@ Read these before you change anything:
 ## What to keep in mind
 
 - Plain HTML and one `style.css`. No JavaScript, no build step, no external servers.
-- Five languages: `index.html` (English), `es.html`, `fr.html`, `de.html`, `uk.html`. Each has a changes page: `changes.html`, `changes-es.html` and so on. Change the text in all five.
-- The version and the date must be the same everywhere. A new version is a new `<article>` at the top of every changes page.
+- Five languages: `index.html` (English), `es.html`, `fr.html`, `de.html`, `uk.html`. Each has a changes page: `changes.html`, `changes-es.html` and so on. Change the text in all five. The documentation is `docs.html`, `docs-es.html` and so on.
+- The version and the date must be the same everywhere. A new version is a new `<article>` with the date and the Kyiv time at the top of every changes page. List only changes to the language and its tools there, never changes to the website. It also goes into `package.json`, `VERSION` in `cli/core.mjs`, `deck.yaml`, the starter kit and every `v0.0.1` in the docs, with a git tag of the same name.
 - A new page also goes into `sitemap.xml`, with `https://www.decklang.dev` addresses, and gets a canonical link.
 - `DECK.md` is the English original for agents. If it changes, update `DECK.uk.md`, `llms.txt` and the copy inside `deck-starter.zip`.
 - `DECK.md` and `DECK.uk.md` start with a UTF-8 byte order mark. Keep it: without it Safari shows broken letters.
 - Use only the colours listed in `SITE.R7`.
 - `main` is the live site. Do not push without the human's permission.
+
+## The tools
+
+- `cli/` holds `deck check`, `deck report` and the GitHub Action. Their rules are in `design/cli.design.md` and `expect/cli.expect.md`. No dependencies.
+- Run `npm test` after every change there.
+- `examples/shop/` is a working example. After a change in it or in the report, run `node cli/deck.mjs report examples/shop --out examples/shop/deck-report.html`. The sample report is not in `sitemap.xml`.
 
 ## Before you finish
 

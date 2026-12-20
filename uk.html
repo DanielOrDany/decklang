@@ -8,190 +8,295 @@
 <meta name="author" content="Nikulshyn Daniel">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.decklang.dev/uk.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="DECK: мова проєктування для розробки з AI">
+<meta property="og:description" content="DECK — безкоштовна мова проєктування: спочатку задум, потім відповідальна людина, і лише тоді код.">
+<meta property="og:url" content="https://www.decklang.dev/uk.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Перейти до вмісту</a>
 <header>
 <nav aria-label="Меню">
 <a class="logo" href="uk.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a href="docs-uk.html">Документація</a>
 <a class="log-link" href="changes-uk.html">Історія</a>
-<a href="index.html" lang="en">English</a>
-<a href="es.html" lang="es">Español</a>
-<a href="fr.html" lang="fr">Français</a>
-<a href="de.html" lang="de">Deutsch</a>
-<b>Українська</b>
+<details class="lang">
+<summary><span class="hide">Мова: </span>Українська</summary>
+<ul>
+<li><a href="index.html" lang="en" hreflang="en">English</a></li>
+<li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
 </nav>
 <div class="hero">
 <div>
-<h1>Жоден рядок коду не з'являється без задуму. Жоден задум&nbsp;— без людини, яка за нього відповідає.</h1>
-<p>DECK — безкоштовна мова проєктування, спільна для людей та AI-агентів. Вона працює в обидва боки: людина може писати агентові, а агент — людині. Написане зрозуміле обом. Людина схвалює задум і відповідає за нього, і лише тоді він стає кодом.</p>
+<h1>Спершу задум. Потім код.</h1>
+<p class="lead">DECK допомагає працювати з AI без хаосу. Ти простими словами описуєш, що має вийти. Людина це схвалює. Лише тоді AI пише код.</p>
 <p class="go">
-<a href="#new">Почати новий проєкт</a>
-<a href="#existing">Додати DECK в існуючий</a>
-<a href="deck-starter.zip" download>Завантажити</a>
+<a href="#new">Почати</a>
+<a href="#demo">Подивитися приклад</a>
 </p>
+<p class="note">Безкоштовно, з відкритим кодом.</p>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
 </div>
 </header>
 
-<main>
+<main id="main">
 <section class="problem">
-<h2>Проблема</h2>
-<div>
-<p>Проблема, з якою я стикнувся і яку хочу вирішити глобально, — це вайб-кодинг без розуміння та відповідальності.</p>
-<p>Останнім часом я помічаю, що люди навіть не знають, що роблять. Код з'являється швидше, ніж його можна прочитати, і перевірити все вже фізично неможливо. Коли щось ламається, ніхто не може пояснити, чому зроблено саме так.</p>
-<p>Тому я пропоную альтернативу. Безкоштовно, щоб усі просто знову почали думати.</p>
+<div class="agents">
+<h2>Працює з кожним AI-агентом</h2>
+<div class="belt" tabindex="0" role="group" aria-label="Працює з кожним AI-агентом">
+<ul><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li>Windsurf</li><li>Devin</li><li>Cline</li><li>Aider</li><li>Amp</li><li>Junie</li><li>Kiro</li><li>Roo Code</li><li>OpenCode</li><li>Goose</li><li>Jules</li><li>Zed</li><li>Warp</li><li>Replit Agent</li><li>Qwen Code</li></ul>
+<ul aria-hidden="true"><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li>Windsurf</li><li>Devin</li><li>Cline</li><li>Aider</li><li>Amp</li><li>Junie</li><li>Kiro</li><li>Roo Code</li><li>OpenCode</li><li>Goose</li><li>Jules</li><li>Zed</li><li>Warp</li><li>Replit Agent</li><li>Qwen Code</li></ul>
+</div>
+<p>DECK — це звичайний текст. Його зрозуміє будь-який агент, що вміє прочитати файл.</p>
+</div>
+<div class="say">
+<h2>AI пише код швидше, ніж люди встигають його читати</h2>
+<p>Тому його часто ніхто не перевіряє: натиснули «Схвалити» й пішли далі. Так система стає чорною скринькою.</p>
+<ul class="cards two">
+<li class="box">
+<p>Без DECK</p>
+<h3>Чорна скринька</h3>
+<p>Усе наче працює, але ніхто не знає, що всередині й чому саме так. Коли щось ламається, запитати нема в кого.</p></li>
+<li>
+<p>З DECK</p>
+<h3>Система, яку ти знаєш</h3>
+<p>Спершу ти читаєш коротку сторінку правил, а не тисячі рядків коду. Тому пам'ятаєш, з чого складається система, і можеш за неї відповідати.</p></li>
+</ul>
+<p>Я сам із цим стикнувся, тому створив DECK: щоб люди знову почали думати.</p>
 </div>
 </section>
 
 <section class="concept">
-<h2>Концепт</h2>
-<div>
-<p>DECK не замінює твою мову програмування. Це шар над нею: звичайні файли Markdown, які читають і люди, і AI-агенти.</p>
-<dl>
-<div>
-<dt><b>D</b> Design (задум)</dt>
-<dd>Як має працювати: правила (R1, R2) і рішення (D1, D2).</dd>
-</div>
-<div>
-<dt><b>E</b> Expectations (очікування)</dt>
-<dd>Що має вийти: твердження Given / When / Then, які можна перевірити тестом.</dd>
-</div>
-<div>
-<dt><b>C</b> Code (код)</dt>
-<dd>Реалізація й тести. Кожен фрагмент називає правило, якому служить.</dd>
-</div>
-<div>
-<dt><b>K</b> Keepers (відповідальні)</dt>
-<dd>Люди, які відповідають. Власник і рецензент — дві різні людини, і ніколи не AI.</dd>
-</div>
-</dl>
-<p>Кожен задум проходить шлях від <code>draft</code> через <code>review</code> до <code>approved</code>. Код починається лише після <code>approved</code>.</p>
-</div>
+<h2>Як це працює</h2>
+<p class="lead">Чотири частини у звичайних текстових файлах. Людина може писати агентові, а агент людині, і обоє все розуміють.</p>
+<ul class="cards four">
+<li><b aria-hidden="true">D</b>
+<h3>Задум <span lang="en">Design</span></h3>
+<p>Що робимо і за якими правилами.</p></li>
+<li><b aria-hidden="true">E</b>
+<h3>Очікування <span lang="en">Expectations</span></h3>
+<p>Як зрозуміти, що все працює правильно.</p></li>
+<li><b aria-hidden="true">C</b>
+<h3>Код <span lang="en">Code</span></h3>
+<p>AI пише його лише після схвалення задуму.</p></li>
+<li><b aria-hidden="true">K</b>
+<h3>Відповідальні <span lang="en">Keepers</span></h3>
+<p>Двоє людей: одна веде задум, друга його перевіряє.</p></li>
+</ul>
+<p class="motto">Жоден рядок коду не з'являється без задуму. Жоден задум — без людини, яка за нього відповідає.</p>
 </section>
 
 <section class="examples">
-<h2>Приклади</h2>
-<div class="pair">
-<div>
-<h3>Новий проєкт</h3>
-<ul class="tree">
-<li><code>my-shop/</code>
-<ul>
-<li><code>DECK.md</code><span>правила для AI-агентів</span></li>
-<li><code>deck.yaml</code><span>налаштування проєкту</span></li>
-<li><code>design/</code><span>як має працювати</span>
-<ul>
-<li><code>auth.design.md</code></li>
-<li><code>payments.design.md</code></li>
-</ul></li>
-<li><code>expect/</code><span>що має вийти</span>
-<ul>
-<li><code>auth.expect.md</code></li>
-<li><code>payments.expect.md</code></li>
-</ul></li>
-<li><code>src/</code><span>код і тести</span>
-<ul>
-<li><code>auth.ts</code></li>
-<li><code>auth.test.ts</code></li>
-<li><code>payments.ts</code></li>
-<li><code>payments.test.ts</code></li>
-</ul></li>
-</ul></li>
-</ul>
+<h2>Подивися на прикладі</h2>
+<p class="lead">Кав'ярня хоче картку: п'ять кав оплачуєш, шоста безкоштовна. Пройди п'ять кроків і «купи» каву сам. Це симуляція, справжніх покупок немає.</p>
+<div class="demo" id="demo">
+<fieldset class="tabs">
+<legend>Кроки</legend>
+<label><input type="radio" name="step" id="step1" checked> 1. Запит</label>
+<label><input type="radio" name="step" id="step2"> 2. Чернетка</label>
+<label><input type="radio" name="step" id="step3"> 3. Схвалення</label>
+<label><input type="radio" name="step" id="step4"> 4. Код</label>
+<label><input type="radio" name="step" id="step5"> 5. Результат</label>
+</fieldset>
+<div class="step step1">
+<div class="talk">
+<p class="human"><b>Власник кав'ярні</b> Зроби картку для гостей: кожна шоста кава безкоштовна.</p>
+<p class="agent"><b>AI-агент</b> Спершу запишу правила простими словами. Код напишу, коли ви їх схвалите.</p>
 </div>
-<div>
-<h3>Існуючий проєкт</h3>
-<p>Твій код лишається на місці. DECK додається поруч, модуль за модулем.</p>
-<ul class="tree">
-<li><code>old-shop/</code>
-<ul>
-<li><code>package.json</code><span>було раніше</span></li>
-<li><code>DECK.md</code><span>додано з DECK</span></li>
-<li><code>deck.yaml</code><span>додано з DECK</span></li>
-<li><code>design/</code><span>додано з DECK</span>
-<ul>
-<li><code>payments.design.md</code></li>
-</ul></li>
-<li><code>expect/</code><span>додано з DECK</span>
-<ul>
-<li><code>payments.expect.md</code></li>
-</ul></li>
-<li><code>src/</code><span>було раніше</span>
-<ul>
-<li><code>payments.js</code><span>перший модуль у DECK</span></li>
-<li><code>payments.test.js</code><span>додано з DECK</span></li>
-<li><code>cart.js</code><span>ще без design: спочатку опиши</span></li>
-<li><code>users.js</code><span>ще без design: спочатку опиши</span></li>
-</ul></li>
-</ul></li>
-</ul>
+<dl class="sheet">
+<dt>Правила</dt>
+<dd>Ще не записані</dd>
+<dt>Код</dt>
+<dd>Ще немає</dd>
+</dl>
 </div>
-<div>
-<h3>Повний файл design</h3>
-<pre tabindex="0">---
-id: AUTH
-status: approved
-owner: "@oleh"
-reviewed_by: "@maria"
----
-
-# Вхід
-
-## Навіщо
-Захистити акаунти від підбору пароля.
-
-## Правила
-R1. Увійти можна лише з правильними
-    email і паролем.
-R2. Після 5 невдалих спроб поспіль
-    вхід блокується на 15 хвилин.
-
-## Рішення
-D1. Блокуємо акаунт, а не IP:
-    в офісі одна адреса на всіх.
-    Рішення ухвалено: @oleh</pre>
+<div class="step step2">
+<div class="talk">
+<p class="agent"><b>AI-агент</b> Чернетка готова. Є питання: чи дає безкоштовна кава штамп?</p>
+<p class="human"><b>Олег</b> Ні. Штамп лише за оплачену.</p>
 </div>
-<div>
-<h3>Як усе пов'язано</h3>
-<p>Один ідентифікатор пов'язує правило, очікування, код і тест.</p>
-<pre tabindex="0">design/auth.design.md
-  R2. Після 5 невдалих спроб поспіль
-      вхід блокується на 15 хвилин.
+<dl class="sheet">
+<dt>Статус</dt>
+<dd>Чернетка</dd>
+<dt>Правила</dt>
+<dd><b>R1</b> За кожну оплачену каву гість отримує один штамп.</dd>
+<dd><b>R2</b> Після п'яти штампів наступна кава безкоштовна, а картка знову порожня.</dd>
+<dt>Як перевіримо</dt>
+<dd><b>E1</b> Гість має п'ять штампів і бере каву. Вона коштує 0, а картка знову порожня.</dd>
+<dt>Відповідає</dt>
+<dd>Ще ніхто</dd>
+</dl>
+</div>
+<div class="step step3">
+<div class="talk">
+<p class="human"><b>Олег</b> Це мої правила, я за них відповідаю.</p>
+<p class="human"><b>Марія</b> Я все перевірила. Схвалюю.</p>
+</div>
+<dl class="sheet">
+<dt>Статус</dt>
+<dd>✓ Схвалено</dd>
+<dt>Правила</dt>
+<dd><b>R1</b> За кожну оплачену каву гість отримує один штамп.</dd>
+<dd><b>R2</b> Після п'яти штампів наступна кава безкоштовна, а картка знову порожня.</dd>
+<dt>Рішення</dt>
+<dd>Безкоштовна кава штампа не дає. Так вирішив Олег.</dd>
+<dt>Відповідає</dt>
+<dd>Олег</dd>
+<dt>Перевіряє</dt>
+<dd>Марія</dd>
+</dl>
+</div>
+<div class="step step4">
+<div class="talk">
+<p class="agent"><b>AI-агент</b> Правила схвалено, тепер пишу код. Біля кожної частини вказую, яке правило вона виконує.</p>
+</div>
+<pre tabindex="0"><b>// @deck CARD.R1</b>
+<b>// @deck CARD.R2</b>
+function nextCard(stamps) {
+  return stamps === 5 ? 0 : stamps + 1
+}
 
-expect/auth.expect.md
-  E2. Given 5 невдалих спроб поспіль
-      When  минула 1 хвилина
-      Then  вхід усе ще заблоковано
+<b>// @deck CARD.R2</b>
+function price(stamps) {
+  return stamps === 5 ? 0 : 3
+}
 
-src/auth.ts
-  // @deck AUTH.R2
-
-src/auth.test.ts
-  // @deck AUTH.E2</pre>
+<b>// @deck CARD.E1</b>
+test("шоста кава безкоштовна", () =&gt; {
+  expect(price(5)).toBe(0)
+  expect(nextCard(5)).toBe(0)
+})</pre>
+</div>
+<div class="step step5">
+<div class="talk">
+<p class="agent"><b>AI-агент</b> Готово. Працює так, як записано в правилах. Спробуй сам.</p>
+<div class="guest">
+<h3>Картка гостя</h3>
+<div class="state cup0">
+<p class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+<p>Штампів: 0 з 5</p>
+<label class="press" for="cup1">Купити каву</label>
+</div>
+<div class="state cup1">
+<p class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></p>
+<p>Штампів: 1 з 5</p>
+<label class="press" for="cup2">Купити каву</label>
+</div>
+<div class="state cup2">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></p>
+<p>Штампів: 2 з 5</p>
+<label class="press" for="cup3">Купити каву</label>
+</div>
+<div class="state cup3">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></p>
+<p>Штампів: 3 з 5</p>
+<label class="press" for="cup4">Купити каву</label>
+</div>
+<div class="state cup4">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></p>
+<p>Штампів: 4 з 5</p>
+<label class="press" for="cup5">Купити каву</label>
+</div>
+<div class="state cup5">
+<p class="dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></p>
+<p>Штампів: 5 з 5</p>
+<label class="press" for="free">Купити каву</label>
+</div>
+<div class="state free">
+<p class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></p>
+<p>Ця кава безкоштовна! Картка знову порожня.</p>
+<label class="press" for="cup1">Купити ще одну</label>
+</div>
+<fieldset class="tabs">
+<legend>Штампи</legend>
+<label><input type="radio" name="cup" id="cup0" checked> 0</label>
+<label><input type="radio" name="cup" id="cup1"> 1</label>
+<label><input type="radio" name="cup" id="cup2"> 2</label>
+<label><input type="radio" name="cup" id="cup3"> 3</label>
+<label><input type="radio" name="cup" id="cup4"> 4</label>
+<label><input type="radio" name="cup" id="cup5"> 5</label>
+<label><input type="radio" name="cup" id="free"> Безкоштовна</label>
+</fieldset>
+</div>
+</div>
+<dl class="sheet">
+<dt>Зроблено</dt>
+<dd>✓ 2 правила з 2</dd>
+<dt>Перевірено</dt>
+<dd>✓ Шоста кава справді безкоштовна</dd>
+<dt>Відповідає</dt>
+<dd>Олег</dd>
+<dt>Перевіряє</dt>
+<dd>Марія</dd>
+</dl>
 </div>
 </div>
 </section>
 
-<section class="new">
-<h2 id="new">Почати новий проєкт</h2>
-<div>
+<section class="new" id="new">
+<h2>Почни за кілька хвилин</h2>
+<div class="start">
+<fieldset class="tabs" aria-label="Почни за кілька хвилин">
+<label><input type="radio" name="kind" value="new" checked> Новий проєкт</label>
+<label id="existing"><input type="radio" name="kind" value="old"> Наявний проєкт</label>
+</fieldset>
+<p>Натисни на текст, і він виділиться весь. Скопіюй його та встав своєму агенту.</p>
+<div class="kind-new">
+<pre class="prompt" tabindex="0">Почни цей проєкт із DECK.
+
+1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй.
+2. Прочитай DECK.md і дотримуйся його.
+3. Запитай мене, яку фічу описати першою.
+4. Напиши чернетку її design та expect.
+5. Зупинись і покажи мені чернетку. Не пиши код, доки людина її не схвалить.
+
+Ніколи не заповнюй owner і reviewed_by та не став статус approved. Це роблять лише люди.</pre>
+<details>
+<summary>Краще зроблю вручну</summary>
 <ol>
 <li>Створи папки <code>design</code>, <code>expect</code>, <code>src</code> і файл <code>deck.yaml</code>.</li>
-<li>Поклади <a href="DECK.md" hreflang="en" download>DECK.md</a> (правила для AI-агентів англійською, є й <a href="DECK.uk.md" download>українською</a>) у корінь проєкту. Пошлися на нього у файлі інструкцій свого агента, наприклад <code>CLAUDE.md</code> або <code>AGENTS.md</code>.</li>
+<li>Поклади <a href="DECK.md" hreflang="en" download>DECK.md</a> (правила для AI-агентів англійською, є й <a href="DECK.uk.md" download>українською</a>) у корінь проєкту. Посилайся на нього у файлі інструкцій свого агента, наприклад <code>CLAUDE.md</code> або <code>AGENTS.md</code>.</li>
 <li>Опиши одну фічу: її правила й очікування. Агент може допомогти з чернеткою.</li>
 <li>Нехай друга людина перевірить і схвалить задум.</li>
 <li>Лише тепер дозволь агенту писати код і тести.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Завантажити стартовий набір (ZIP)</a></p>
-<p>Усередині: DECK.md, AGENTS.md і CLAUDE.md для AI-агентів, deck.yaml і шаблони design та expect.</p>
+<p>Усередині: DECK.md, AGENTS.md і CLAUDE.md для AI-агентів, deck.yaml, GitHub Action і шаблони design та expect.</p>
+</details>
 </div>
-</section>
+<div class="kind-old">
+<pre class="prompt" tabindex="0">Додай DECK у цей проєкт. Наявний код не змінюй.
 
-<section class="existing">
-<h2 id="existing">Додати DECK в існуючий проєкт</h2>
-<div>
+1. Завантаж https://www.decklang.dev/deck-starter.zip і поклади файли з папки deck-starter у корінь проєкту. Мої файли не перезаписуй. Якщо AGENTS.md або CLAUDE.md уже є, допиши в них рядки про DECK.
+2. Прочитай DECK.md і дотримуйся його. Збережи структуру папок цього проєкту.
+3. Знайди найризикованішу частину: оплату, доступи або персональні дані. Попроси мене підтвердити вибір.
+4. Опиши чернеткою, що цей код робить зараз. Окремо перелічи те, що схоже на помилку.
+5. Зупинись і покажи мені чернетку. Не пиши код, доки людина її не схвалить.
+
+Ніколи не заповнюй owner і reviewed_by та не став статус approved. Це роблять лише люди.</pre>
+<details>
+<summary>Краще зроблю вручну</summary>
 <ol>
 <li>Нічого не переписуй. Додай <a href="DECK.md" hreflang="en" download>DECK.md</a>, <code>deck.yaml</code>, <code>design</code> та <code>expect</code> поруч із наявним кодом.</li>
 <li>Вибери найризикованішу частину: оплату, доступи або персональні дані.</li>
@@ -200,23 +305,30 @@ src/auth.test.ts
 <li>Додай анотації й тести. Далі описуй кожен модуль у DECK, перш ніж його змінювати.</li>
 </ol>
 <p class="go"><a href="deck-starter.zip" download>Завантажити стартовий набір (ZIP)</a></p>
-<p>Усередині: DECK.md, AGENTS.md і CLAUDE.md для AI-агентів, deck.yaml і шаблони design та expect. Якщо AGENTS.md або CLAUDE.md у тебе вже є, доповни їх, а не заміняй.</p>
+<p>Усередині: DECK.md, AGENTS.md і CLAUDE.md для AI-агентів, deck.yaml, GitHub Action і шаблони design та expect. Якщо AGENTS.md або CLAUDE.md у тебе вже є, доповни їх, а не заміняй.</p>
+</details>
+</div>
 </div>
 </section>
 
-<section class="value">
-<h2>Що це дає</h2>
-<div class="pair">
-<div>
-<h3>Бізнесу</h3>
-<p>Безпеку, бо процеси знову контрольовані. Видно, що система має робити, хто це схвалив і який тест це підтверджує.</p>
-</div>
-<div>
-<h3>Розробнику</h3>
-<p>Більше роботи, і саме тієї, що треба: архітектури, про яку розробник усе одно повинен дбати. Рутину можна віддати агенту.</p>
-</div>
-</div>
+<section class="value" id="tools">
+<h2>Що ти отримаєш</h2>
+<ul class="cards">
+<li>
+<h3>Ясність</h3>
+<p>Завжди видно, що система має робити і хто це схвалив.</p></li>
+<li>
+<h3>Контроль</h3>
+<p>Інструмент перевіряє кожну зміну: що не так, як виправити і де. Порушення можна не пустити в головну версію.</p></li>
+<li>
+<h3>Звіт для керівника</h3>
+<p>Одна сторінка: що зроблено, що перевірено і хто за це відповідає.</p></li>
+</ul>
 <p>DECK не обіцяє програм без помилок. Він дає з чим порівняти код і кого запитати.</p>
+<p class="go">
+<a href="docs-uk.html">Документація</a>
+<a href="examples/shop/deck-report.html" hreflang="en">Приклад звіту</a>
+</p>
 </section>
 
 <section class="author">
@@ -232,8 +344,9 @@ src/auth.test.ts
 </main>
 
 <footer>
-<p>Версія 0.0.0. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>. <a href="changes-uk.html">Зміни та історія</a></p>
+<p>Версія 0.0.1. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>. <a href="changes-uk.html">Зміни та історія</a></p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
+<p><a href="#top">На початок</a></p>
 </footer>
 </body>
 </html>
