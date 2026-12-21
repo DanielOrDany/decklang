@@ -69,6 +69,7 @@ section:nth-child(even) { --shift: 24rem; }
 .examples { --water: #CAF0F8; }
 .new      { --water: #FFFFFF; }
 .value    { --water: #CAF0F8; }
+.editor   { --water: #FFFFFF; }
 .author   { --water: #023E8A; color: #FFFFFF; }
 footer    { --water: #03045E; color: #CAF0F8; }
 

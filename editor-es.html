@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK Editor</title>
+<meta name="description" content="Un editor de escritorio gratuito para proyectos DECK, de WNC: diseños, comprobaciones, agentes de IA y terminal en una ventana.">
+<meta name="author" content="Nikulshyn Daniel">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.decklang.dev/editor-es.html">
+<link rel="alternate" hreflang="en" href="https://www.decklang.dev/editor.html">
+<link rel="alternate" hreflang="uk" href="https://www.decklang.dev/editor-uk.html">
+<link rel="alternate" hreflang="es" href="https://www.decklang.dev/editor-es.html">
+<link rel="alternate" hreflang="fr" href="https://www.decklang.dev/editor-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.decklang.dev/editor-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.decklang.dev/editor.html">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#CAF0F8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DECK">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="DECK Editor">
+<meta property="og:description" content="Un editor de escritorio gratuito para proyectos DECK, de WNC: diseños, comprobaciones, agentes de IA y terminal en una ventana.">
+<meta property="og:url" content="https://www.decklang.dev/editor-es.html">
+<meta property="og:image" content="https://www.decklang.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Ir al contenido</a>
+<header>
+<nav aria-label="Menú">
+<a class="logo" href="es.html"><img src="logo.svg" alt="" width="44" height="44"> DECK</a>
+<a href="docs-es.html">Docs</a>
+<a class="log-link" href="changes-es.html">Historia</a>
+<details class="lang">
+<summary><span class="hide">Idioma: </span>Español</summary>
+<ul>
+<li><a href="editor.html" lang="en" hreflang="en">English</a></li>
+<li><a href="editor-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="editor-de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="editor-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+</ul>
+</details>
+<a class="github" href="https://github.com/DanielOrDany/decklang"><img src="github.svg" alt="GitHub" width="28" height="28"></a>
+</nav>
+<div class="hero small">
+<div>
+<h1>DECK Editor</h1>
+<p>Describe, aprueba y deja que el agente escriba el código, todo en una ventana. Es un producto de WNC, gratis para todos.</p>
+<ul class="toc" aria-label="Índice">
+<li><a href="#download">Descargar</a></li>
+<li><a href="#can">Qué puede hacer</a></li>
+<li><a href="#know">Qué conviene saber</a></li>
+<li><a href="#versions">Versiones</a></li>
+</ul>
+</div>
+<img src="ship.svg" alt="" width="800" height="640">
+</div>
+</header>
+
+<main id="main">
+<section class="doc" id="download">
+<h2>Descargar</h2>
+<div>
+<p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-arm64.dmg">Mac con Apple silicon (M1 o posterior)</a>
+<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-x64.dmg">Mac con Intel</a></p>
+<p>¿No sabes cuál es el tuyo? Abre el menú Apple, «Acerca de este Mac». Si pone «Chip», elige el primero. Si pone «Procesador», el segundo.</p>
+<p>Abre el archivo descargado y arrastra DECK Editor a Aplicaciones. Necesitas macOS 12 o posterior. Todavía no hay versiones para Windows ni Linux.</p>
+</div>
+</section>
+
+<section class="doc" id="can">
+<h2>Qué puede hacer</h2>
+<div>
+<ul>
+<li><b>Las reglas como una página.</b> Cambias diseños y expectativas con clics y ves enseguida qué falta.</li>
+<li><b>Un agente que sigue DECK.</b> Describe el código que ya tienes, responde en un chat y escribe código solo después de una aprobación.</li>
+<li><b>Tareas.</b> Pega una tarea de Jira o de un correo, con imágenes. Trabajan hasta tres agentes a la vez.</li>
+<li><b>DECK en un paso.</b> Abre cualquier carpeta y el editor añade las reglas sin reemplazar tus archivos.</li>
+<li><b>Terminal y archivos.</b> No hace falta salir de la ventana.</li>
+</ul>
+</div>
+</section>
+
+<section class="doc" id="know">
+<h2>Qué conviene saber</h2>
+<div>
+<ul>
+<li>El agente necesita Claude Code o Codex en tu ordenador y tu propia cuenta allí. Envía a ese servicio el código que lee. Todo lo demás funciona sin agente.</li>
+<li>El editor pregunta a este sitio el número de la última versión y avisa cuando puedes actualizar. No envía nada sobre ti ni sobre tu proyecto.</li>
+<li>DECK Editor está hecho por WeNoCode OU. Su uso es gratuito.</li>
+</ul>
+</div>
+</section>
+
+<section class="doc" id="versions">
+<h2>Versiones</h2>
+<div>
+<h3>0.0.0, <time datetime="2026-12-21">21 de diciembre de 2026</time></h3>
+<ul>
+<li>La primera versión, para macOS.</li>
+<li>Diseños y expectativas como formulario o como texto, con las comprobaciones de DECK.</li>
+<li>El agente DECK, tareas, terminal y tema oscuro.</li>
+<li>El editor avisa cuando aquí hay una versión más nueva.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Versión 0.1.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
+<p><a href="#top">Volver arriba</a></p>
+</footer>
+</body>
+</html>
