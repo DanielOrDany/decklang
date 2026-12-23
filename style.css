@@ -70,6 +70,10 @@ section:nth-child(even) { --shift: 24rem; }
 .new      { --water: #FFFFFF; }
 .value    { --water: #CAF0F8; }
 .editor   { --water: #FFFFFF; }
+.shots > div { min-width: 0; }
+.shots figure { margin: 0 0 2rem; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid #90E0EF; border-radius: .75rem; }
+.shots figcaption { margin-top: .6rem; }
 .author   { --water: #023E8A; color: #FFFFFF; }
 footer    { --water: #03045E; color: #CAF0F8; }
 
