@@ -316,7 +316,7 @@ jobs:
         with:
           fetch-depth: 0
       # Install what your tests need here
-      - uses: DanielOrDany/decklang@3c0389c885cf5c6f0594b86d0298769725df6145 # v0.1.0
+      - uses: DanielOrDany/decklang@116bd8c8e7f03b66380259498b7947c66cc8858b # v0.1.1
         id: deck
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() &amp;&amp; steps.deck.outputs.report }}
