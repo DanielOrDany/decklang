@@ -1,6 +1,6 @@
 # Project settings
 name: my-shop
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 engineers: ["@maria"]

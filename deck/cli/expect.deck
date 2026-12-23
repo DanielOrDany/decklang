@@ -171,12 +171,12 @@ owner:
 - **Then** `deck show BOOKING-CREATE` показує правила з PROJECT, BOOKING, PII, власні, 4 з 4 правил покрито й 1 питання
 
 ## E34 → CLI.R34
-- **Given** схвалена фіча без тесту, чернетка з `risk: high` і фіча з помилкою
+- **Given** схвалена фіча без тесту, чернетка з `risk: high` у проєкті з `engineers` і фіча з помилкою
 - **When** запускаємо `deck check` або команду з правила
 - **Then** `deck status` показує 🟡, ⚪ з нагадуванням про інженера і 🔴, а після «працює» в `checks.deck` — 🟢
 
 ## E35 → CLI.R35
-- **Given** `deck approve` від власника, з питанням без відповіді, для `risk: high` не від інженера і без термінала
+- **Given** `deck approve` з питанням без відповіді, для `risk: high` від людини не зі списку `engineers` і без термінала
 - **When** запускаємо `deck check` або команду з правила
 - **Then** кожен раз нічого не змінюється, а правильне схвалення записує `status`, `reviewed_by`, `approved` і `inherits`
 
@@ -204,3 +204,18 @@ owner:
 - **Given** `examples/barbershop`
 - **When** запускаємо `deck check` або команду з правила
 - **Then** `deck check` не знаходить помилок
+
+## E41 → CLI.R41
+- **Given** `examples/barbershop`
+- **When** запускаємо `deck check --json`, `deck show BOOKING-CREATE --json` і `deck status --json`
+- **Then** кожна команда друкує один коректний JSON-об'єкт, `check` дає exit 0 і порожній список помилок, `show` містить покриття «4 з 4»
+
+## E42 → CLI.R42
+- **Given** design зі статусом `approved` і рядком `R5. Текст. (агент)`
+- **When** запускаємо `deck check` і `deck approve`
+- **Then** `check` дає помилку на рядку R5, `approve` відмовляє й називає R5
+
+## E43 → CLI.R43
+- **Given** design, де owner і reviewed_by — та сама людина, статус `approved`
+- **When** запускаємо `deck check`, `deck approve` і `deck show`
+- **Then** помилки немає, схвалення проходить і для `risk: high`, `show` пише «схвалено одноосібно»; якщо є список `engineers` без цієї людини — `risk: high` дає помилку й відмову

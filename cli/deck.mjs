@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// @deck CLI.R1, CLI.R8, CLI.R10, CLI.R18, CLI.R23, CLI.R33, CLI.R34, CLI.R35, CLI.R37, CLI.R38
+// @deck CLI.R1, CLI.R8, CLI.R10, CLI.R18, CLI.R23, CLI.R33, CLI.R34, CLI.R35, CLI.R37, CLI.R38, CLI.R41
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import readline from 'node:readline/promises'
-import { loadProject, readProject, check, group, DeckError, VERSION } from './core.mjs'
-import { show, status, approve, create, checklist, record } from './human.mjs'
+import { loadProject, readProject, check, group, DeckError, VERSION, FIX } from './core.mjs'
+import { show, showData, status, statusData, approve, create, checklist, record } from './human.mjs'
 import { buildReport } from './report.mjs'
 import { collect } from './evidence.mjs'
 import { planMigration, migrate } from './migrate.mjs'
@@ -24,6 +24,7 @@ deck migrate [folder]             show how to move old files into deck/
   --run             run the tests
   --review          ask Claude whether the code follows the rules
   --strict          treat warnings as errors
+  --json            with check, show and status: print one JSON object
   --out <file>      name of the report
   --write           with migrate: move the files
   --as <name>       who approves, or who checked
@@ -80,7 +81,7 @@ async function main(argv) {
   let args
   const flag = { type: 'boolean' }, text = { type: 'string' }
   try {
-    args = parseArgs({ args: argv, allowPositionals: true, options: { base: text, out: text, as: text, recipe: text, result: { type: 'string', multiple: true }, strict: flag, github: flag, run: flag, review: flag, write: flag, help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' } } })
+    args = parseArgs({ args: argv, allowPositionals: true, options: { base: text, out: text, as: text, recipe: text, result: { type: 'string', multiple: true }, strict: flag, json: flag, github: flag, run: flag, review: flag, write: flag, help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' } } })
   } catch (e) { throw new DeckError(e.message) }
   const { values: o, positionals: [command, ...rest] } = args
   if (o.version) { console.log(VERSION); return 0 }
@@ -89,8 +90,11 @@ async function main(argv) {
   if (![...WITH_ID, 'check', 'report', 'migrate', 'status'].includes(command) || rest.length > (WITH_ID.includes(command) ? 2 : 1)) throw new DeckError(`Unknown command\n\n${HELP}`)
   const [id, dir = '.'] = WITH_ID.includes(command) ? rest : [null, ...rest]
   if (WITH_ID.includes(command) && !id) throw new DeckError(`deck ${command} needs ${command === 'new' ? 'a name, such as booking/create' : 'an id, such as BOOKING-CREATE'}`)
-  if (command === 'status') { console.log(status(loadProject(dir))); return 0 }
-  if (command === 'show') { console.log(show(loadProject(dir), id)); return 0 }
+  // @deck CLI.R41
+  if (o.json && !['check', 'show', 'status'].includes(command)) throw new DeckError('--json works with check, show and status')
+  const json = v => console.log(JSON.stringify({ deck: VERSION, ...v }, null, 2))
+  if (command === 'status') { const p = loadProject(dir); if (o.json) json({ command, features: statusData(p) }); else console.log(status(p)); return 0 }
+  if (command === 'show') { const p = loadProject(dir); if (o.json) json({ command, feature: showData(p, id) }); else console.log(show(p, id)); return 0 }
   if (command === 'new') {
     const r = create(readProject(dir), id, o.recipe)
     for (const f of r.files) console.log(`✓ ${f}`)
@@ -138,7 +142,11 @@ async function main(argv) {
     return 0
   }
   const r = check(project, { ...o, issues: evidence.issues })
-  print(r)
+  // @deck CLI.R41
+  if (o.json) {
+    const issues = r.issues.map(i => ({ level: i.level, code: i.code, file: i.file, line: i.line, message: i.message, ...(i.detail ? { detail: i.detail } : {}), fix: FIX[i.code] || '' }))
+    json({ command, ok: !r.errors, errors: issues.filter(i => i.level === 'error').length, warnings: issues.filter(i => i.level === 'warning').length, issues })
+  } else print(r)
   return r.errors ? 1 : 0
 }
 

@@ -71,21 +71,21 @@
 <ol>
 <li>Lege das <a href="deck-starter.zip" download>Starterpaket</a> ins Hauptverzeichnis deines Projekts. Wenn es eine Datei schon gibt, ergänze sie, statt sie zu ersetzen. Trage in <code>deck.yaml</code> bei <code>name</code> den Namen deines Projekts ein.</li>
 <li>Beschreibe eine Funktion in <code>deck/&lt;feature&gt;/</code>: <code>design.deck</code> und <code>expect.deck</code>. Den Entwurf darf der Agent schreiben.</li>
-<li>Zwei Personen unterschreiben: Eine trägt sich in <code>owner</code> ein, eine andere in <code>reviewed_by</code>. Dann wird der Status <code>approved</code>.</li>
+<li>Ein Mensch steht in <code>owner</code> dafür ein, und ein Mensch gibt sie in <code>reviewed_by</code> frei. Es darf derselbe Mensch sein, aber nie eine KI. Dann wird der Status <code>approved</code>.</li>
 <li>Der Agent schreibt Code und Tests mit <code>@deck</code>-Anmerkungen. Starte die Prüfung:</li>
 </ol>
 <pre tabindex="0">deck check</pre>
 <p>Das Werkzeug ist ein einziges Programm. Es funktioniert mit einem Projekt in jeder Sprache: C#, Python, Java, Go, JavaScript und anderen, und braucht sonst nichts. Lade es mit einem Befehl herunter:</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>Mit Node.js 20 oder neuer</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
-<p>Die Annotation ist ein Kommentar in der Syntax deiner Sprache: <code># @deck AUTH.R1</code> in Python und Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go und JavaScript. Oder lade die Datei von Hand herunter: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
+<p>Die Annotation ist ein Kommentar in der Syntax deiner Sprache: <code># @deck AUTH.R1</code> in Python und Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go und JavaScript. Oder lade die Datei von Hand herunter: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -131,7 +131,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 code: [src]
@@ -385,7 +385,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Version 0.1.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.1.1. Veröffentlicht am <time datetime="2026-12-23">23. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

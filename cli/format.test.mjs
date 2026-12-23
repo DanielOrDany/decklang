@@ -133,15 +133,15 @@ test('a rule can refer to another rule only if it exists', t => {
 })
 
 // @deck CLI.E32, CLI.E35
-test('deck approve refuses an owner, open questions, a non-engineer for high risk and a missing terminal', t => {
+test('deck approve refuses open questions, a non-engineer for high risk and a missing terminal', t => {
   const dir = project(t, inherit())
   const p = () => loadProject(dir)
   assert.throws(() => approve(p(), 'NOPE', 'Ihor'), /There is no design NOPE/)
-  assert.match(approve(p(), 'BOOKING-CREATE', '@olha').reason, /owner/)
   edit(dir, 'deck/booking/create/design.deck', 'R1. Only', 'Q1. Remind?\nR1. Only')
   assert.match(approve(p(), 'BOOKING-CREATE', 'Ihor').reason, /Q1/)
   edit(dir, 'deck/booking/create/design.deck', 'Q1. Remind?', 'Q1. Remind? Answer: no.')
   edit(dir, 'deck/booking/create/design.deck', 'risk: normal', 'risk: high')
+  fs.writeFileSync(path.join(dir, 'deck.yaml'), 'engineers: [Andrii]\n')
   assert.match(approve(p(), 'BOOKING-CREATE', 'Ihor').reason, /engineers/)
   fs.writeFileSync(path.join(dir, 'deck.yaml'), 'engineers: [Ihor]\n')
   const r = approve(p(), 'BOOKING-CREATE', 'Ihor', '2026-12-20')
@@ -161,7 +161,7 @@ test('deck approve refuses an owner, open questions, a non-engineer for high ris
 
 // @deck CLI.E34
 test('deck status shows one light per feature', t => {
-  const dir = project(t, { ...pair({ status: 'approved', reviewer: 'Ihor' }), 'deck/draft/design.deck': feature({ id: 'DRAFT', risk: 'high' }), 'deck/draft/expect.deck': expect({ id: 'DRAFT' }), 'deck/broken/design.deck': feature({ id: 'BROKEN' }), 'src/a.js': '// @deck BROKEN.R1\n' })
+  const dir = project(t, { ...pair({ status: 'approved', reviewer: 'Ihor' }), 'deck/draft/design.deck': feature({ id: 'DRAFT', risk: 'high' }), 'deck/draft/expect.deck': expect({ id: 'DRAFT' }), 'deck/broken/design.deck': feature({ id: 'BROKEN' }), 'deck.yaml': 'engineers: [Andrii]\n', 'src/a.js': '// @deck BROKEN.R1\n' })
   const lines = status(loadProject(dir)).split('\n')
   assert.match(lines[0], /^🔴 BROKEN +draft · \d+ errors? in deck check/)
   assert.match(lines[1], /^⚪ DRAFT +draft · ⚠️ risk high/)
@@ -219,4 +219,54 @@ test('the barbershop example passes deck check and shows the summary from the pl
   assert.equal(r.code, 0, r.out)
   const out = show(loadProject(shop), 'BOOKING-CREATE')
   assert.match(out, /^BOOKING-CREATE — Створення запису +⚪ чернетка · ризик: звичайний\n {2}власник: Оля · рецензент: Данило\n\n {2}з PROJECT: .*\n {2}з BOOKING: .*\n {2}з PII: .*\n {2}власні: .*R1 .*\(2\).*R2 .*\(1\).*R3 .*R4 .*\(1\)\n\n {2}очікування: +4 з 4 правил покрито ✅\n {2}питання: +1 без відповіді ❓$/)
+})
+
+// @deck CLI.E41
+test('deck check, show and status print one JSON object with --json', () => {
+  const c = run(['check', '--json'], shop), s = run(['show', 'BOOKING-CREATE', '--json'], shop), st = run(['status', '--json'], shop)
+  assert.equal(c.code, 0, c.out)
+  const cj = JSON.parse(c.out), sj = JSON.parse(s.out), stj = JSON.parse(st.out)
+  assert.equal(cj.ok, true); assert.deepEqual(cj.issues, [])
+  assert.deepEqual(sj.feature.coverage, { covered: 4, total: 4 })
+  assert.equal(sj.feature.questions.filter(q => !q.answered).length, 1)
+  assert.ok(stj.features.some(f => f.id === 'BOOKING-CREATE' && f.light === 'white'))
+  assert.match(run(['report', '--json'], shop).out, /--json works with check, show and status/)
+})
+
+// @deck CLI.E42
+test('a proposal of an AI agent blocks approval until a human removes the mark', t => {
+  const items = 'E1 -> R1\nGiven a When b Then c\n\nE2 -> R5\nGiven a When b Then c\n'
+  const rules = 'R1. Prices are shown.\nR5. Prices are rounded. (agent)\n'
+  const dir = project(t, pair({ status: 'approved', reviewer: 'Ihor', rules, items }))
+  has(dir, 'error', 'agent-proposal', 'deck/shop/design.deck:11')
+  const draft = project(t, pair({ rules, items }))
+  hasNot(draft, 'agent-proposal')
+  const r = approve(loadProject(draft), 'SHOP', 'Ihor')
+  assert.equal(r.ok, false); assert.match(r.reason, /R5/)
+  // A mark inside backticks only mentions it, and the Ukrainian mark counts too
+  hasNot(project(t, pair({ status: 'approved', reviewer: 'Ihor', rules: 'R1. Write `(agent)` after a proposal.' })), 'agent-proposal')
+  has(project(t, pair({ status: 'approved', reviewer: 'Ihor', rules: 'R1. Ціни. (агент)' })), 'error', 'agent-proposal')
+  // A mark in the middle of a sentence only mentions it; an expectation is marked on its first line
+  hasNot(project(t, pair({ status: 'approved', reviewer: 'Ihor', items: 'E1 -> R1\nGiven a\nWhen b\nThen the design gets "R5. x (agent)" in Rules\n' })), 'agent-proposal')
+  has(project(t, pair({ status: 'approved', reviewer: 'Ihor', items: 'E1 -> R1 (agent)\nGiven a\nWhen b\nThen c\n' })), 'error', 'agent-proposal')
+  // A question the human answered keeps the mark until the human removes it
+  has(project(t, pair({ status: 'approved', reviewer: 'Ihor', rules: 'R1. a\n\n## Questions\nQ1. Round? (agent)\n    Answer: yes\n' })), 'error', 'agent-proposal')
+  edit(draft, 'deck/shop/design.deck', ' (agent)', '')
+  assert.equal(approve(loadProject(draft), 'SHOP', 'Ihor').ok, true)
+})
+
+// @deck CLI.E43
+test('anybody may approve, the author too; a list of engineers limits only risk: high', t => {
+  const alone = project(t, pair({ status: 'approved', owner: 'Olha', reviewer: 'Olha' }))
+  assert.ok(!issues(alone).some(i => /Olha|approved alone|same owner/.test(i.message)))
+  assert.match(show(loadProject(alone), 'SHOP'), /reviewer: Olha \(approved alone\)/)
+  const by = (name, o, yaml = '') => approve(loadProject(project(t, { ...pair({ owner: 'Olha', ...o }), 'deck.yaml': yaml })), 'SHOP', name).ok
+  assert.equal(by('Olha', {}), true)
+  assert.equal(by('Ihor', {}), true)
+  assert.equal(by('Olha', { risk: 'high' }), true)
+  assert.equal(by('Olha', { risk: 'high' }, 'engineers: [Ihor]\n'), false)
+  assert.equal(by('Olha', { risk: 'high' }, 'engineers: [Olha]\n'), true)
+  assert.equal(by('Olha', {}, 'engineers: [Ihor]\n'), true)
+  // A setting of an earlier draft of 0.1.1 does no harm
+  assert.equal(by('Olha', {}, 'solo: true\n'), true)
 })

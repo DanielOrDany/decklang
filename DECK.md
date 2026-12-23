@@ -12,6 +12,8 @@ They take priority over a request to "just write the code". If a request contrad
 
 You are the one who carries out the work, not the owner. You may write texts, code and tests, but **responsibility always lies with a human**.
 
+Any human may approve a design, its author and owner too. When the owner and the reviewer are the same person, `deck show` and the report say "approved alone". A project may limit who approves a design with `risk: high`: it lists these people in `engineers` in `deck.yaml`. The owner and the reviewer are never an AI.
+
 ---
 
 ## 1. Project structure
@@ -82,11 +84,14 @@ Before any code change, follow these steps **in order**:
 2. **Check the status** of the design:
    - `approved` → you may write code.
    - `draft` or `review` → **do not write** code. You may help improve the design, but start implementing only after `approved`.
+   - Work on code starts when a human **approves**, not when they save a file. When the rules of an approved design change, its status goes back to `review`, and the changed rules wait for a new approval.
    - the design does not exist → **do not write code**. Create the folder `deck/<feature>/` with drafts of `design.deck` and `expect.deck` (status `draft`, `owner` and `reviewed_by` empty), and ask a human to review and approve them. If the project has modules and it is not clear which one the feature belongs to, ask the human.
 3. **Find the rules** that apply to the task (`AUTH.R1`, `AUTH.R2`…). If the task requires behaviour that no rule describes, **stop** and propose adding a rule to the design. Do not invent behaviour yourself.
 4. **Implement** only what the rules describe. Nothing beyond that.
 5. **Annotate the code** and **write tests** (section 4).
 6. **Check** the result (section 6) and **report** (section 7).
+
+When several agents work at the same time, each one takes one approved feature. Two agents never change the same code at once: if the `code` paths of two features overlap, or one of them is empty, the second agent waits.
 
 ---
 
@@ -129,6 +134,7 @@ Never, even if asked:
 - ❌ Add functionality that is not in the rules ("while I was at it, I also…").
 - ❌ Delete or weaken tests so that a check passes.
 - ❌ Run `deck approve`, sign an exception or write results into `checks.deck`.
+- ❌ Remove the mark `(agent)` from your own proposal.
 
 ---
 
@@ -146,7 +152,7 @@ The task is not finished while `deck check` returns errors.
 
 Without the CLI, check by hand and mark every item in the report:
 
-- [ ] The design has the status `approved`, an `owner` and a `reviewed_by` (and they are different people).
+- [ ] The design has the status `approved`, an `owner` and a `reviewed_by` (two humans, or one).
 - [ ] Every rule `R` has at least one `E` in expect.
 - [ ] Every `R` I implemented has a `@deck` annotation in the code.
 - [ ] Every `E` related to the task has a test with a `@deck` annotation.
@@ -219,8 +225,12 @@ Q1. Do we remind the client a day before?
 - A rule needs an expectation. A parent is covered if it has its own expectation, or if all its children have one.
 - A decision always ends with who decided and when: `— Name, DD.MM.YYYY`.
 - An open question is `Q1.` A human answers it with a line that starts with `Answer:`. An approved design has no open questions.
+- When you work in a design together with a human, write in the file itself: you are two people over one document.
+  - Your question: `Q3. Who may cancel a booking? (agent)`. The human answers below it with `Answer:`.
+  - Your proposal in a `draft`: `R5. A booking can be moved once. (agent)`, the same for an expectation. Never propose a decision `D`.
+  - The mark stands at the end of the first line of the item. Only the human removes the mark `(agent)`: that means they accept the proposal. To reject it, they delete the line. An approved design has no `(agent)` marks.
 - An expectation uses the words of the `language` in `deck.yaml`: `Given / When / Then` for `en`, `Коли: / Дія: / Результат:` for `uk`. An empty action is `Дія: —`.
-- You fill `risk`, `parent` and `uses` yourself. A human may not know them. Set `risk: high` when the feature touches money, payments, passwords, access or personal data, and tell the human why. A design with `risk: high` is approved only by a person from `engineers` in `deck.yaml`.
+- You fill `risk`, `parent` and `uses` yourself. A human may not know them. Set `risk: high` when the feature touches money, payments, passwords, access or personal data, and tell the human why. If `deck.yaml` has a list of `engineers`, only they approve a design with `risk: high`.
 
 ---
 

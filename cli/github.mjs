@@ -79,8 +79,9 @@ export async function confirmApprovals(project, { base, env = process.env } = {}
       }
       return true
     }
-    if (!await approvedBy(reviewer)) { no('not-confirmed', `@${reviewer} has not approved the current text of ${d.id} on GitHub`); continue }
+    // GitHub lets nobody approve their own pull request, so for an author who approves alone opening it is the confirmation
     const opened = pull.author?.type === 'User' && same(pull.author.login, owner)
+    if (!(opened && same(reviewer, owner)) && !await approvedBy(reviewer)) { no('not-confirmed', `@${reviewer} has not approved the current text of ${d.id} on GitHub`); continue }
     if (!opened && !await approvedBy(owner)) { no('owner-not-confirmed', `@${owner} has not confirmed ${d.id} on GitHub`); continue }
     approvals.set(d.id, pull.number)
   }

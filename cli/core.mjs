@@ -5,7 +5,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.1.1'
 
 export class DeckError extends Error {}
 
@@ -25,7 +25,7 @@ export const FIX = {
   'bad-status': 'write draft, review or approved',
   'no-owner': 'a human must put their name in owner',
   'no-reviewer': 'a second person must put their name in reviewed_by',
-  'self-review': 'ask another person to review it',
+  'agent-proposal': 'the owner accepts it by removing (agent), or deletes the line',
   'no-rules': 'add a rule: R1. How it must work',
   'rule-too-deep': 'a rule has at most two levels, such as R1.1: move the rest into its own feature',
   'orphan-rule': 'add the parent rule, such as R1 for R1.1',
@@ -134,6 +134,11 @@ const EXCEPTION = /^(?:Виняток з|Exception (?:to|from))\s+([A-Z][A-Z0-9_
 const REASON = /(?:^|\s)(?:Причина|Reason)\s*:/i
 const APPROVER = /(?:^|\s)(?:Схвалив|Схвалила|Approved by)\s*:\s*(.*)$/i
 const ANSWER = /(?:^|\s)(?:Відповідь|Answer)\s*:/i
+// @deck CLI.R42
+// A question or proposal an AI agent wrote into the file: only a human removes the mark
+export const AGENT_MARK = /\((?:agent|агент)\)/iu
+// The mark counts only at the end of the first line of an item. In backticks, quotes or mid-sentence it is only mentioned
+const byAgent = t => /\((?:agent|агент)\)\s*$/iu.test(t.replace(/`[^`]*`/g, ''))
 
 export function parseDesign(file, text, kind = 'design') {
   const { meta, lines, start } = splitDoc(text)
@@ -144,12 +149,12 @@ export function parseDesign(file, text, kind = 'design') {
     if (/^\s*(```|~~~)/.test(l)) { fence = !fence; cur = null; continue }
     if (fence) continue
     const m = ITEM.exec(l)
-    if (m) items.push(cur = { id: m[1], text: m[2], line: i + 1, end: i + 1 })
+    if (m) items.push(cur = { id: m[1], text: m[2], first: m[2], line: i + 1, end: i + 1 })
     else if (!l.trim() || /^\s*([-*]\s|#)/.test(l)) cur = null
     else if (cur) { cur.text += ' ' + l.trim(); cur.end = i + 1 }
   }
   for (const it of items) {
-    it.removed = isRemoved(it.text); it.text = plain(it.text)
+    it.removed = isRemoved(it.text); it.agent = byAgent(it.first); delete it.first; it.text = plain(it.text)
     it.depth = it.id.split('.').length
     if (it.depth === 2) it.parent = it.id.split('.')[0]
     if (it.id[0] === 'R') {
@@ -185,7 +190,7 @@ export function parseExpect(file, text) {
     if (m) {
       const arrow = /(?:→|->|=>)\s*(.*)$/.exec(m[2])
       const rules = arrow ? [...arrow[1].matchAll(/\b(?:([A-Z][A-Z0-9_-]*)\.)?(R\d+(?:\.\d+)?)\b/g)].map(x => `${x[1] || design}.${x[2]}`) : []
-      items.push(cur = { id: m[1], text: arrow ? '' : m[2], rules, line: i + 1, end: i + 1, removed: isRemoved(m[2]) })
+      items.push(cur = { id: m[1], text: arrow ? '' : m[2], rules, line: i + 1, end: i + 1, removed: isRemoved(m[2]), agent: byAgent(m[2]) })
     } else if (/^#/.test(l)) cur = null
     else if (cur && l.trim()) { cur.text += ' ' + l.trim().replace(/^[-*]\s+/, ''); cur.end = i + 1 }
   }
@@ -257,6 +262,7 @@ export function readProject(dir = '.') {
   const only = list(config.code), ignore = list(config.ignore)
   const home = homeFolder(config.root), inHome = f => f.startsWith(home + '/')
   const mode = config.mode || 'strict', language = config.language || 'en'
+  // @deck CLI.R43
   if (!MODES.includes(mode)) throw new DeckError(`deck.yaml: mode is strict, adopt or beginner, not "${mode}"`)
   if (!WORDS[language]) throw new DeckError(`deck.yaml: language is en or uk, not "${language}"`)
   const ours = f => !under(f, ignore) && !f.split('/').slice(0, -1).some(p => VENDORED.has(p))
@@ -426,7 +432,8 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
     if (d.status === 'approved') {
       if (!d.owner) add('error', 'no-owner', d.file, 1, `${d.id} is approved but has no owner`)
       if (!d.reviewer) add('error', 'no-reviewer', d.file, 1, `${d.id} is approved but has no reviewer`)
-      if (d.owner && person(d.owner) === person(d.reviewer)) add('error', 'self-review', d.file, 1, `${d.id} has the same owner and reviewer`)
+      // @deck CLI.R42
+      for (const it of [...d.rules, ...d.questions, ...(d.expectations || [])].filter(i => i.agent && !i.removed)) add('error', 'agent-proposal', it.file || d.file, it.line, `${d.id} is approved but ${it.id} is still a proposal of an AI agent`)
       if (!d.rules.length) add('error', 'no-rules', d.file, 1, `${d.id} is approved but has no rules`)
       for (const q of d.questions.filter(q => !q.removed && !q.answered)) add('error', 'open-question', d.file, q.line, `${d.id} is approved but ${q.id} has no answer`)
     }
@@ -442,7 +449,7 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
     for (const x of d.decisions.filter(x => !x.removed && !x.signed)) add('error', 'no-signature', d.file, x.line, `${d.id}.${x.id} does not say who decided it and when`)
     if (d.risk && !['normal', 'high'].includes(d.risk)) add('error', 'bad-risk', d.file, 1, `${d.id}: unknown risk "${d.risk}"`)
     if (d.kind === 'design' && !d.risk && (RISKY.test([d.title, ...d.rules.map(r => r.text)].join(' ')) || d.code.some(c => RISKY_PATH.test(c)))) add('warning', 'maybe-high-risk', d.file, 1, `${d.id} may touch money, passwords, access or personal data, and has no risk`)
-    if (d.status === 'approved' && d.risk === 'high' && !project.engineers?.some(e => person(e) === person(d.reviewer))) add('error', 'reviewer-not-engineer', d.file, 1, `${d.id} has risk: high, but ${d.reviewer || 'nobody'} is not in engineers`)
+    if (d.status === 'approved' && d.risk === 'high' && project.engineers?.length && !project.engineers.some(e => person(e) === person(d.reviewer))) add('error', 'reviewer-not-engineer', d.file, 1, `${d.id} has risk: high, but ${d.reviewer || 'nobody'} is not in engineers`)
   }
 
   const known = new Map()

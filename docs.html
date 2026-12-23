@@ -71,21 +71,21 @@
 <ol>
 <li>Put the <a href="deck-starter.zip" download>starter kit</a> in the root of your project. If a file already exists, add to it instead of replacing it. In <code>deck.yaml</code>, put the name of your project in <code>name</code>.</li>
 <li>Describe one feature in <code>deck/&lt;feature&gt;/</code>: <code>design.deck</code> and <code>expect.deck</code>. The agent may write the draft.</li>
-<li>Two people sign it: one sets <code>owner</code>, another sets <code>reviewed_by</code>. Then the status becomes <code>approved</code>.</li>
+<li>A person answers for it in <code>owner</code>, and a person approves it in <code>reviewed_by</code>. It can be the same person, but never an AI. Then the status becomes <code>approved</code>.</li>
 <li>The agent writes code and tests with <code>@deck</code> annotations. Run the check:</li>
 </ol>
 <pre tabindex="0">deck check</pre>
 <p>The tool is one program. It works with a project in any language: C#, Python, Java, Go, JavaScript and others, and needs nothing else. Download it with one command:</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>With Node.js 20 or newer</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
-<p>The annotation is a comment in the syntax of your language: <code># @deck AUTH.R1</code> in Python and Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go and JavaScript. Or download the file by hand: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
+<p>The annotation is a comment in the syntax of your language: <code># @deck AUTH.R1</code> in Python and Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go and JavaScript. Or download the file by hand: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -131,7 +131,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 code: [src]
@@ -383,7 +383,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Version 0.1.0. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.1.1. Published <time datetime="2026-12-23">December 23, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

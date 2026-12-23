@@ -69,8 +69,8 @@ test('exit codes: 0 clean, 1 violation, 2 could not run', t => {
 })
 
 // @deck CLI.E2
-test('an approved design needs an owner and a different reviewer', t => {
-  for (const [o, code] of [[{ owner: '' }, 'no-owner'], [{ reviewer: '' }, 'no-reviewer'], [{ reviewer: '"@Oleh"' }, 'self-review'], [{ status: 'done' }, 'bad-status']]) {
+test('an approved design needs an owner and a reviewer', t => {
+  for (const [o, code] of [[{ owner: '' }, 'no-owner'], [{ reviewer: '' }, 'no-reviewer'], [{ status: 'done' }, 'bad-status']]) {
     const r = check(project(t, { ...good(), 'deck/web/auth/design.deck': design(o) }))
     assert.equal(r.code, 1, r.out); has(r, 'error', code, 'deck/web/auth/design.deck:1')
   }
@@ -228,6 +228,14 @@ test('only a human approval of this very text counts', async t => {
     const r = await run(...list)
     assert.equal(r.issues[0]?.level, 'error', JSON.stringify(list)); assert.equal(r.issues[0].code, 'not-confirmed'); assert.equal(r.approvals.size, 0)
   }
+  // Approved alone: GitHub does not let an author approve their own pull request, so opening it counts
+  const design1 = path.join(dir, 'deck/web/auth/design.deck'), before = fs.readFileSync(design1, 'utf8')
+  fs.writeFileSync(design1, before.replace('"@maria"', '"@oleh"')); commit(dir, 3)
+  const own = sha('HEAD')
+  const mine = type => fs.writeFileSync(event, JSON.stringify({ pull_request: { number: 7, head: { sha: own }, user: { login: 'oleh', type } } }))
+  mine('User'); assert.deepEqual((await run()).issues, [])
+  mine('Bot'); assert.equal((await run()).issues[0].code, 'not-confirmed')
+  fs.writeFileSync(design1, before); execFileSync('git', ['-C', dir, 'reset', '-q', '--hard', head])
   // The pull request was opened by a bot: the owner must approve too
   fs.writeFileSync(event, JSON.stringify({ pull_request: { number: 7, head: { sha: head }, user: { login: 'oleh', type: 'Bot' } } }))
   assert.equal((await run(review('maria', 'APPROVED'))).issues[0].code, 'owner-not-confirmed')

@@ -70,7 +70,7 @@
 <li>Setze <code>mode: beginner</code> in <code>deck.yaml</code>. Dann fragt der Agent mehr, erklärt jede Entscheidung in einem Satz und macht kleine Schritte.</li>
 <li>Der Agent interviewt dich, eine Frage nach der anderen: Was soll es tun, wer nutzt es, was passiert, wenn alles gut geht, was, wenn etwas schiefgeht, gibt es Geld, Passwörter oder persönliche Daten.</li>
 <li>Er zeigt das Design in einfachen Worten und fragt: „Stimmt alles?“</li>
-<li>Ein anderer Mensch gibt es frei. Geht es um Geld, Passwörter oder persönliche Daten, muss das ein Ingenieur sein.</li>
+<li>Ein Mensch gibt es frei: du oder jemand anderes. Geht es um Geld, Passwörter oder persönliche Daten, frag einen Ingenieur.</li>
 <li>Der Agent zeigt zuerst einen Entwurf, schreibt dann den Code und sagt dir in einfachen Worten, was du prüfen sollst.</li>
 </ol>
 </div>
@@ -102,7 +102,7 @@ Expect: 14:00 is not in the list</pre>
 <section class="doc" id="engineer">
 <h2>Wann ein Ingenieur nötig ist</h2>
 <div>
-<p>Geld, Zahlungen, Passwörter, Zugriffe und persönliche Daten brauchen jemanden, der Code kennt. So ein Design hat <code>risk: high</code>. Trage diese Menschen in <code>deck.yaml</code> ein: <code>engineers: [Danylo, Andrii]</code>. <code>deck approve</code> lehnt alle anderen ab, auch den Autor des Designs.</p>
+<p>Geld, Zahlungen, Passwörter, Zugriffe und persönliche Daten brauchen jemanden, der Code kennt. So ein Design hat <code>risk: high</code>. Sollen nur diese Menschen es freigeben, trage sie in <code>deck.yaml</code> ein: <code>engineers: [Danylo, Andrii]</code>. Dann lehnt <code>deck approve</code> alle anderen ab. Ohne die Liste darf jeder Mensch freigeben, auch der Autor.</p>
 </div>
 </section>
 
@@ -136,7 +136,7 @@ BOOKING-CREATE — Створення запису   ⚪ чернетка · р�
 </main>
 
 <footer>
-<p>Version 0.1.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.1.1. Veröffentlicht am <time datetime="2026-12-23">23. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

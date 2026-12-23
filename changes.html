@@ -60,6 +60,24 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.1">
+<div>
+<h3>0.1.1</h3>
+<p><time datetime="2026-12-23T02:03+02:00">December 23, 2026<br>02:03 Kyiv time</time></p>
+</div>
+<div>
+<h4>Approval and the agent</h4>
+<ul>
+<li>Any person may approve a design, its author too, but never an AI. When the owner and the reviewer are the same person, <code>deck show</code> and the report say “approved alone”.</li>
+<li>The list <code>engineers</code> in <code>deck.yaml</code> is optional. Only when it is there, a design with <code>risk: high</code> is approved by a person from it.</li>
+<li>The agent marks its questions and proposals in a <code>.deck</code> file with <code>(agent)</code>. Only a person removes the mark. An approved design cannot have it, and <code>deck approve</code> refuses while it is there.</li>
+<li>Work on code starts when a person approves the design, not when they save a file. Changed rules of an approved design wait for a new approval.</li>
+<li>Several agents at once: each takes one approved feature, and two agents never change the same code.</li>
+<li><code>deck check</code>, <code>deck show</code> and <code>deck status</code> print JSON with <code>--json</code>.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.1.0">
 <div>
 <h3>0.1.0</h3>
@@ -161,7 +179,7 @@
 </main>
 
 <footer>
-<p>Version 0.1.0. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.1.1. Published <time datetime="2026-12-23">December 23, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

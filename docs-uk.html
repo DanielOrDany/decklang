@@ -71,21 +71,21 @@
 <ol>
 <li>Поклади <a href="deck-starter.zip" download>стартовий набір</a> у корінь проєкту. Якщо файл уже є, доповни його, а не заміняй. У <code>deck.yaml</code> впиши назву свого проєкту в <code>name</code>.</li>
 <li>Опиши одну функцію в <code>deck/&lt;feature&gt;/</code>: <code>design.deck</code> та <code>expect.deck</code>. Чернетку може написати агент.</li>
-<li>Підписують двоє: одна людина вписує себе в <code>owner</code>, інша — в <code>reviewed_by</code>. Тоді статус стає <code>approved</code>.</li>
+<li>Людина відповідає за неї в <code>owner</code>, і людина схвалює її в <code>reviewed_by</code>. Це може бути та сама людина, але ніколи не AI. Тоді статус стає <code>approved</code>.</li>
 <li>Агент пише код і тести з анотаціями <code>@deck</code>. Запусти перевірку:</li>
 </ol>
 <pre tabindex="0">deck check</pre>
 <p>Інструмент — це одна програма. Вона працює з проєктом будь-якою мовою: C#, Python, Java, Go, JavaScript та іншими, і більше нічого не потребує. Завантаж її однією командою:</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>З Node.js 20 або новішим</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
-<p>Анотація — це коментар у синтаксисі твоєї мови: <code># @deck AUTH.R1</code> у Python і Ruby, <code>// @deck AUTH.R1</code> у C#, Java, Go і JavaScript. Або завантаж файл вручну: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
+<p>Анотація — це коментар у синтаксисі твоєї мови: <code># @deck AUTH.R1</code> у Python і Ruby, <code>// @deck AUTH.R1</code> у C#, Java, Go і JavaScript. Або завантаж файл вручну: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -131,7 +131,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 code: [src]
@@ -384,7 +384,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Версія 0.1.0. Опубліковано <time datetime="2026-12-20">20 грудня 2026 року</time>.</p>
+<p>Версія 0.1.1. Опубліковано <time datetime="2026-12-23">23 грудня 2026 року</time>.</p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>

@@ -1,9 +1,10 @@
 # Project settings
 name: decklang
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 code: [cli]
 ignore: [examples]
 test: npm test
 results: junit.xml
+engineers: [Nikulshyn Daniel]

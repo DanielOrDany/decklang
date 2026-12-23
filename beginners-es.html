@@ -70,7 +70,7 @@
 <li>Pon <code>mode: beginner</code> en <code>deck.yaml</code>. Así el agente pregunta más, explica cada decisión en una frase y avanza a pasos pequeños.</li>
 <li>El agente te entrevista, una pregunta cada vez: qué debe hacer, quién lo usa, qué pasa cuando todo va bien, qué pasa si algo falla, si hay dinero, contraseñas o datos personales.</li>
 <li>Te muestra el design con palabras sencillas y pregunta: «¿Está todo bien?»</li>
-<li>Otra persona lo aprueba. Si hay dinero, contraseñas o datos personales, esa persona es un ingeniero.</li>
+<li>Una persona lo aprueba: tú u otra. Si hay dinero, contraseñas o datos personales, pide ayuda a un ingeniero.</li>
 <li>El agente primero muestra una maqueta, luego escribe el código y te dice con palabras sencillas qué comprobar.</li>
 </ol>
 </div>
@@ -102,7 +102,7 @@ Expect: 14:00 is not in the list</pre>
 <section class="doc" id="engineer">
 <h2>Cuándo hace falta un ingeniero</h2>
 <div>
-<p>El dinero, los pagos, las contraseñas, los accesos y los datos personales necesitan a alguien que sepa de código. Ese design tiene <code>risk: high</code>. Escribe a esas personas en <code>deck.yaml</code>: <code>engineers: [Danylo, Andrii]</code>. <code>deck approve</code> rechaza a cualquier otra persona y también al autor del design.</p>
+<p>El dinero, los pagos, las contraseñas, los accesos y los datos personales necesitan a alguien que sepa de código. Ese design tiene <code>risk: high</code>. Para que solo esas personas lo aprueben, escríbelas en <code>deck.yaml</code>: <code>engineers: [Danylo, Andrii]</code>. Entonces <code>deck approve</code> rechaza a cualquier otra. Sin la lista puede aprobar cualquier persona, también el autor.</p>
 </div>
 </section>
 
@@ -136,7 +136,7 @@ BOOKING-CREATE — Створення запису   ⚪ чернетка · р�
 </main>
 
 <footer>
-<p>Versión 0.1.0. Publicado el <time datetime="2026-12-20">20 de diciembre de 2026</time>.</p>
+<p>Versión 0.1.1. Publicado el <time datetime="2026-12-23">23 de diciembre de 2026</time>.</p>
 <p>DECK se puede usar, modificar y compartir libremente bajo la <a href="LICENSE.txt" hreflang="en">licencia MIT</a>.</p>
 <p><a href="#top">Volver arriba</a></p>
 </footer>

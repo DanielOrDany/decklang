@@ -70,7 +70,7 @@
 <li>Mettez <code>mode: beginner</code> dans <code>deck.yaml</code>. L'agent pose alors plus de questions, explique chaque décision en une phrase et avance à petits pas.</li>
 <li>L'agent vous interroge, une question à la fois : que doit-elle faire, qui l'utilise, que se passe-t-il quand tout va bien, et si quelque chose échoue, y a-t-il de l'argent, des mots de passe ou des données personnelles.</li>
 <li>Il montre le design avec des mots simples et demande : « Tout est juste ? »</li>
-<li>Une autre personne l'approuve. S'il y a de l'argent, des mots de passe ou des données personnelles, cette personne est un ingénieur.</li>
+<li>Une personne l'approuve : vous ou quelqu'un d'autre. S'il y a de l'argent, des mots de passe ou des données personnelles, demandez à un ingénieur.</li>
 <li>L'agent montre d'abord une maquette, puis écrit le code et vous dit avec des mots simples quoi vérifier.</li>
 </ol>
 </div>
@@ -102,7 +102,7 @@ Expect: 14:00 is not in the list</pre>
 <section class="doc" id="engineer">
 <h2>Quand il faut un ingénieur</h2>
 <div>
-<p>L'argent, les paiements, les mots de passe, les accès et les données personnelles demandent quelqu'un qui connaît le code. Un tel design a <code>risk: high</code>. Indiquez ces personnes dans <code>deck.yaml</code> : <code>engineers: [Danylo, Andrii]</code>. <code>deck approve</code> refuse toute autre personne, et aussi l'auteur du design.</p>
+<p>L'argent, les paiements, les mots de passe, les accès et les données personnelles demandent quelqu'un qui connaît le code. Un tel design a <code>risk: high</code>. Pour que seules ces personnes l'approuvent, indiquez-les dans <code>deck.yaml</code> : <code>engineers: [Danylo, Andrii]</code>. Alors <code>deck approve</code> refuse toute autre personne. Sans la liste, toute personne peut approuver, l'auteur aussi.</p>
 </div>
 </section>
 
@@ -136,7 +136,7 @@ BOOKING-CREATE — Створення запису   ⚪ чернетка · р�
 </main>
 
 <footer>
-<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.1.1. Publié le <time datetime="2026-12-23">23 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

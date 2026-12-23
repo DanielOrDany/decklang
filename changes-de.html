@@ -60,6 +60,24 @@
 <h2>Versionen</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.1">
+<div>
+<h3>0.1.1</h3>
+<p><time datetime="2026-12-23T02:03+02:00">23. Dezember 2026<br>02:03 Uhr, Kiewer Zeit</time></p>
+</div>
+<div>
+<h4>Die Freigabe und der Agent</h4>
+<ul>
+<li>Jeder Mensch darf ein Design freigeben, auch sein Autor, aber nie eine KI. Sind Verantwortlicher und Prüfer dieselbe Person, schreiben <code>deck show</code> und der Bericht „allein freigegeben“.</li>
+<li>Die Liste <code>engineers</code> in <code>deck.yaml</code> ist freiwillig. Nur wenn es sie gibt, gibt eine Person daraus ein Design mit <code>risk: high</code> frei.</li>
+<li>Der Agent markiert seine Fragen und Vorschläge in einer <code>.deck</code>-Datei mit <code>(agent)</code>. Nur ein Mensch entfernt die Markierung. Ein freigegebenes Design darf sie nicht haben, und <code>deck approve</code> lehnt ab, solange sie da ist.</li>
+<li>Die Arbeit am Code beginnt, wenn ein Mensch das Design freigibt, nicht wenn er eine Datei speichert. Geänderte Regeln eines freigegebenen Designs warten auf eine neue Freigabe.</li>
+<li>Mehrere Agenten gleichzeitig: Jeder nimmt eine freigegebene Funktion, und zwei Agenten ändern nie denselben Code.</li>
+<li><code>deck check</code>, <code>deck show</code> und <code>deck status</code> geben mit <code>--json</code> JSON aus.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.1.0">
 <div>
 <h3>0.1.0</h3>
@@ -161,7 +179,7 @@
 </main>
 
 <footer>
-<p>Version 0.1.0. Veröffentlicht am <time datetime="2026-12-20">20. Dezember 2026</time>.</p>
+<p>Version 0.1.1. Veröffentlicht am <time datetime="2026-12-23">23. Dezember 2026</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

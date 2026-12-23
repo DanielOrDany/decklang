@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { trace, inheritance, inheritedHash, check, signature, DeckError, WORDS } from './core.mjs'
+
 import { recipe, RECIPES } from './recipes.mjs'
 
 const T = {
@@ -10,7 +11,7 @@ const T = {
     draft: 'draft', review: 'in review', approved: 'approved', working: 'approved · in progress', risk: 'risk', normal: 'normal', high: 'high', unset: 'not set',
     owner: 'owner', reviewer: 'reviewer', nobody: 'nobody', from: 'from', own: 'own', exceptions: 'exceptions',
     expectations: 'expectations', covered: (a, b) => `${a} of ${b} rules covered`, questions: 'questions', open: n => `${n} without an answer`, none: 'none',
-    engineer: 'risk high, an engineer must review it', errors: n => `${n} ${n === 1 ? 'error' : 'errors'} in deck check`,
+    engineer: 'risk high, an engineer must review it', alone: 'approved alone', errors: n => `${n} ${n === 1 ? 'error' : 'errors'} in deck check`,
     check: 'Check', first: 'First', act: 'Do', expect: 'Expect', nothing: 'nothing', works: 'works', fails: 'fails',
     ask: id => `Does ${id} work? [y/n] `, yes: /^y/i, what: 'What is wrong? ',
   },
@@ -18,7 +19,7 @@ const T = {
     draft: 'чернетка', review: 'на рев\'ю', approved: 'схвалено', working: 'схвалено · в роботі', risk: 'ризик', normal: 'звичайний', high: 'високий', unset: 'не вказано',
     owner: 'власник', reviewer: 'рецензент', nobody: 'немає', from: 'з', own: 'власні', exceptions: 'винятки',
     expectations: 'очікування', covered: (a, b) => `${a} з ${b} правил покрито`, questions: 'питання', open: n => `${n} без відповіді`, none: 'немає',
-    engineer: 'ризик високий, потрібен рецензент-інженер', errors: n => `помилок у deck check: ${n}`,
+    engineer: 'ризик високий, потрібен рецензент-інженер', alone: 'схвалено одноосібно', errors: n => `помилок у deck check: ${n}`,
     check: 'Перевірка', first: 'Спершу', act: 'Зроби', expect: 'Має бути', nothing: 'нічого', works: 'працює', fails: 'не працює',
     ask: id => `${id} працює? [т/н] `, yes: /^[тy]/i, what: 'Що не так? ',
   },
@@ -48,11 +49,30 @@ const kids = (d, r) => d.rules.filter(c => c.parent === r.id && !c.removed)
 const covered = (d, r) => r.expectations.length > 0 || (kids(d, r).length > 0 && kids(d, r).every(c => c.expectations.length))
 const mark = (status, t) => status === 'approved' ? ['🟢', t.approved] : ['⚪', t[status] || t.draft]
 
+// @deck CLI.R33, CLI.R41
+// Everything deck show knows about a feature, as data
+export function showData(project, id) {
+  const { d, from } = find(project, id)
+  const rule = r => ({ id: r.id, text: r.text, line: r.line, children: kids(d, r).map(c => ({ id: c.id, text: c.text, line: c.line })) })
+  const own = top(d).filter(r => !r.exception), ex = top(d).filter(r => r.exception)
+  const n = top(d).filter(r => covered(d, r)).length
+  return {
+    id: d.id, title: d.title, file: d.file, kind: d.kind, status: d.status || 'draft', risk: d.risk || '', owner: d.owner, reviewer: d.reviewer,
+    alone: !!(d.status === 'approved' && d.owner && person(d.owner) === person(d.reviewer)),
+    inherited: from(d).map(s => ({ id: s.id, file: s.file, rules: top(s).map(r => ({ id: r.id, text: r.text, line: r.line })) })),
+    rules: own.map(rule), exceptions: ex.map(r => ({ id: r.id, text: r.text, line: r.line, of: r.exception.of })),
+    coverage: d.kind === 'design' ? { covered: n, total: top(d).length } : null,
+    questions: d.questions.filter(q => !q.removed).map(q => ({ id: q.id, text: q.text, line: q.line, answered: !!q.answered, agent: !!q.agent })),
+    proposals: [...d.rules, ...d.questions, ...(d.expectations || [])].filter(i => i.agent && !i.removed).map(i => ({ id: i.id, file: i.file || d.file, line: i.line }))
+  }
+}
+
 // @deck CLI.R33
 export function show(project, id) {
   const { d, from, t } = find(project, id)
+  const data = showData(project, id)
   const [icon, word] = mark(d.status, t)
-  const out = [`${d.id} — ${d.title}        ${icon} ${word} · ${t.risk}: ${t[d.risk] || t.unset}`, `  ${t.owner}: ${d.owner || t.nobody} · ${t.reviewer}: ${d.reviewer || t.nobody}`, '']
+  const out = [`${d.id} — ${d.title}        ${icon} ${word} · ${t.risk}: ${t[d.risk] || t.unset}`, `  ${t.owner}: ${d.owner || t.nobody} · ${t.reviewer}: ${d.reviewer || t.nobody}${data.alone ? ` (${t.alone})` : ''}`, '']
   const rows = from(d).map(s => [`${t.from} ${s.id}:`, top(s).map(label).join(' · ') || t.none])
   const own = top(d).filter(r => !r.exception), ex = top(d).filter(r => r.exception)
   rows.push([`${t.own}:`, own.map(r => label(r) + (kids(d, r).length ? ` (${kids(d, r).length})` : '')).join(' · ') || t.none])
@@ -61,7 +81,7 @@ export function show(project, id) {
   for (const [k, v] of rows) out.push(`  ${k.padEnd(w)}${v}`)
   out.push('')
   if (d.kind === 'design') {
-    const n = top(d).filter(r => covered(d, r)).length, all = top(d).length
+    const { covered: n, total: all } = data.coverage
     out.push(`  ${(t.expectations + ':').padEnd(w)}${t.covered(n, all)} ${n === all ? '✅' : '⚠️'}`)
   }
   const q = d.questions.filter(q => !q.removed && !q.answered).length
@@ -75,22 +95,32 @@ const lastChecks = (project, d) => {
   return last
 }
 
-// @deck CLI.R34
-export function status(project) {
+// @deck CLI.R34, CLI.R41
+export function statusData(project) {
   const { all, t } = model(project)
   const result = check(project)
-  const features = all.filter(d => d.kind === 'design' && !d.old).sort((a, b) => a.id < b.id ? -1 : 1)
-  if (!features.length) return t.none
-  const w = Math.max(...features.map(d => d.id.length)) + 3
-  return features.map(d => {
+  return all.filter(d => d.kind === 'design' && !d.old).sort((a, b) => a.id < b.id ? -1 : 1).map(d => {
     const folder = path.posix.dirname(d.file) + '/'
     const errors = result.issues.filter(i => i.level === 'error' && (i.file === d.file || i.file.startsWith(folder))).length
     const checks = lastChecks(project, d)
     const verified = d.expectations.filter(e => !e.removed).every(e => e.tests.length || checks.get(e.id)?.works)
-    let [icon, word] = d.status === 'approved' ? (verified ? ['🟢', t.approved] : ['🟡', t.working]) : mark(d.status, t)
-    if (errors) [icon, word] = ['🔴', `${word} · ${t.errors(errors)}`]
-    if (d.status !== 'approved' && d.risk === 'high') word += ` · ⚠️ ${t.engineer}`
-    return `${icon} ${d.id.padEnd(w)}${word}`
+    const light = errors ? 'red' : d.status === 'approved' ? (verified ? 'green' : 'yellow') : 'white'
+    return { id: d.id, file: d.file, status: d.status || 'draft', risk: d.risk || '', light, errors, verified, engineer: d.status !== 'approved' && d.risk === 'high' && project.engineers.length > 0 }
+  })
+}
+
+// @deck CLI.R34
+export function status(project) {
+  const { t } = model(project)
+  const features = statusData(project)
+  if (!features.length) return t.none
+  const w = Math.max(...features.map(f => f.id.length)) + 3
+  const icons = { green: '🟢', yellow: '🟡', white: '⚪', red: '🔴' }
+  return features.map(f => {
+    let word = f.status === 'approved' ? (f.verified ? t.approved : t.working) : (t[f.status] || t.draft)
+    if (f.errors) word += ` · ${t.errors(f.errors)}`
+    if (f.engineer) word += ` · ⚠️ ${t.engineer}`
+    return `${icons[f.light]} ${f.id.padEnd(w)}${word}`
   }).join('\n')
 }
 
@@ -118,12 +148,15 @@ export function approve(project, id, name, today = new Date().toISOString().slic
   const no = reason => ({ ok: false, reason })
   if (!name?.trim()) return no('Say who approves it: --as <name>')
   if (!d.owner) return no(`${id} has no owner yet. The owner writes their name in owner first`)
-  if (person(name) === person(d.owner)) return no(`${name} is the owner of ${id}. Another person must review it`)
+  // @deck CLI.R42
+  const proposals = [...d.rules, ...d.questions, ...(d.expectations || [])].filter(i => i.agent && !i.removed)
+  if (proposals.length) return no(`${id} still has proposals of an AI agent: ${proposals.map(i => i.id).join(', ')}. Remove the mark (agent) to accept one, or delete the line`)
   const open = d.questions.filter(q => !q.removed && !q.answered)
   if (open.length) return no(`${id} has questions without an answer: ${open.map(q => q.id).join(', ')}`)
-  if (d.risk === 'high' && !project.engineers.some(e => person(e) === person(name))) return no(`${id} has risk: high. Only a person from engineers in deck.yaml can approve it${project.engineers.length ? ` (${project.engineers.join(', ')})` : ', and the list is empty'}`)
+  // @deck CLI.R43
+  if (d.risk === 'high' && project.engineers.length && !project.engineers.some(e => person(e) === person(name))) return no(`${id} has risk: high. In this project only a person from engineers in deck.yaml approves it (${project.engineers.join(', ')})`)
   const folder = d.kind === 'design' ? path.posix.dirname(d.file) + '/' : null
-  const ignore = new Set(['not-approved', 'inherited-changed', 'no-reviewer', 'self-review'])
+  const ignore = new Set(['not-approved', 'inherited-changed', 'no-reviewer'])
   const errors = check(project).issues.filter(i => i.level === 'error' && !ignore.has(i.code) && (i.file === d.file || (folder && i.file.startsWith(folder))))
   if (errors.length) return no(`Fix these first:\n${errors.slice(0, 5).map(e => `  ${e.message} (${e.file}:${e.line})`).join('\n')}`)
   const values = { status: 'approved', reviewed_by: name.trim(), approved: today }

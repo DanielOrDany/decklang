@@ -60,6 +60,24 @@
 <h2>Versions</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.1">
+<div>
+<h3>0.1.1</h3>
+<p><time datetime="2026-12-23T02:03+02:00">23 décembre 2026<br>02:03, heure de Kiev</time></p>
+</div>
+<div>
+<h4>L’approbation et l’agent</h4>
+<ul>
+<li>Toute personne peut approuver un design, son auteur aussi, mais jamais une IA. Quand le responsable et le relecteur sont la même personne, <code>deck show</code> et le rapport indiquent « approuvé seul ».</li>
+<li>La liste <code>engineers</code> de <code>deck.yaml</code> est facultative. Seulement quand elle existe, un design avec <code>risk: high</code> est approuvé par une personne de cette liste.</li>
+<li>L’agent marque ses questions et ses propositions dans un fichier <code>.deck</code> avec <code>(agent)</code>. Seule une personne retire la marque. Un design approuvé ne peut pas l’avoir, et <code>deck approve</code> refuse tant qu’elle est là.</li>
+<li>Le travail sur le code commence quand une personne approuve le design, pas quand elle enregistre un fichier. Les règles modifiées d’un design approuvé attendent une nouvelle approbation.</li>
+<li>Plusieurs agents à la fois : chacun prend une fonctionnalité approuvée, et deux agents ne modifient jamais le même code.</li>
+<li><code>deck check</code>, <code>deck show</code> et <code>deck status</code> affichent du JSON avec <code>--json</code>.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.1.0">
 <div>
 <h3>0.1.0</h3>
@@ -161,7 +179,7 @@
 </main>
 
 <footer>
-<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.1.1. Publié le <time datetime="2026-12-23">23 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>

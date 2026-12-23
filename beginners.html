@@ -70,7 +70,7 @@
 <li>Put <code>mode: beginner</code> in <code>deck.yaml</code>. The agent then asks more, explains every decision in one sentence and takes small steps.</li>
 <li>The agent interviews you, one question at a time: what should it do, who uses it, what happens when all goes well, what if something goes wrong, are there money, passwords or personal data.</li>
 <li>It shows the design in plain words and asks: "Is everything right?"</li>
-<li>Another person approves it. If there are money, passwords or personal data, this person is an engineer.</li>
+<li>A person approves it: you or somebody else. If there are money, passwords or personal data, ask an engineer.</li>
 <li>The agent shows a mock-up first, then writes the code and tells you in plain words what to check.</li>
 </ol>
 </div>
@@ -102,7 +102,7 @@ Expect: 14:00 is not in the list</pre>
 <section class="doc" id="engineer">
 <h2>When an engineer is needed</h2>
 <div>
-<p>Money, payments, passwords, access and personal data need a person who knows code. Such a design has <code>risk: high</code>. List these people in <code>deck.yaml</code>: <code>engineers: [Danylo, Andrii]</code>. <code>deck approve</code> refuses anybody else, and it refuses the author of the design too.</p>
+<p>Money, payments, passwords, access and personal data need a person who knows code. Such a design has <code>risk: high</code>. To let only these people approve it, list them in <code>deck.yaml</code>: <code>engineers: [Danylo, Andrii]</code>. Then <code>deck approve</code> refuses anybody else. Without the list any person may approve, the author too.</p>
 </div>
 </section>
 
@@ -136,7 +136,7 @@ BOOKING-CREATE — Створення запису   ⚪ чернетка · р�
 </main>
 
 <footer>
-<p>Version 0.1.0. Published <time datetime="2026-12-20">December 20, 2026</time>.</p>
+<p>Version 0.1.1. Published <time datetime="2026-12-23">December 23, 2026</time>.</p>
 <p>DECK is free to use, change and share under the <a href="LICENSE.txt">MIT License</a>.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

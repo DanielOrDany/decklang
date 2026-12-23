@@ -1,6 +1,6 @@
 {
   "name": "decklang",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DECK: a design language shared by humans and AI agents. Checks that code follows an approved design.",
   "type": "module",
   "bin": { "deck": "cli/deck.mjs" },

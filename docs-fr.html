@@ -71,21 +71,21 @@
 <ol>
 <li>Placez le <a href="deck-starter.zip" download>kit de départ</a> à la racine du projet. Si un fichier existe déjà, complétez-le au lieu de le remplacer. Dans <code>deck.yaml</code>, mettez le nom de votre projet dans <code>name</code>.</li>
 <li>Décrivez une fonctionnalité dans <code>deck/&lt;feature&gt;/</code> : <code>design.deck</code> et <code>expect.deck</code>. L'agent peut rédiger le brouillon.</li>
-<li>Deux personnes signent : l'une s'inscrit dans <code>owner</code>, l'autre dans <code>reviewed_by</code>. Le statut devient alors <code>approved</code>.</li>
+<li>Une personne en répond dans <code>owner</code>, et une personne l'approuve dans <code>reviewed_by</code>. Ce peut être la même, mais jamais une IA. Le statut devient alors <code>approved</code>.</li>
 <li>L'agent écrit le code et les tests avec des annotations <code>@deck</code>. Lancez la vérification :</li>
 </ol>
 <pre tabindex="0">deck check</pre>
 <p>L'outil est un seul programme. Il fonctionne avec un projet dans n'importe quel langage : C#, Python, Java, Go, JavaScript et d'autres, et n'a besoin de rien d'autre. Téléchargez-le en une commande :</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>Avec Node.js 20 ou plus récent</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.0 check</pre>
-<p>L'annotation est un commentaire dans la syntaxe de votre langage : <code># @deck AUTH.R1</code> en Python et Ruby, <code>// @deck AUTH.R1</code> en C#, Java, Go et JavaScript. Ou téléchargez le fichier à la main : <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.0/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
+<p>L'annotation est un commentaire dans la syntaxe de votre langage : <code># @deck AUTH.R1</code> en Python et Ruby, <code>// @deck AUTH.R1</code> en C#, Java, Go et JavaScript. Ou téléchargez le fichier à la main : <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -131,7 +131,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.0
+deck: 0.1.1
 root: deck
 mode: strict
 code: [src]
@@ -385,7 +385,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Version 0.1.0. Publié le <time datetime="2026-12-20">20 décembre 2026</time>.</p>
+<p>Version 0.1.1. Publié le <time datetime="2026-12-23">23 décembre 2026</time>.</p>
 <p>DECK peut être utilisé, modifié et partagé librement sous <a href="LICENSE.txt" hreflang="en">licence MIT</a>.</p>
 <p><a href="#top">Haut de page</a></p>
 </footer>
