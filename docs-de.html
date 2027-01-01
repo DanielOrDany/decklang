@@ -78,15 +78,15 @@
 <pre tabindex="0">deck check</pre>
 <p>Das Werkzeug ist ein einziges Programm. Es funktioniert mit einem Projekt in jeder Sprache: C#, Python, Java, Go, JavaScript und anderen, und braucht sonst nichts. Lade es mit einem Befehl herunter:</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>Mit Node.js 20 oder neuer</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
-<p>Die Annotation ist ein Kommentar in der Syntax deiner Sprache: <code># @deck AUTH.R1</code> in Python und Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go und JavaScript. Oder lade die Datei von Hand herunter: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.2 check</pre>
+<p>Die Annotation ist ein Kommentar in der Syntax deiner Sprache: <code># @deck AUTH.R1</code> in Python und Ruby, <code>// @deck AUTH.R1</code> in C#, Java, Go und JavaScript. Oder lade die Datei von Hand herunter: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -132,7 +132,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.1
+deck: 0.1.2
 root: deck
 mode: strict
 code: [src]
@@ -339,7 +339,7 @@ jobs:
 <section class="doc" id="people">
 <h2>Regeln, Vererbung und Menschen</h2>
 <div>
-<p>Eine Regel kann Kinder haben: <code>R1.1</code>. Eine Entscheidung endet damit, wer sie wann getroffen hat. Eine offene Frage ist <code>Q1</code>. Eine Funktion erbt die Regeln aus <code>project.deck</code>, aus ihrem <code>module.deck</code>, von ihrem <code>parent</code> und aus den Dateien in <code>_shared/</code>, die sie in <code>uses</code> nennt. Eine Ausnahme von einer geerbten Regel nennt einen Grund und wird vom Eigentümer dieser Regel unterschrieben.</p>
+<p>Eine Regel kann Kinder haben: <code>R1.1</code>. Eine Entscheidung endet damit, wer sie wann getroffen hat. Eine offene Frage ist <code>Q1</code>. Eine Funktion erbt die Regeln aus <code>project.deck</code>, aus ihrem <code>module.deck</code>, von ihrem <code>parent</code> und aus den Dateien in <code>_shared/</code>, die sie in <code>uses</code> nennt. Eine Ausnahme von einer geerbten Regel nennt einen Grund und wird vom Eigentümer dieser Regel unterschrieben. Eine Regel kann auch sagen, dass sie ohne eine andere Regel nicht funktioniert: <code>(depends on PAY.R2)</code>. <code>deck check</code> warnt, wenn sich diese Regel nach der Freigabe ändert.</p>
 <pre tabindex="0">---
 id: BOOKING-CREATE
 status: draft
@@ -366,6 +366,7 @@ Q1. Remind a day before?</pre>
 <ul>
 <li><code>deck status</code>: ein Licht pro Funktion</li>
 <li><code>deck show BOOKING-CREATE</code>: alle Regeln, die für eine Funktion gelten</li>
+<li><code>deck links BOOKING-CREATE.R1</code>: wovon eine Regel abhängt und was von ihr abhängt</li>
 <li><code>deck new booking/create --recipe booking</code>: eine neue Funktion aus einer Vorlage</li>
 <li><code>deck checklist BOOKING-CREATE</code>: die Erwartungen als Schritte für einen Menschen</li>
 <li><code>deck approve BOOKING-CREATE --as Ihor</code>: ein Mensch gibt ein Design frei, nie ein KI-Agent</li>
@@ -386,7 +387,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Version 0.1.1. Veröffentlicht am <time datetime="2026-12-23">23. Dezember 2026</time>.</p>
+<p>Version 0.1.2. Veröffentlicht am <time datetime="2027-01-01">1. Januar 2027</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

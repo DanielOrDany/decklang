@@ -251,6 +251,10 @@ A feature follows more rules than its own:
   ```
   Only the owner of the parent rule signs an exception. Never sign it yourself. An exception needs its own expectation.
 - A rule may refer to another rule: `(from BOOKING.R1)`. The rule must exist.
+- A rule may depend on another rule: `(depends on PAY.R2)`. It means: this rule is its own, but it does not work without the other one. The other rule does not apply here.
+  - Always write the full ID, also inside the same feature. Separate several with commas: `(depends on PAY.R2, AUTH.R1)`. The rules must exist.
+  - A new or removed dependency changes the text of the rule, so an approved design needs a new approval.
+  - When a design is approved, `depends` records the texts of these rules. If one changes later, `deck check` gives a warning: look whether your rule still works, and tell the human.
 - When a design is approved, `inherits` records the inherited rules. If they change later, `deck check` asks for another review.
 - `owner` is never inherited.
 - `deck show <ID>` shows every rule that applies to a feature.
@@ -260,6 +264,7 @@ A feature follows more rules than its own:
 ## 11. Tools for people
 
 - `deck status`: one light per feature. 🟢 approved and checked, 🟡 approved and not checked yet, ⚪ draft, 🔴 errors.
+- `deck links <ID>`: what a rule or a feature depends on and what depends on it, with files, code and tests.
 - `deck new <module>/<feature> --recipe booking`: a new feature from a template. Recipes: `login`, `signup`, `form`, `booking`, `payment`, `admin`.
 - `deck checklist <ID>`: the expectations as steps a person can follow. The results go to `checks.deck`. A result "does not work" with a comment is a task for you. Never write results into `checks.deck` yourself.
 - `deck approve <ID> --as <name>`: a human approves a design. **An AI agent never runs it.**

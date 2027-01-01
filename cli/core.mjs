@@ -5,7 +5,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 
-export const VERSION = '0.1.1'
+export const VERSION = '0.1.2'
 
 export class DeckError extends Error {}
 

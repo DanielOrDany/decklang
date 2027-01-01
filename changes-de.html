@@ -61,6 +61,22 @@
 <h2>Versionen</h2>
 
 <!-- New version: copy one <article>, paste it here, above the others -->
+<article id="v0.1.2">
+<div>
+<h3>0.1.2</h3>
+<p><time datetime="2027-01-01T19:54+02:00">1. Januar 2027<br>19:54 Uhr, Kiewer Zeit</time></p>
+</div>
+<div>
+<h4>Verbindungen zwischen Regeln</h4>
+<ul>
+<li>Eine Regel kann sagen, dass sie ohne eine andere Regel nicht funktioniert, auch aus einem anderen Modul: <code>(depends on PAY.R2)</code>. Mehrere Regeln trennt ein Komma. Anders als eine geerbte Regel gilt die andere Regel hier nicht.</li>
+<li>Es ist ein Fehler, wenn es diese Regel nicht gibt, wenn sie entfernt wurde oder wenn eine Regel von sich selbst abhängt. Regeln dürfen im Kreis voneinander abhängen.</li>
+<li><code>deck approve</code> hält die Texte dieser Regeln in <code>depends</code> fest. Ändert sich später einer davon oder ist seine Funktion nicht freigegeben, gibt <code>deck check</code> eine Warnung. Der Status deiner Funktion bleibt gleich.</li>
+<li>Neuer Befehl: <code>deck links</code> zeigt, wovon eine Regel oder eine Funktion abhängt und was von ihr abhängt, direkt und über andere Regeln, mit Dateien, Code und Tests. Mit <code>--json</code> gibt er JSON aus.</li>
+</ul>
+</div>
+</article>
+
 <article id="v0.1.1">
 <div>
 <h3>0.1.1</h3>
@@ -180,7 +196,7 @@
 </main>
 
 <footer>
-<p>Version 0.1.1. Veröffentlicht am <time datetime="2026-12-23">23. Dezember 2026</time>.</p>
+<p>Version 0.1.2. Veröffentlicht am <time datetime="2027-01-01">1. Januar 2027</time>.</p>
 <p>DECK darf unter der <a href="LICENSE.txt" hreflang="en">MIT-Lizenz</a> frei genutzt, verändert und geteilt werden.</p>
 <p><a href="#top">Nach oben</a></p>
 </footer>

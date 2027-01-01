@@ -29,6 +29,7 @@ Check the project before you finish a task. Exit code 0 means no errors. If the 
 - Show how to move files of an older version into `deck/`: `deck migrate`
 - Show every rule that applies to a feature, inherited ones too: `deck show <ID>`
 - One light per feature: `deck status`
+- Show what a rule depends on and what depends on it: `deck links <ID>`. In a rule, write `(depends on PAY.R2)`
 - Never run `deck approve`: only a human approves a design
 - Any human may approve a design, its author too. Never an AI
 - Code starts after an approval, not after a save. Changed rules need a new approval

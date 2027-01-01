@@ -78,15 +78,15 @@
 <pre tabindex="0">deck check</pre>
 <p>Інструмент — це одна програма. Вона працює з проєктом будь-якою мовою: C#, Python, Java, Go, JavaScript та іншими, і більше нічого не потребує. Завантаж її однією командою:</p>
 <h3>macOS, Linux</h3>
-<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
+<pre tabindex="0">curl -fLo deck https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')
 chmod +x deck
 ./deck check</pre>
 <h3>Windows (PowerShell)</h3>
-<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe -OutFile deck.exe
+<pre tabindex="0">Invoke-WebRequest https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-windows-x64.exe -OutFile deck.exe
 .\deck.exe check</pre>
 <h3>З Node.js 20 або новішим</h3>
-<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.1 check</pre>
-<p>Анотація — це коментар у синтаксисі твоєї мови: <code># @deck AUTH.R1</code> у Python і Ruby, <code>// @deck AUTH.R1</code> у C#, Java, Go і JavaScript. Або завантаж файл вручну: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.1/deck-linux-arm64">Linux ARM</a>.</p>
+<pre tabindex="0">npx github:DanielOrDany/decklang#v0.1.2 check</pre>
+<p>Анотація — це коментар у синтаксисі твоєї мови: <code># @deck AUTH.R1</code> у Python і Ruby, <code>// @deck AUTH.R1</code> у C#, Java, Go і JavaScript. Або завантаж файл вручну: <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-windows-x64.exe">Windows</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-darwin-arm64">macOS (Apple M)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-darwin-x64">macOS (Intel)</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-linux-x64">Linux</a> · <a href="https://github.com/DanielOrDany/decklang/releases/download/v0.1.2/deck-linux-arm64">Linux ARM</a>.</p>
 </div>
 </section>
 
@@ -132,7 +132,7 @@ src/auth.test.ts
 <pre tabindex="0">deck.yaml
 
 name: my-shop
-deck: 0.1.1
+deck: 0.1.2
 root: deck
 mode: strict
 code: [src]
@@ -338,7 +338,7 @@ jobs:
 <section class="doc" id="people">
 <h2>Правила, наслідування і люди</h2>
 <div>
-<p>Правило може мати дітей: <code>R1.1</code>. Рішення закінчується тим, хто і коли його ухвалив. Відкрите питання — це <code>Q1</code>. Фіча успадковує правила з <code>project.deck</code>, зі свого <code>module.deck</code>, від <code>parent</code> і з файлів у <code>_shared/</code>, які називає <code>uses</code>. Виняток з успадкованого правила має причину й підпис власника цього правила.</p>
+<p>Правило може мати дітей: <code>R1.1</code>. Рішення закінчується тим, хто і коли його ухвалив. Відкрите питання — це <code>Q1</code>. Фіча успадковує правила з <code>project.deck</code>, зі свого <code>module.deck</code>, від <code>parent</code> і з файлів у <code>_shared/</code>, які називає <code>uses</code>. Виняток з успадкованого правила має причину й підпис власника цього правила. Правило може також сказати, що не працює без іншого правила: <code>(залежить від PAY.R2)</code>. Якщо те правило зміниться після схвалення, <code>deck check</code> попередить.</p>
 <pre tabindex="0">---
 id: BOOKING-CREATE
 status: draft
@@ -365,6 +365,7 @@ Q1. Remind a day before?</pre>
 <ul>
 <li><code>deck status</code>: одна позначка на кожну фічу</li>
 <li><code>deck show BOOKING-CREATE</code>: усі правила, що діють на фічу</li>
+<li><code>deck links BOOKING-CREATE.R1</code>: від чого залежить правило і що залежить від нього</li>
 <li><code>deck new booking/create --recipe booking</code>: нова фіча з шаблону</li>
 <li><code>deck checklist BOOKING-CREATE</code>: очікування як кроки для людини</li>
 <li><code>deck approve BOOKING-CREATE --as Ігор</code>: людина схвалює design, AI-агент — ніколи</li>
@@ -385,7 +386,7 @@ Q1. Remind a day before?</pre>
 </main>
 
 <footer>
-<p>Версія 0.1.1. Опубліковано <time datetime="2026-12-23">23 грудня 2026 року</time>.</p>
+<p>Версія 0.1.2. Опубліковано <time datetime="2027-01-01">1 січня 2027 року</time>.</p>
 <p>DECK можна вільно використовувати, змінювати й поширювати за <a href="LICENSE.txt" hreflang="en">ліцензією MIT</a>.</p>
 <p><a href="#top">На початок</a></p>
 </footer>
