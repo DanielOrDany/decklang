@@ -1,96 +1,96 @@
 ---
 design: LINKS
-owner:
+owner: Nikulshyn Daniel
 ---
 
 # Очікування: зв'язок «залежить від»
 
-## E1 → LINKS.R1 (agent)
+## E1 → LINKS.R1
 - **Given** правило ORDER.R1 з текстом `(depends on PAY.R1, PAY.R2)`
 - **When** запускаємо `deck links ORDER.R1`
 - **Then** показано обидві залежності
 
-## E2 → LINKS.R1.1 (agent)
+## E2 → LINKS.R1.1
 - **Given** `language: en` і правило з `(залежить від PAY.R1)`
 - **When** запускаємо `deck links` для цього правила
 - **Then** залежність показано, `deck check` не дає зауваження
 
-## E3 → LINKS.R1.2 (agent)
+## E3 → LINKS.R1.2
 - **Given** правило модуля `shop` залежить від правила модуля `auth`, а інше — від правила зі спільного набору
 - **When** запускаємо `deck check`
 - **Then** помилок немає
 
-## E4 → LINKS.R1.3 (agent)
+## E4 → LINKS.R1.3
 - **Given** ORDER.R1 залежить від PAY.R2, у якого є діти R2.1 і R2.2
 - **When** запускаємо `deck links PAY.R2.1`
 - **Then** ORDER.R1 є серед тих, хто від нього залежить
 
-## E5 → LINKS.R2 (agent)
+## E5 → LINKS.R2
 - **Given** три правила: одне залежить від неіснуючого, друге від видаленого, третє від самого себе
 - **When** запускаємо `deck check`
 - **Then** три помилки, кожна з файлом і рядком
 
-## E6 → LINKS.R3 (agent)
+## E6 → LINKS.R3
 - **Given** схвалена фіча залежить від правила чернетки
 - **When** запускаємо `deck check`
 - **Then** є попередження, код виходу 0
 
-## E7 → LINKS.R4 (agent)
+## E7 → LINKS.R4
 - **Given** A.R1 залежить від B.R1, а B.R1 від A.R1
 - **When** запускаємо `deck check` і `deck links A.R1`
 - **Then** обидві команди завершуються, помилки немає, B.R1 показано один раз у кожному списку
 
-## E8 → LINKS.R5 (agent)
+## E8 → LINKS.R5
 - **Given** фіча без відкритих питань і помилок залежить від PAY.R1
 - **When** людина схвалює її через `deck approve`
 - **Then** у заголовку є поле `depends`
 
-## E9 → LINKS.R5.1 (agent)
+## E9 → LINKS.R5.1
 - **Given** ORDER схвалено, після цього змінено текст PAY.R1
 - **When** запускаємо `deck check`
 - **Then** попередження називає ORDER.R1 і PAY.R1, статус ORDER лишився `approved`
 
-## E10 → LINKS.R5.2 (agent)
+## E10 → LINKS.R5.2
 - **Given** є попередження з E9
 - **When** людина схвалює ORDER ще раз
 - **Then** попередження немає
 
-## E11 → LINKS.R6 (agent)
+## E11 → LINKS.R6
 - **Given** у схваленому design додано залежність
 - **When** запускаємо `deck check --base` з основною гілкою
 - **Then** design є у списку змінених для уваги людини
 
-## E12 → LINKS.R7 (agent)
+## E12 → LINKS.R7
 - **Given** ORDER.R1 залежить від PAY.R1, а MAIL.R1 залежить від ORDER.R1
 - **When** запускаємо `deck links ORDER.R1`
 - **Then** PAY.R1 стоїть у списку «від чого залежить», MAIL.R1 — у списку «що залежить»
 
-## E13 → LINKS.R7.1 (agent)
+## E13 → LINKS.R7.1
 - **Given** ті самі правила
 - **When** запускаємо `deck links PAY.R1`
 - **Then** ORDER.R1 серед прямих, MAIL.R1 серед непрямих
 
-## E14 → LINKS.R7.2 (agent)
+## E14 → LINKS.R7.2
 - **Given** є посилання «з правила», виняток і успадковане правило
 - **When** запускаємо `deck links` для цієї фічі
 - **Then** усі три показано, біля кожного назва виду
 
-## E15 → LINKS.R7.3 (agent)
+## E15 → LINKS.R7.3
 - **Given** ORDER.R1 має анотацію в коді й у тесті
 - **When** запускаємо `deck links PAY.R1`
 - **Then** біля ORDER.R1 є його файл, рядок, статус, файл коду й файл тесту
 
-## E16 → LINKS.R7.4 (agent)
+## E16 → LINKS.R7.4
 - **Given** проєкт із двома залежностями
 - **When** запускаємо `deck links --json`
 - **Then** надруковано один JSON-об'єкт з обома
 
-## E17 → LINKS.R8 (agent)
+## E17 → LINKS.R8
 - **Given** проєкт у git без змін
 - **When** запускаємо `deck links`
 - **Then** `git status` не показує змін
 
-## E18 → LINKS.R9 (agent)
+## E18 → LINKS.R9
 - **Given** приклад `examples/barbershop` без залежностей
 - **When** запускаємо `deck check` старою і новою версією
 - **Then** результат однаковий
