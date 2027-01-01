@@ -39,6 +39,10 @@ export const FIX = {
   'inheritance-cycle': 'remove one of the links',
   'too-deep': 'a feature inherits from the project, a module and one parent feature at most',
   'unknown-reference': 'name an existing rule',
+  'unknown-dependency': 'name an existing rule by its full ID: (depends on PAY.R2)',
+  'depends-on-draft': 'ask a human to approve the other design too',
+  'dependency-changed': 'read the new text, then ask a human to run deck approve again',
+  'dependency-not-recorded': 'ask a human to run deck approve again',
   'exception-no-reason': 'add a line: Reason: …',
   'exception-not-signed': 'the owner of the parent rule signs it: Approved by: Name, 20.12.2026',
   'exception-not-inherited': 'an exception can only be made to a rule the feature inherits',
@@ -135,6 +139,11 @@ const REASON = /(?:^|\s)(?:Причина|Reason)\s*:/i
 const APPROVER = /(?:^|\s)(?:Схвалив|Схвалила|Approved by)\s*:\s*(.*)$/i
 const ANSWER = /(?:^|\s)(?:Відповідь|Answer)\s*:/i
 // @deck CLI.R42
+// @deck LINKS.R1, LINKS.R1.1
+// "(depends on PAY.R2, AUTH.R1)". In backticks it is only an example.
+// A link starts with the ID of a rule: "(depends on the stored password)" is ordinary text
+const DEPENDS = /\((?:[Dd]epends on|[Зз]алежить від)\s+(?=(?:[A-Z][A-Z0-9_-]*\.)?R\d)([^()]*)\)/gu
+const dependencies = t => [...t.replace(/`[^`]*`/g, '').matchAll(DEPENDS)].flatMap(m => m[1].split(',')).map(x => x.replace(/\*\*/g, '').trim()).map(id => ({ id, ok: /^[A-Z][A-Z0-9_-]*\.R\d+(?:\.\d+)?$/.test(id) }))
 // A question or proposal an AI agent wrote into the file: only a human removes the mark
 export const AGENT_MARK = /\((?:agent|агент)\)/iu
 // The mark counts only at the end of the first line of an item. In backticks, quotes or mid-sentence it is only mentioned
@@ -154,7 +163,9 @@ export function parseDesign(file, text, kind = 'design') {
     else if (cur) { cur.text += ' ' + l.trim(); cur.end = i + 1 }
   }
   for (const it of items) {
-    it.removed = isRemoved(it.text); it.agent = byAgent(it.first); delete it.first; it.text = plain(it.text)
+    it.removed = isRemoved(it.text); it.agent = byAgent(it.first); delete it.first
+    if (it.id[0] === 'R') it.depends = dependencies(it.text)
+    it.text = plain(it.text)
     it.depth = it.id.split('.').length
     if (it.depth === 2) it.parent = it.id.split('.')[0]
     if (it.id[0] === 'R') {
@@ -171,7 +182,7 @@ export function parseDesign(file, text, kind = 'design') {
   const heading = lines.slice(start).find(l => /^#\s+/.test(l))
   return {
     file, kind, old: OLD_DESIGN.test(file), code: list(meta.code), id: meta.id || '', status: meta.status || '', owner: meta.owner || '', reviewer: meta.reviewed_by || '',
-    parent: meta.parent || '', uses: list(meta.uses), risk: meta.risk || '', inherits: meta.inherits || '', approved: meta.approved || '',
+    parent: meta.parent || '', uses: list(meta.uses), risk: meta.risk || '', inherits: meta.inherits || '', depends: meta.depends || '', approved: meta.approved || '',
     title: meta.title || heading?.replace(/^#\s+/, '').trim() || meta.id || file,
     rules: items.filter(i => i.id[0] === 'R'), decisions: items.filter(i => i.id[0] === 'D'), questions: items.filter(i => i.id[0] === 'Q'),
   }
@@ -312,7 +323,8 @@ export function trace(project) {
     // A child rule shares the code and the expectations of its parent
     const rules = d.rules.map(r => {
       const full = `${d.id}.${r.id}`, names = r.parent ? [full, `${d.id}.${r.parent}`] : [full]
-      return { ...r, full, code: names.flatMap(n => refs.get(n) || []).filter(x => !x.test), expectations: expectations.filter(e => !e.removed && e.rules.some(x => names.includes(x))) }
+      const places = names.flatMap(n => refs.get(n) || []), mine = expectations.filter(e => !e.removed && e.rules.some(x => names.includes(x)))
+      return { ...r, full, code: places.filter(x => !x.test), tests: [...places.filter(x => x.test), ...mine.flatMap(e => e.tests)], expectations: mine }
     })
     return { ...d, rules, expectations }
   })
@@ -407,6 +419,18 @@ export function inheritedHash(sources) {
   return text ? createHash('sha256').update(text).digest('hex').slice(0, 16) : ''
 }
 
+// @deck LINKS.R5, LINKS.R1.3
+// The rules a feature depends on, each with a fingerprint of its text and of its children
+export function dependencyHashes(d, docs) {
+  const out = new Map()
+  for (const x of d.rules.filter(r => !r.removed).flatMap(r => r.depends)) {
+    const [design, rule] = [x.id.slice(0, x.id.indexOf('.')), x.id.slice(x.id.indexOf('.') + 1)]
+    const rules = x.ok ? docs.find(o => o.id === design)?.rules.filter(r => !r.removed && (r.id === rule || r.parent === rule)) : null
+    if (rules?.some(r => r.id === rule)) out.set(x.id, createHash('sha256').update(rules.map(r => `${r.id} ${r.text}`).sort().join('\n')).digest('hex').slice(0, 12))
+  }
+  return new Map([...out].sort(([a], [b]) => a < b ? -1 : 1))
+}
+
 // Money, passwords, access and personal data
 const RISKY = /(?<!\p{L})(pay|payment|money|price|card|password|secret|token|login|access|personal data|refund|грош|оплат|платіж|передоплат|кошт|картк|парол|доступ|персональн|секрет)/iu
 const RISKY_PATH = /auth|login|payment|billing|checkout|password|secret/i
@@ -474,7 +498,7 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
     const sources = from(d)
     for (const i of [...d.rules, ...d.decisions]) {
       if (i.removed) continue
-      for (const [, x, n] of i.text.matchAll(FULL_ID)) {
+      for (const [, x, n] of i.text.replace(i.depends ? DEPENDS : '', '').matchAll(FULL_ID)) {
         const id = `${x}.${n}`
         if (byId.has(x) && (!known.has(id) || known.get(id).removed)) add('error', 'unknown-reference', d.file, i.line, `${d.id}.${i.id} refers to ${id}, which ${known.has(id) ? 'was removed' : 'does not exist'}`)
       }
@@ -485,6 +509,22 @@ export function check(project, { base, strict = false, issues = [] } = {}) {
       if (!ex.reason) add('error', 'exception-no-reason', d.file, i.line, `${d.id}.${i.id} does not give a reason`)
       if (!ex.signed || !owner || person(ex.signed.name) !== person(owner.owner)) add('error', 'exception-not-signed', d.file, i.line, `${d.id}.${i.id} is not signed with a date by ${owner?.owner || 'the owner'} of ${ex.of.split('.')[0]}`)
       if (d.kind === 'design' && !i.expectations?.length) add('error', 'exception-without-expectation', d.file, i.line, `${d.id}.${i.id} is an exception and has no expectation`)
+    }
+    // @deck LINKS.R2, LINKS.R3
+    for (const r of d.rules.filter(r => !r.removed)) for (const { id, ok } of r.depends) {
+      const me = `${d.id}.${r.id}`, target = known.get(id)
+      if (!ok) add('error', 'unknown-dependency', d.file, r.line, `${me} depends on "${id}", which is not the full ID of a rule`)
+      else if (id === me) add('error', 'unknown-dependency', d.file, r.line, `${me} depends on itself`)
+      else if (!target || target.removed) add('error', 'unknown-dependency', d.file, r.line, `${me} depends on ${id}, which ${target ? 'was removed' : 'does not exist'}`)
+      else if (d.status === 'approved' && byId.get(id.split('.')[0]).status !== 'approved') add('warning', 'depends-on-draft', d.file, r.line, `${me} depends on ${id}, which is not approved`)
+    }
+    // @deck LINKS.R5.1, LINKS.R6, LINKS.R9
+    if (d.status === 'approved') {
+      const was = new Map([...d.depends.matchAll(/(\S+\.R\d+(?:\.\d+)?) ([0-9a-f]{12})/g)].map(m => [m[1], m[2]]))
+      for (const [id, hash] of dependencyHashes(d, [...byId.values()])) for (const r of d.rules.filter(r => !r.removed && r.depends.some(x => x.id === id))) {
+        if (!was.has(id)) add('warning', 'dependency-not-recorded', d.file, r.line, `${d.id}.${r.id} depends on ${id}, and this was not approved yet`)
+        else if (was.get(id) !== hash) add('warning', 'dependency-changed', d.file, r.line, `${d.id}.${r.id} depends on ${id}, whose text changed after ${d.id} was approved`)
+      }
     }
     // @deck CLI.R32
     if (d.kind === 'design' && d.status === 'approved') {

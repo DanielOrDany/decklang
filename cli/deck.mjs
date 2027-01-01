@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util'
 import readline from 'node:readline/promises'
 import { loadProject, readProject, check, group, DeckError, VERSION, FIX } from './core.mjs'
 import { show, showData, status, statusData, approve, create, checklist, record } from './human.mjs'
+import { linksOf, linksData, showLinks } from './links.mjs'
 import { buildReport } from './report.mjs'
 import { collect } from './evidence.mjs'
 import { planMigration, migrate } from './migrate.mjs'
@@ -13,6 +14,7 @@ import { planMigration, migrate } from './migrate.mjs'
 const HELP = `deck check [folder]               find problems
 deck status [folder]              how far each feature is
 deck show <ID> [folder]           every rule that applies to a feature
+deck links [ID] [folder]          what a rule depends on and what depends on it
 deck new <module/feature>         a new feature from a template
 deck checklist <ID> [folder]      the expectations as steps for a person
 deck approve <ID> --as <name>     approve a design (a human, never an AI agent)
@@ -24,7 +26,7 @@ deck migrate [folder]             show how to move old files into deck/
   --run             run the tests
   --review          ask Claude whether the code follows the rules
   --strict          treat warnings as errors
-  --json            with check, show and status: print one JSON object
+  --json            with check, show, status and links: print one JSON object
   --out <file>      name of the report
   --write           with migrate: move the files
   --as <name>       who approves, or who checked
@@ -87,14 +89,19 @@ async function main(argv) {
   if (o.version) { console.log(VERSION); return 0 }
   if (o.help) { console.log(HELP); return 0 }
   const WITH_ID = ['show', 'approve', 'new', 'checklist']
-  if (![...WITH_ID, 'check', 'report', 'migrate', 'status'].includes(command) || rest.length > (WITH_ID.includes(command) ? 2 : 1)) throw new DeckError(`Unknown command\n\n${HELP}`)
-  const [id, dir = '.'] = WITH_ID.includes(command) ? rest : [null, ...rest]
+  // The ID of deck links is optional: a word in capital letters is an ID, anything else is a folder
+  if (command === 'links' && !/^[A-Z][A-Z0-9_-]*(\.R\d+(\.\d+)?)?$/.test(rest[0] || '')) rest.unshift('')
+  const TWO = [...WITH_ID, 'links']
+  if (![...TWO, 'check', 'report', 'migrate', 'status'].includes(command) || rest.length > (TWO.includes(command) ? 2 : 1)) throw new DeckError(`Unknown command\n\n${HELP}`)
+  const [id, dir = '.'] = TWO.includes(command) ? rest : [null, ...rest]
   if (WITH_ID.includes(command) && !id) throw new DeckError(`deck ${command} needs ${command === 'new' ? 'a name, such as booking/create' : 'an id, such as BOOKING-CREATE'}`)
   // @deck CLI.R41
-  if (o.json && !['check', 'show', 'status'].includes(command)) throw new DeckError('--json works with check, show and status')
+  if (o.json && !['check', 'show', 'status', 'links'].includes(command)) throw new DeckError('--json works with check, show, status and links')
   const json = v => console.log(JSON.stringify({ deck: VERSION, ...v }, null, 2))
   if (command === 'status') { const p = loadProject(dir); if (o.json) json({ command, features: statusData(p) }); else console.log(status(p)); return 0 }
   if (command === 'show') { const p = loadProject(dir); if (o.json) json({ command, feature: showData(p, id) }); else console.log(show(p, id)); return 0 }
+  // @deck LINKS.R7, LINKS.R7.4
+  if (command === 'links') { const p = loadProject(dir); if (o.json) json({ command, ...(id ? linksOf(p, id) : linksData(p)) }); else console.log(showLinks(p, id)); return 0 }
   if (command === 'new') {
     const r = create(readProject(dir), id, o.recipe)
     for (const f of r.files) console.log(`✓ ${f}`)

@@ -2,7 +2,7 @@
 // Commands for people: what applies to a feature, how far each feature is, approval, new features and manual checks.
 import fs from 'node:fs'
 import path from 'node:path'
-import { trace, inheritance, inheritedHash, check, signature, DeckError, WORDS } from './core.mjs'
+import { trace, inheritance, inheritedHash, dependencyHashes, check, signature, DeckError, WORDS } from './core.mjs'
 
 import { recipe, RECIPES } from './recipes.mjs'
 
@@ -41,7 +41,7 @@ function find(project, id) {
 
 // A rule as a few words: "R1 Client sees only free time"
 const label = r => {
-  const words = r.text.replace(/\((?:з|from)\s+[A-Z][\w-]*\.[RD][\d.]+\)/g, '').replace(/[.:;,]+$/, '').trim().split(/\s+/)
+  const words = r.text.replace(/\((?:з|from|depends on|залежить від)\s+[A-Z][\w-]*\.[RD][^()]*\)/g, '').replace(/[.:;,]+$/, '').trim().split(/\s+/)
   return `${r.id} ${words.slice(0, 4).join(' ').replace(/[.:;,]+$/, '')}${words.length > 4 ? '…' : ''}`
 }
 const top = d => d.rules.filter(r => !r.removed && !r.parent)
@@ -144,7 +144,7 @@ export function setMeta(text, values) {
 // @deck CLI.R35
 // Only a human runs this: the command line asks them to type the id first
 export function approve(project, id, name, today = new Date().toISOString().slice(0, 10)) {
-  const { d, from } = find(project, id)
+  const { d, from, all } = find(project, id)
   const no = reason => ({ ok: false, reason })
   if (!name?.trim()) return no('Say who approves it: --as <name>')
   if (!d.owner) return no(`${id} has no owner yet. The owner writes their name in owner first`)
@@ -162,6 +162,9 @@ export function approve(project, id, name, today = new Date().toISOString().slic
   const values = { status: 'approved', reviewed_by: name.trim(), approved: today }
   const h = d.kind === 'design' ? inheritedHash(from(d)) : ''
   if (h) values.inherits = h
+  // @deck LINKS.R5, LINKS.R5.2
+  const needs = [...dependencyHashes(d, all)].map(x => x.join(' ')).join(' ')
+  if (needs || d.depends) values.depends = needs
   const file = path.join(project.root, d.file)
   return { ok: true, file, text: setMeta(fs.readFileSync(file, 'utf8'), values) }
 }

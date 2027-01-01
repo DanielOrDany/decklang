@@ -230,7 +230,7 @@ test('deck check, show and status print one JSON object with --json', () => {
   assert.deepEqual(sj.feature.coverage, { covered: 4, total: 4 })
   assert.equal(sj.feature.questions.filter(q => !q.answered).length, 1)
   assert.ok(stj.features.some(f => f.id === 'BOOKING-CREATE' && f.light === 'white'))
-  assert.match(run(['report', '--json'], shop).out, /--json works with check, show and status/)
+  assert.match(run(['report', '--json'], shop).out, /--json works with check, show, status and links/)
 })
 
 // @deck CLI.E42
