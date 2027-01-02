@@ -69,10 +69,10 @@
 <section class="doc" id="download">
 <h2>Download</h2>
 <div>
-<p>Newest version: <strong>0.0.1</strong>, December 23, 2026. <a href="#versions">All versions</a></p>
-<p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-arm64.dmg">Mac with Apple silicon (M1 and newer)</a>
-<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-x64.dmg">Mac with Intel</a>
-<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-windows-x64-setup.exe">Windows 10 and 11</a></p>
+<p>Newest version: <strong>0.0.2</strong>, January 2, 2027. <a href="#versions">All versions</a></p>
+<p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-arm64.dmg">Mac with Apple silicon (M1 and newer)</a>
+<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-x64.dmg">Mac with Intel</a>
+<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-windows-x64-setup.exe">Windows 10 and 11</a></p>
 <p data-downloads="editor" hidden>Downloads: <strong></strong></p>
 <p>Not sure which one? Open the Apple menu, “About This Mac”. If it says “Chip”, take the first one. If it says “Processor”, take the second.</p>
 <p>Open the downloaded file and drag DECK Editor into Applications. You need macOS 12 or newer. There is no version for Linux yet.</p>
@@ -87,7 +87,7 @@
 <figure><img src="editor-tasks.webp" alt="The tasks page" width="1600" height="1012" loading="lazy"><figcaption>Tasks: all the work of the agents in one list.</figcaption></figure>
 <figure><img src="editor-map.webp" alt="The map of a project: coloured areas with circles, and lines between them" width="1600" height="1012" loading="lazy"><figcaption>The map shows the whole project: an area is a module, a circle is a feature, a line is a link between modules.</figcaption></figure>
 <figure><img src="editor-map-feature.webp" alt="A chosen feature on the map, with arrows to the features it is linked with" width="1600" height="1012" loading="lazy"><figcaption>Click a feature. Orange arrows lead to what it needs, blue ones come from what depends on it.</figcaption></figure>
-<figure><img src="editor-map-rule.webp" alt="A chosen rule on the map, with its links in a card" width="1600" height="1012" loading="lazy"><figcaption>Click a rule to keep only its links and read the linked rules. Every rule opens its file. The map comes with the next version of the editor.</figcaption></figure>
+<figure><img src="editor-map-rule.webp" alt="A chosen rule on the map, with its links in a card" width="1600" height="1012" loading="lazy"><figcaption>Click a rule to keep only its links and read the linked rules. Every rule opens its file.</figcaption></figure>
 <figure><img src="editor-dark.webp" alt="The dark theme with the summary of a feature" width="1600" height="1012" loading="lazy"><figcaption>The dark theme. The summary shows who answers for a feature and how much of it is covered.</figcaption></figure>
 <p>The pictures show the English version.</p>
 </div>
@@ -120,6 +120,16 @@
 <section class="doc" id="versions">
 <h2>Versions</h2>
 <div>
+<h3>0.0.2, <time datetime="2027-01-02">January 2, 2027</time></h3>
+<ul>
+<li>The map of the project: coloured areas are modules, circles are features. A click shows what a feature or a rule needs and what it affects.</li>
+<li>The Related panel: what a rule depends on, what it affects, and links you can add or remove.</li>
+<li>Auto-link: your agent suggests missing links between rules, and you choose which ones to add.</li>
+<li>The map keeps itself up to date: at every approval your agent finds the links of the design.</li>
+<li>While you change a rule, the editor shows which features, code and tests it touches.</li>
+<li>The deck inside is 0.1.2, with links between rules.</li>
+</ul>
+<p>Download 0.0.2: <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-arm64.dmg">Mac with Apple silicon</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-x64.dmg">Mac with Intel</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-windows-x64-setup.exe">Windows</a>.</p>
 <h3>0.0.1, <time datetime="2026-12-23">December 23, 2026</time></h3>
 <ul>
 <li>A version for Windows 10 and 11.</li>

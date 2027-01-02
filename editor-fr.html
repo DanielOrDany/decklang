@@ -69,10 +69,10 @@
 <section class="doc" id="download">
 <h2>Télécharger</h2>
 <div>
-<p>Version la plus récente : <strong>0.0.1</strong>, 23 décembre 2026. <a href="#versions">Toutes les versions</a></p>
-<p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-arm64.dmg">Mac avec puce Apple (M1 et plus récent)</a>
-<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-x64.dmg">Mac avec Intel</a>
-<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-windows-x64-setup.exe">Windows 10 et 11</a></p>
+<p>Version la plus récente : <strong>0.0.2</strong>, 2 janvier 2027. <a href="#versions">Toutes les versions</a></p>
+<p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-arm64.dmg">Mac avec puce Apple (M1 et plus récent)</a>
+<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-x64.dmg">Mac avec Intel</a>
+<a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-windows-x64-setup.exe">Windows 10 et 11</a></p>
 <p data-downloads="editor" hidden>Téléchargements : <strong></strong></p>
 <p>Vous ne savez pas lequel choisir ? Ouvrez le menu Apple, « À propos de ce Mac ». S'il indique « Puce », prenez le premier. S'il indique « Processeur », prenez le second.</p>
 <p>Ouvrez le fichier téléchargé et glissez DECK Editor dans Applications. Il faut macOS 12 ou plus récent. Il n'existe pas encore de version pour Linux.</p>
@@ -87,7 +87,7 @@
 <figure><img src="editor-tasks.webp" alt="La page des tâches" width="1600" height="1012" loading="lazy"><figcaption>Les tâches : tout le travail des agents dans une liste.</figcaption></figure>
 <figure><img src="editor-map.webp" alt="La carte d’un projet : des zones en couleur avec des cercles, et des lignes entre elles" width="1600" height="1012" loading="lazy"><figcaption>La carte montre tout le projet : une zone est un module, un cercle est une fonctionnalité, une ligne est un lien entre modules.</figcaption></figure>
 <figure><img src="editor-map-feature.webp" alt="Une fonctionnalité choisie sur la carte, avec des flèches vers les fonctionnalités liées" width="1600" height="1012" loading="lazy"><figcaption>Cliquez sur une fonctionnalité. Les flèches orange mènent à ce dont elle a besoin, les bleues viennent de ce qui dépend d’elle.</figcaption></figure>
-<figure><img src="editor-map-rule.webp" alt="Une règle choisie sur la carte, avec ses liens dans une fiche" width="1600" height="1012" loading="lazy"><figcaption>Cliquez sur une règle pour ne garder que ses liens et lire les règles liées. Chaque règle ouvre son fichier. La carte arrive avec la prochaine version de l’éditeur.</figcaption></figure>
+<figure><img src="editor-map-rule.webp" alt="Une règle choisie sur la carte, avec ses liens dans une fiche" width="1600" height="1012" loading="lazy"><figcaption>Cliquez sur une règle pour ne garder que ses liens et lire les règles liées. Chaque règle ouvre son fichier.</figcaption></figure>
 <figure><img src="editor-dark.webp" alt="Le thème sombre avec le résumé d’une fonctionnalité" width="1600" height="1012" loading="lazy"><figcaption>Le thème sombre. Le résumé montre qui répond d’une fonctionnalité et ce qui est couvert.</figcaption></figure>
 <p>Les images montrent la version anglaise.</p>
 </div>
@@ -120,6 +120,16 @@
 <section class="doc" id="versions">
 <h2>Versions</h2>
 <div>
+<h3>0.0.2, <time datetime="2027-01-02">2 janvier 2027</time></h3>
+<ul>
+<li>La carte du projet : les zones en couleur sont des modules, les cercles sont des fonctionnalités. Un clic montre ce dont une fonctionnalité ou une règle a besoin et ce qu’elle touche.</li>
+<li>Le panneau des relations : de quoi dépend une règle, ce qu’elle touche, et des liens à ajouter ou à retirer.</li>
+<li>Liens automatiques : votre agent propose les liens manquants entre les règles, et vous choisissez lesquels ajouter.</li>
+<li>La carte reste à jour : à chaque approbation, votre agent cherche les liens du design.</li>
+<li>Pendant que vous modifiez une règle, l’éditeur montre les fonctionnalités, le code et les tests concernés.</li>
+<li>Le deck intégré est le 0.1.2, avec des liens entre les règles.</li>
+</ul>
+<p>Télécharger la 0.0.2 : <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-arm64.dmg">Mac avec puce Apple</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-mac-x64.dmg">Mac avec Intel</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.2/DECK-Editor-0.0.2-windows-x64-setup.exe">Windows</a>.</p>
 <h3>0.0.1, <time datetime="2026-12-23">23 décembre 2026</time></h3>
 <ul>
 <li>Une version pour Windows 10 et 11.</li>
