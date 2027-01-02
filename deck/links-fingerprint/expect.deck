@@ -1,0 +1,44 @@
+---
+design: LINKS-FINGERPRINT
+owner:
+---
+
+## E1 → LINKS-FINGERPRINT.R1 (agent)
+- **Given** схвалений ORDER залежить від PAY.R1
+- **When** PAY.R1 отримує `(depends on LOGIN.R1)`, а потім ще одну залежність у тих самих дужках
+- **Then** `deck check` щоразу не має попередження для ORDER
+
+## E2 → LINKS-FINGERPRINT.R1 (agent)
+- **Given** PAY.R1 має залежність, і після цього ORDER схвалено
+- **When** залежність з PAY.R1 прибрано
+- **Then** попередження для ORDER немає
+
+## E3 → LINKS-FINGERPRINT.R2 (agent)
+- **Given** схвалений ORDER успадковує правила модуля
+- **When** правило модуля отримує `(залежить від LOGIN.R1)`
+- **Then** помилки «успадковані правила змінилися» немає
+
+## E4 → LINKS-FINGERPRINT.R3 (agent)
+- **Given** схвалений ORDER залежить від PAY.R1 і успадковує правило модуля
+- **When** в обох правилах змінено одне слово, а в PAY.R1 ще й додано залежність
+- **Then** для PAY.R1 є попередження, для правила модуля є помилка
+
+## E5 → LINKS-FINGERPRINT.R3 (agent)
+- **Given** схвалений ORDER залежить від PAY.R1
+- **When** у PAY.R1 додано «(з LOGIN.R1)»
+- **Then** попередження для ORDER є
+
+## E6 → LINKS-FINGERPRINT.R4 (agent)
+- **Given** схвалений ORDER без залежностей
+- **When** ORDER.R1 отримує `(depends on PAY.R1)`
+- **Then** `deck check` каже, що цю залежність ще не схвалено
+
+## E7 → LINKS-FINGERPRINT.R5 (agent)
+- **Given** проєкт, схвалений версією 0.1.2, де чужі правила є і зі зв'язками, і без них
+- **When** запускаємо `deck check` новою версією
+- **Then** результат такий самий, як у 0.1.2
+
+## E8 → LINKS-FINGERPRINT.R5.1 (agent)
+- **Given** ORDER схвалено версією 0.1.2, коли PAY.R1 уже мав залежність
+- **When** PAY.R1 отримує ще одну, а потім ORDER схвалюють знову новою версією
+- **Then** спершу є попередження, після схвалення його немає
