@@ -232,6 +232,24 @@ ol li::before { content: counter(step); position: absolute; left: 0; top: 0; wid
 .doc:nth-child(5) { --water: #0096C7; }
 .doc:nth-child(6) { --water: #0077B6; color: #FFFFFF; }
 .doc:nth-child(7) { --water: #023E8A; color: #FFFFFF; }
+.doc.voice { --water: #ADE8F4; color: #03045E; }
+
+/* Feedback. @deck COMMUNITY.R6 */
+.doc .voices { list-style: none; padding: 0; }
+.voices li { margin-bottom: 1rem; padding: 1.25rem 1.5rem; border-radius: 1.5rem; background: #FFFFFF; color: #03045E; overflow-wrap: anywhere; }
+.voices p { margin: 0; white-space: pre-line; }
+.voices p + p { margin-top: .5rem; font-size: .95rem; }
+form { max-width: 42rem; }
+form[hidden] { display: none; }
+form label { display: block; margin-bottom: 1rem; font-weight: 600; }
+form input, form textarea { display: block; width: 100%; margin-top: .35rem; padding: .7rem 1rem; border: 2px solid #03045E; border-radius: 1rem; background: #FFFFFF; color: #03045E; font: inherit; font-weight: 400; }
+form textarea { resize: vertical; }
+/* The common rule hides the ring of a field inside a label, for the switches of the example */
+form label :focus-visible { outline: 3px solid #03045E; outline-offset: 3px; box-shadow: 0 0 0 3px #FFFFFF; }
+form button { margin-bottom: 1rem; padding: .65rem 1.6rem; border: 2px solid #03045E; border-radius: 2rem; background: #03045E; color: #FFFFFF; font: 900 1.15rem/1.3 var(--display); cursor: pointer; }
+form button:hover { background: #FFFFFF; color: #03045E; }
+form button:disabled { cursor: wait; }
+form [role=status] { min-height: 1.6em; font-weight: 600; }
 
 /* Changes and history: a rope with a knot for every version */
 .log { --water: #ADE8F4; }

@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Ir al contenido</a>
@@ -57,6 +58,7 @@
 <li><a href="#can">Qué puede hacer</a></li>
 <li><a href="#know">Qué conviene saber</a></li>
 <li><a href="#versions">Versiones</a></li>
+<li><a href="#feedback">Opiniones</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -71,6 +73,7 @@
 <p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-arm64.dmg">Mac con Apple silicon (M1 o posterior)</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-x64.dmg">Mac con Intel</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-windows-x64-setup.exe">Windows 10 y 11</a></p>
+<p data-downloads="editor" hidden>Descargas: <strong></strong></p>
 <p>¿No sabes cuál es el tuyo? Abre el menú Apple, «Acerca de este Mac». Si pone «Chip», elige el primero. Si pone «Procesador», el segundo.</p>
 <p>Abre el archivo descargado y arrastra DECK Editor a Aplicaciones. Necesitas macOS 12 o posterior. Todavía no hay versión para Linux.</p>
 <p>En Windows, ejecuta el archivo descargado. Instala DECK Editor solo para ti y no necesita administrador. El programa aún no está firmado, así que en el primer inicio Windows puede decir «Windows protegió su PC»: pulsa «Más información» y luego «Ejecutar de todas formas».</p>
@@ -82,8 +85,9 @@
 <div>
 <figure><img src="editor-form.webp" alt="Un diseño como formulario, con el agente DECK" width="1600" height="1012"><figcaption>Diseños como formulario. El agente propuso una regla y una pregunta, y decide una persona.</figcaption></figure>
 <figure><img src="editor-tasks.webp" alt="La página de tareas" width="1600" height="1012" loading="lazy"><figcaption>Tareas: todo el trabajo de los agentes en una lista.</figcaption></figure>
-<figure><img src="editor-map.webp" alt="El mapa de un proyecto: módulos de colores que se apoyan en el módulo de cuentas" width="1600" height="1012" loading="lazy"><figcaption>El mapa muestra todo el sistema: qué módulos hay y en cuál se apoyan.</figcaption></figure>
-<figure><img src="editor-map-rule.webp" alt="Una funcionalidad en el mapa, con flechas de la regla elegida a las reglas enlazadas" width="1600" height="1012" loading="lazy"><figcaption>Haz clic en una regla para ver qué necesita y a qué afecta. Cada regla abre su archivo.</figcaption></figure>
+<figure><img src="editor-map.webp" alt="El mapa de un proyecto: áreas de colores con círculos y líneas entre ellas" width="1600" height="1012" loading="lazy"><figcaption>El mapa muestra todo el proyecto: un área es un módulo, un círculo es una funcionalidad y una línea es un enlace entre módulos.</figcaption></figure>
+<figure><img src="editor-map-feature.webp" alt="Una funcionalidad elegida en el mapa, con flechas a las funcionalidades enlazadas" width="1600" height="1012" loading="lazy"><figcaption>Haz clic en una funcionalidad. Las flechas naranjas llevan a lo que necesita; las azules vienen de lo que depende de ella.</figcaption></figure>
+<figure><img src="editor-map-rule.webp" alt="Una regla elegida en el mapa, con sus enlaces en una tarjeta" width="1600" height="1012" loading="lazy"><figcaption>Haz clic en una regla para dejar solo sus enlaces y leer las reglas enlazadas. Cada regla abre su archivo. El mapa llega con la próxima versión del editor.</figcaption></figure>
 <figure><img src="editor-dark.webp" alt="El tema oscuro con el resumen de una funcionalidad" width="1600" height="1012" loading="lazy"><figcaption>El tema oscuro. El resumen muestra quién responde de una funcionalidad y cuánto está cubierto.</figcaption></figure>
 <p>Las imágenes muestran la versión en inglés.</p>
 </div>
@@ -130,6 +134,27 @@
 <li>El editor avisa cuando aquí hay una versión más nueva.</li>
 </ul>
 <p>Descargar 0.0.0: <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-arm64.dmg">Mac con Apple silicon</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-x64.dmg">Mac con Intel</a>.</p>
+</div>
+</section>
+
+<section class="doc" id="feedback" data-feedback="editor">
+<h2>Opiniones</h2>
+<div>
+<p>¿Qué piensas de DECK Editor? ¿Qué te ayuda y qué falta?</p>
+<ul class="voices" data-anonymous="Anónimo" hidden></ul>
+<p class="first" hidden>Todavía no hay opiniones. Deja la primera.</p>
+<form hidden data-sent="Gracias. Leemos cada opinión antes de que aparezca aquí." data-length="Escribe entre 10 y 1000 caracteres." data-often="Ya hay tres opiniones en una hora desde tu dirección. Inténtalo más tarde." data-failed="No se ha enviado. Tu texto sigue aquí: inténtalo más tarde.">
+<label>Nombre (opcional)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Tu opinión
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Deja este campo vacío
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Enviar</button>
+<p role="status"></p>
+<p class="note">Guardamos tu texto, tu nombre si lo indicas y la fecha. Contra el spam guardamos también una huella irreversible de tu dirección, un día como máximo. No guardamos la dirección IP ni usamos cookies.</p>
+</form>
+<noscript><p>Para dejar tu opinión, activa JavaScript.</p></noscript>
 </div>
 </section>
 </main>

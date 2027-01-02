@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -257,6 +258,7 @@ test("шоста кава безкоштовна", () =&gt; {
 
 <section class="new" id="new">
 <h2>Почни за кілька хвилин</h2>
+<p data-downloads="deck" hidden>Завантажень: <strong></strong></p>
 <div class="start">
 <fieldset class="tabs" aria-label="Почни за кілька хвилин">
 <label><input type="radio" name="kind" value="new" checked> Новий проєкт</label>
@@ -337,6 +339,27 @@ test("шоста кава безкоштовна", () =&gt; {
 <h2>DECK Editor для Mac і Windows</h2>
 <p>Правила, перевірки, AI-агент і термінал в одному вікні. Продукт WNC, безкоштовний для всіх.</p>
 <p class="go"><a href="editor-uk.html">Завантажити безкоштовно</a></p>
+</section>
+
+<section class="doc voice" id="feedback" data-feedback="deck">
+<h2>Відгуки</h2>
+<div>
+<p>Що думаєш про DECK? Що допомагає, а чого бракує?</p>
+<ul class="voices" data-anonymous="Без імені" hidden></ul>
+<p class="first" hidden>Відгуків ще немає. Залиш перший.</p>
+<form hidden data-sent="Дякуємо. Ми читаємо кожен відгук, перш ніж він з’явиться тут." data-length="Напиши від 10 до 1000 символів." data-often="З твоєї адреси вже три відгуки за годину. Спробуй пізніше." data-failed="Відгук не надіслано. Твій текст лишився тут: спробуй пізніше.">
+<label>Ім’я (за бажанням)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Твій відгук
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Залиш це поле порожнім
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Надіслати</button>
+<p role="status"></p>
+<p class="note">Ми зберігаємо твій текст, ім’я, якщо вкажеш, і дату. Проти спаму зберігаємо ще незворотний відбиток твоєї адреси, не довше доби. IP-адресу не зберігаємо і cookies не ставимо.</p>
+</form>
+<noscript><p>Щоб залишити відгук, увімкни JavaScript.</p></noscript>
+</div>
 </section>
 
 <section class="author">

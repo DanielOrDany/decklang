@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -257,6 +258,7 @@ test("the sixth coffee is free", () =&gt; {
 
 <section class="new" id="new">
 <h2>Start in a few minutes</h2>
+<p data-downloads="deck" hidden>Downloads: <strong></strong></p>
 <div class="start">
 <fieldset class="tabs" aria-label="Start in a few minutes">
 <label><input type="radio" name="kind" value="new" checked> New project</label>
@@ -337,6 +339,27 @@ Never fill in owner or reviewed_by and never set the status approved. Only human
 <h2>DECK Editor for Mac and Windows</h2>
 <p>Rules, checks, an AI agent and a terminal in one window. A WNC product, free for everyone.</p>
 <p class="go"><a href="editor.html">Download for free</a></p>
+</section>
+
+<section class="doc voice" id="feedback" data-feedback="deck">
+<h2>Feedback</h2>
+<div>
+<p>What do you think of DECK? What helps, and what is missing?</p>
+<ul class="voices" data-anonymous="Anonymous" hidden></ul>
+<p class="first" hidden>No feedback yet. Leave the first one.</p>
+<form hidden data-sent="Thank you. We read every feedback before it appears here." data-length="Write from 10 to 1000 characters." data-often="That is three in an hour from your address. Please try again later." data-failed="It was not sent. Your text is still here: please try again later.">
+<label>Name (optional)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Your feedback
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Leave this field empty
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Send</button>
+<p role="status"></p>
+<p class="note">We keep your text, your name if you give it, and the date. Against spam we also keep an irreversible fingerprint of your address, for a day at most. We store no IP address and set no cookies.</p>
+</form>
+<noscript><p>To leave feedback, turn on JavaScript.</p></noscript>
+</div>
 </section>
 
 <section class="author">
