@@ -71,7 +71,8 @@ after(async () => {
   globalThis.fetch = real
   ws.close(); server.closeAllConnections(); server.close()
   await new Promise(ok => { proc.on('exit', ok); proc.kill() })
-  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+  // The helpers of Chrome may still write here. A folder left in the temporary place says nothing about the pages
+  try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }) } catch {}
 })
 
 async function open(t, page, { js = true, width = 1280 } = {}) {
