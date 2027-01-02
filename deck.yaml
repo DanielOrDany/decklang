@@ -3,7 +3,7 @@ name: decklang
 deck: 0.1.2
 root: deck
 mode: strict
-code: [cli]
+code: [cli, api, community.js, test]
 ignore: [examples]
 test: npm test
 results: junit.xml

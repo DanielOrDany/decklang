@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -57,6 +58,7 @@
 <li><a href="#can">Що він уміє</a></li>
 <li><a href="#know">Що варто знати</a></li>
 <li><a href="#versions">Версії</a></li>
+<li><a href="#feedback">Відгуки</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -71,6 +73,7 @@
 <p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-arm64.dmg">Mac з Apple silicon (M1 і новіші)</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-x64.dmg">Mac з Intel</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-windows-x64-setup.exe">Windows 10 і 11</a></p>
+<p data-downloads="editor" hidden>Завантажень: <strong></strong></p>
 <p>Не знаєш, який у тебе? Відкрий меню Apple, «Про цей Mac». Якщо там написано «Чип», бери перший. Якщо «Процесор», бери другий.</p>
 <p>Відкрий завантажений файл і перетягни DECK Editor у «Програми». Потрібна macOS 12 або новіша. Версії для Linux ще немає.</p>
 <p>На Windows запусти завантажений файл. Він встановить DECK Editor лише для тебе і не просить прав адміністратора. Програма ще не підписана, тому при першому запуску Windows може написати «Windows захистила ваш ПК»: натисни «Докладніше», потім «Усе одно запустити».</p>
@@ -130,6 +133,27 @@
 <li>Редактор каже, коли тут є новіша версія.</li>
 </ul>
 <p>Завантажити 0.0.0: <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-arm64.dmg">Mac з Apple silicon</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-x64.dmg">Mac з Intel</a>.</p>
+</div>
+</section>
+
+<section class="doc" id="feedback" data-feedback="editor">
+<h2>Відгуки</h2>
+<div>
+<p>Що думаєш про DECK Editor? Що допомагає, а чого бракує?</p>
+<ul class="voices" data-anonymous="Без імені" hidden></ul>
+<p class="first" hidden>Відгуків ще немає. Залиш перший.</p>
+<form hidden data-sent="Дякуємо. Ми читаємо кожен відгук, перш ніж він з’явиться тут." data-length="Напиши від 10 до 1000 символів." data-often="З твоєї адреси вже три відгуки за годину. Спробуй пізніше." data-failed="Відгук не надіслано. Твій текст лишився тут: спробуй пізніше.">
+<label>Ім’я (за бажанням)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Твій відгук
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Залиш це поле порожнім
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Надіслати</button>
+<p role="status"></p>
+<p class="note">Ми зберігаємо твій текст, ім’я, якщо вкажеш, і дату. Проти спаму зберігаємо ще незворотний відбиток твоєї адреси, не довше доби. IP-адресу не зберігаємо і cookies не ставимо.</p>
+</form>
+<noscript><p>Щоб залишити відгук, увімкни JavaScript.</p></noscript>
 </div>
 </section>
 </main>

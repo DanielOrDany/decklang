@@ -25,6 +25,12 @@ Read these before you change anything:
 - Run `npm test` after every change there.
 - `examples/shop/` is a working example. After a change in it or in the report, run `node cli/deck.mjs report examples/shop --run --out examples/shop/deck-report.html`. The sample report is not in `sitemap.xml`.
 
+## The counter and the feedback
+
+- `community.js` is the only script of the site. `api/` holds two functions for Vercel, and `api/community.sql` makes the tables in Supabase. Their rules are in `deck/community/`.
+- The functions need `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the settings of Vercel. Never write them into a file.
+- Run `npm test` after every change there. The tests of the pages need Node 22 and a Chromium.
+
 ## Before you finish
 
 - Every internal link works, and every page is in `sitemap.xml` exactly once.

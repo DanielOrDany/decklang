@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Ir al contenido</a>
@@ -257,6 +258,7 @@ test("el sexto café es gratis", () =&gt; {
 
 <section class="new" id="new">
 <h2>Empieza en unos minutos</h2>
+<p data-downloads="deck" hidden>Descargas: <strong></strong></p>
 <div class="start">
 <fieldset class="tabs" aria-label="Empieza en unos minutos">
 <label><input type="radio" name="kind" value="new" checked> Proyecto nuevo</label>
@@ -337,6 +339,27 @@ Nunca rellenes owner ni reviewed_by ni pongas el estado approved. Eso solo lo ha
 <h2>DECK Editor para Mac y Windows</h2>
 <p>Reglas, comprobaciones, un agente de IA y un terminal en una ventana. Un producto de WNC, gratis para todos.</p>
 <p class="go"><a href="editor-es.html">Descargar gratis</a></p>
+</section>
+
+<section class="doc voice" id="feedback" data-feedback="deck">
+<h2>Opiniones</h2>
+<div>
+<p>¿Qué piensas de DECK? ¿Qué te ayuda y qué falta?</p>
+<ul class="voices" data-anonymous="Anónimo" hidden></ul>
+<p class="first" hidden>Todavía no hay opiniones. Deja la primera.</p>
+<form hidden data-sent="Gracias. Leemos cada opinión antes de que aparezca aquí." data-length="Escribe entre 10 y 1000 caracteres." data-often="Ya hay tres opiniones en una hora desde tu dirección. Inténtalo más tarde." data-failed="No se ha enviado. Tu texto sigue aquí: inténtalo más tarde.">
+<label>Nombre (opcional)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Tu opinión
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Deja este campo vacío
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Enviar</button>
+<p role="status"></p>
+<p class="note">Guardamos tu texto, tu nombre si lo indicas y la fecha. Contra el spam guardamos también una huella irreversible de tu dirección, un día como máximo. No guardamos la dirección IP ni usamos cookies.</p>
+</form>
+<noscript><p>Para dejar tu opinión, activa JavaScript.</p></noscript>
+</div>
 </section>
 
 <section class="author">

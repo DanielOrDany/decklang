@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +58,7 @@
 <li><a href="#can">What it can do</a></li>
 <li><a href="#know">What to know</a></li>
 <li><a href="#versions">Versions</a></li>
+<li><a href="#feedback">Feedback</a></li>
 </ul>
 </div>
 <img src="ship.svg" alt="" width="800" height="640">
@@ -71,6 +73,7 @@
 <p class="go"><a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-arm64.dmg">Mac with Apple silicon (M1 and newer)</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-mac-x64.dmg">Mac with Intel</a>
 <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.1/DECK-Editor-0.0.1-windows-x64-setup.exe">Windows 10 and 11</a></p>
+<p data-downloads="editor" hidden>Downloads: <strong></strong></p>
 <p>Not sure which one? Open the Apple menu, “About This Mac”. If it says “Chip”, take the first one. If it says “Processor”, take the second.</p>
 <p>Open the downloaded file and drag DECK Editor into Applications. You need macOS 12 or newer. There is no version for Linux yet.</p>
 <p>On Windows, run the downloaded file. It installs DECK Editor for you alone and needs no administrator. The program is not signed yet, so on the first start Windows may say “Windows protected your PC”: click “More info”, then “Run anyway”.</p>
@@ -130,6 +133,27 @@
 <li>The editor says when a newer version is here.</li>
 </ul>
 <p>Download 0.0.0: <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-arm64.dmg">Mac with Apple silicon</a>, <a href="https://github.com/DanielOrDany/decklang/releases/download/editor-v0.0.0/DECK-Editor-0.0.0-mac-x64.dmg">Mac with Intel</a>.</p>
+</div>
+</section>
+
+<section class="doc" id="feedback" data-feedback="editor">
+<h2>Feedback</h2>
+<div>
+<p>What do you think of DECK Editor? What helps, and what is missing?</p>
+<ul class="voices" data-anonymous="Anonymous" hidden></ul>
+<p class="first" hidden>No feedback yet. Leave the first one.</p>
+<form hidden data-sent="Thank you. We read every feedback before it appears here." data-length="Write from 10 to 1000 characters." data-often="That is three in an hour from your address. Please try again later." data-failed="It was not sent. Your text is still here: please try again later.">
+<label>Name (optional)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Your feedback
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Leave this field empty
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Send</button>
+<p role="status"></p>
+<p class="note">We keep your text, your name if you give it, and the date. Against spam we also keep an irreversible fingerprint of your address, for a day at most. We store no IP address and set no cookies.</p>
+</form>
+<noscript><p>To leave feedback, turn on JavaScript.</p></noscript>
 </div>
 </section>
 </main>

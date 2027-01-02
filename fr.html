@@ -27,6 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script src="community.js" type="module"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -257,6 +258,7 @@ test("le sixième café est offert", () =&gt; {
 
 <section class="new" id="new">
 <h2>Démarrez en quelques minutes</h2>
+<p data-downloads="deck" hidden>Téléchargements : <strong></strong></p>
 <div class="start">
 <fieldset class="tabs" aria-label="Démarrez en quelques minutes">
 <label><input type="radio" name="kind" value="new" checked> Nouveau projet</label>
@@ -337,6 +339,27 @@ Ne remplis jamais owner ni reviewed_by et ne mets jamais le statut approved. Seu
 <h2>DECK Editor pour Mac et Windows</h2>
 <p>Règles, vérifications, agent IA et terminal dans une fenêtre. Un produit WNC, gratuit pour tous.</p>
 <p class="go"><a href="editor-fr.html">Télécharger gratuitement</a></p>
+</section>
+
+<section class="doc voice" id="feedback" data-feedback="deck">
+<h2>Avis</h2>
+<div>
+<p>Que pensez-vous de DECK ? Qu’est-ce qui aide, et que manque-t-il ?</p>
+<ul class="voices" data-anonymous="Anonyme" hidden></ul>
+<p class="first" hidden>Pas encore d’avis. Laissez le premier.</p>
+<form hidden data-sent="Merci. Nous lisons chaque avis avant qu’il apparaisse ici." data-length="Écrivez de 10 à 1000 caractères." data-often="Il y a déjà trois avis en une heure depuis votre adresse. Réessayez plus tard." data-failed="L’avis n’a pas été envoyé. Votre texte est toujours ici : réessayez plus tard.">
+<label>Nom (facultatif)
+<input name="name" maxlength="60" autocomplete="name"></label>
+<label>Votre avis
+<textarea name="text" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+<label class="hide" aria-hidden="true">Laissez ce champ vide
+<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Envoyer</button>
+<p role="status"></p>
+<p class="note">Nous gardons votre texte, votre nom si vous l’indiquez et la date. Contre le spam, nous gardons aussi une empreinte irréversible de votre adresse, un jour au plus. Nous ne gardons pas l’adresse IP et n’utilisons pas de cookies.</p>
+</form>
+<noscript><p>Pour laisser un avis, activez JavaScript.</p></noscript>
+</div>
 </section>
 
 <section class="author">
